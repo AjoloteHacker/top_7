@@ -1,6 +1,6 @@
 use("top7_db");
 
-// 1.1 Insertar un documento individual (insertOne) - Ejemplo "Uno" de preguntas.md
+// 1.1 Insertar un documento individual (insertOne) - Ejemplo "Uno"
 db.reglas_personalizadas.insertOne({
   "_id": "regla_casual_uno_01",
   "juego": "Uno",
@@ -12,7 +12,7 @@ db.reglas_personalizadas.insertOne({
     "maximo": 10
   },
   "reglas_personalizadas": [
-    "Los +2 y +4 se pueden acumular (stacking)",
+    "Los +2 y +4 se pueden acumular",
     "Las cartas del mismo número se pueden juntar y botar todas a la vez",
     "Cuando juegan 2 jugadores y uno tira cambio de sentido (reversa), funciona como salto de turno"
   ],
@@ -20,7 +20,14 @@ db.reglas_personalizadas.insertOne({
   "activo": true
 });
 
-// 1.2 Insertar múltiples documentos con estructuras variables (insertMany)
+use("top7_db");
+db.reglas_personalizadas.insertOne({
+  "_id": "Regla_desempate_1",
+  "Descripcion": "En caso de cualquier tipo de empate todos los jugadores que empataron deben jugar cachipun y el mejor de tres es el ganador"
+});
+
+// 1.2 Insertar múltiples documentos con estructuras variables
+use("top7_db");
 db.reglas_personalizadas.insertMany([
   {
     "_id": "regla_tcg_pokemon_01",
@@ -99,54 +106,30 @@ db.reglas_personalizadas.insertMany([
   }
 ]);
 
-// 1.3 PLANTILLA BASE PARA CREAR NUEVAS REGLAS PERSONALIZADAS
-/*
-db.reglas_personalizadas.insertOne({
-  "_id": "regla_categoria_nombrejuego_01",   // Identificador único
-  "juego": "Nombre del Juego",               // Ej: "Magic: The Gathering", "Carcassonne", "Yu-Gi-Oh"
-  "categoria": "Categoría del Juego",        // Ej: "TCG", "Estrategia / Eurogame", "Party Game", "Rol"
-  "tipo_evento": "Tipo de Evento",           // Ej: "Torneo Competitivo", "Partida Casual en Tienda", "Liga Mensual"
-  "formato": "Nombre del Formato (Opcional)",// Ej: "Estándar", "Commander", "Expandido"
-  "autor_regla": "Autor o Comunidad",        // Ej: "Comunidad Top 7", "Juez Oficial"
-  "jugadores": {
-    "minimo": 2,
-    "maximo": 4
-  },
-  "duracion_ronda_minutos": 45,              // (Opcional) Tiempo límite por ronda
-  "reglas_personalizadas": [                 // Lista de reglas o modificaciones
-    "Descripción de la regla personalizada 1",
-    "Descripción de la regla personalizada 2"
-  ],
-  "elementos_prohibidos_o_baneados": [       // (Opcional) Cartas, expansiones o piezas prohibidas
-    "Elemento prohibido 1"
-  ],
-  "configuracion_adicional": {               // (Opcional) Subdocumento para reglas específicas del juego
-    "puntos_para_ganar": 10,
-    "empate_permitido": false
-  },
-  "activo": true                             // true = regla vigente | false = regla inactiva
-});
-*/
-
 // 2.1 Obtener todas las reglas registradas en la colección
+use("top7_db");
 db.reglas_personalizadas.find();
 
 // 2.2 Buscar las reglas de un juego específico ("Pokémon TCG")
+use("top7_db");
 db.reglas_personalizadas.find({
   "juego": "Pokémon TCG"
 });
 
 // 2.3 Buscar en qué formatos está permitida la expansión "Obsidian Flames"
+use("top7_db");
 db.reglas_personalizadas.find({
   "expansiones_permitidas": "Obsidian Flames"
 });
 
 // 2.4 Buscar juegos que permitan 4 o más jugadores máximos ($gte = mayor o igual)
+use("top7_db");
 db.reglas_personalizadas.find({
   "jugadores.maximo": { "$gte": 4 }
 });
 
 // 3.1 Agregar una nueva regla personalizada al juego "Uno" usando $push (agregar a un arreglo)
+use("top7_db");
 db.reglas_personalizadas.updateOne(
   { "_id": "regla_casual_uno_01" },
   {
@@ -157,6 +140,7 @@ db.reglas_personalizadas.updateOne(
 );
 
 // 3.2 Modificar un atributo existente ($set): cambiar los puntos para ganar en Catan de 10 a 12
+use("top7_db");
 db.reglas_personalizadas.updateOne(
   { "_id": "regla_torneo_catan_01" },
   {
@@ -168,11 +152,13 @@ db.reglas_personalizadas.updateOne(
 );
 
 // 4.1 Eliminar una regla específica por su identificador (deleteOne)
+use("top7_db");
 db.reglas_personalizadas.deleteOne({
   "_id": "regla_casual_uno_01"
 });
 
 // 4.2 Eliminar todas las reglas que estén desactivadas (deleteMany)
+use("top7_db");
 db.reglas_personalizadas.deleteMany({
   "activo": false
 });
