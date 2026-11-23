@@ -1,10 +1,5 @@
 use("top7_db");
 
-
-// ============================================================================
-// 1. CREATE (Crear / Insertar documentos JSON en la colección)
-// ============================================================================
-
 // 1.1 Insertar un documento individual (insertOne) - Ejemplo "Uno" de preguntas.md
 db.reglas_personalizadas.insertOne({
   "_id": "regla_casual_uno_01",
@@ -107,8 +102,8 @@ db.reglas_personalizadas.insertMany([
 // 1.3 PLANTILLA BASE PARA CREAR NUEVAS REGLAS PERSONALIZADAS
 /*
 db.reglas_personalizadas.insertOne({
-  "_id": "regla_categoria_nombrejuego_01",   // Identificador único (o bórralo para que MongoDB genere un ObjectId automático)
-  "juego": "Nombre del Juego",               // Ej: "Magic: The Gathering", "Carcassonne", "Yu-Gi-Oh!"
+  "_id": "regla_categoria_nombrejuego_01",   // Identificador único
+  "juego": "Nombre del Juego",               // Ej: "Magic: The Gathering", "Carcassonne", "Yu-Gi-Oh"
   "categoria": "Categoría del Juego",        // Ej: "TCG", "Estrategia / Eurogame", "Party Game", "Rol"
   "tipo_evento": "Tipo de Evento",           // Ej: "Torneo Competitivo", "Partida Casual en Tienda", "Liga Mensual"
   "formato": "Nombre del Formato (Opcional)",// Ej: "Estándar", "Commander", "Expandido"
@@ -133,11 +128,6 @@ db.reglas_personalizadas.insertOne({
 });
 */
 
-
-// ============================================================================
-// 2. READ (Leer / Consultar documentos)
-// ============================================================================
-
 // 2.1 Obtener todas las reglas registradas en la colección
 db.reglas_personalizadas.find();
 
@@ -155,11 +145,6 @@ db.reglas_personalizadas.find({
 db.reglas_personalizadas.find({
   "jugadores.maximo": { "$gte": 4 }
 });
-
-
-// ============================================================================
-// 3. UPDATE (Actualizar / Modificar documentos existentes)
-// ============================================================================
 
 // 3.1 Agregar una nueva regla personalizada al juego "Uno" usando $push (agregar a un arreglo)
 db.reglas_personalizadas.updateOne(
@@ -181,11 +166,6 @@ db.reglas_personalizadas.updateOne(
     }
   }
 );
-
-
-// ============================================================================
-// 4. DELETE (Eliminar documentos)
-// ============================================================================
 
 // 4.1 Eliminar una regla específica por su identificador (deleteOne)
 db.reglas_personalizadas.deleteOne({
