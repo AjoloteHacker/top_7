@@ -1,0 +1,55 @@
+[
+  {
+    "_id": "regla_tcg_pokemon_01",
+    "juego": "Pokémon TCG",
+    "categoria": "TCG",
+    "tipo_evento": "Torneo Competitivo",
+    "formato": "Limitado",
+    "jugadores": {
+      "minimo": 2,
+      "maximo": 2
+    },
+    "duracion_ronda_minutos": 50,
+    "mejor_de": 3,
+    "expansiones_permitidas": [
+      "Dominio Delta"
+    ],
+    "expansiones_prohibidas": [
+      "Obsidian Flames"
+    ],
+    "reglas_especiales": [
+      "Mazo exacto de 60 cartas",
+      "Máximo 4 copias por carta con el mismo nombre (excepto energías básicas)",
+      "6 cartas de premio por partida"
+    ],
+    "activo": true
+  },
+  {
+    "_id": "regla_tcg_pokemon_02",
+    "juego": "Pokémon TCG",
+    "categoria": "TCG",
+    "tipo_evento": "Torneo Competitivo",
+    "formato": "Expandido",
+    "jugadores": {
+      "minimo": 2,
+      "maximo": 2
+    },
+    "duracion_ronda_minutos": 50,
+    "mejor_de": 3,
+    "expansiones_permitidas": [
+      "Dominio Delta",
+      "Obsidian Flames",
+      "Black & White en adelante"
+    ],
+    "cartas_baneadas": [
+      "Archeops (Noble Victories)",
+      "Chip-Chip Ice Axe",
+      "Forest of Giant Plants"
+    ],
+    "reglas_especiales": [
+      "Se permite el uso de cartas ACE SPEC (máximo 1 por mazo)",
+      "Se permite el uso de Pokémon V, EX y GX"
+    ],
+    "activo": true
+  }
+]
