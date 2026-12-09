@@ -642,6 +642,10 @@ textarea {
   color: #5ee3ad;
 }
 
+.stock-out {
+  color: #ff8a7a;
+}
+
 .sku {
   font-family: monospace;
   font-size: 0.8rem;
@@ -950,7 +954,7 @@ textarea {
 /* Products Grid */
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(265px, 100%), 1fr));
   gap: 18px;
 }
 
@@ -1006,6 +1010,8 @@ textarea {
   font-family: monospace;
   font-size: 0.74rem;
   opacity: 0.8;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .product-card h3 {
@@ -1035,6 +1041,11 @@ textarea {
   padding: 3px 8px;
   color: var(--ink);
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .product-card__footer {
@@ -1063,6 +1074,7 @@ textarea {
   font-weight: 700;
   padding: 3px 9px;
   border-radius: 999px;
+  white-space: nowrap;
 }
 
 .stock-badge--ok {
@@ -1160,6 +1172,10 @@ textarea {
   outline: none;
 }
 
+.event-create-form input[type="date"] {
+  color-scheme: dark;
+}
+
 .event-create-form select option {
   color: var(--ink);
   background: #fff;
@@ -1180,7 +1196,7 @@ textarea {
 
 .events-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
   gap: 18px;
 }
 
@@ -1206,6 +1222,7 @@ textarea {
   font-size: 0.82rem;
   color: #aeb7cb;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .event-card h3 {
@@ -1263,8 +1280,8 @@ textarea {
 /* Rules Grid */
 .rules-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
+  gap: 20px;
 }
 
 .rule-card {
@@ -1273,31 +1290,53 @@ textarea {
   border-radius: var(--radius-md);
   padding: 20px;
   box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.rule-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 10px;
+}
+
+.rule-card__id {
+  font-family: monospace;
+  font-size: 0.73rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 .rule-card__head {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
 .rule-card h3 {
   font-family: var(--font-display);
   font-size: 1.12rem;
   margin: 0;
+  line-height: 1.25;
 }
 
 .rule-card__type {
   display: inline-block;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 700;
+  line-height: 1.2;
   color: var(--primary);
   background: var(--danger-soft);
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 999px;
-  margin-bottom: 10px;
+  white-space: nowrap;
 }
 
 .rule-card ul {
@@ -1308,6 +1347,7 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  overflow-wrap: anywhere;
 }
 
 .mongo-toolbar {
@@ -1385,13 +1425,6 @@ textarea {
   gap: 10px;
 }
 
-.rule-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
-}
-
 .rule-card.is-inactive {
   opacity: 0.65;
   border-style: dashed;
@@ -1399,10 +1432,10 @@ textarea {
 
 .rule-card__actions {
   border-top: 1px solid var(--border);
-  padding-top: 10px;
+  padding-top: 12px;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .btn--xs {
@@ -1414,7 +1447,7 @@ textarea {
 /* Branches */
 .branches-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 20px;
 }
 
@@ -1533,12 +1566,14 @@ textarea {
 .review-card h3 {
   font-size: 1rem;
   margin: 0 0 6px;
+  overflow-wrap: anywhere;
 }
 
 .review-card p {
   margin: 0 0 12px;
   font-size: 0.88rem;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 .review-card__author {
@@ -1795,6 +1830,8 @@ textarea {
 .modal {
   position: relative;
   width: min(500px, 100%);
+  max-height: 90dvh;
+  overflow-y: auto;
   background: var(--surface);
   border-radius: var(--radius-lg);
   padding: 26px;
@@ -1857,6 +1894,12 @@ textarea {
   color: var(--muted);
 }
 
+.section--dark .empty-state {
+  background: var(--dark-card);
+  border-color: var(--dark-border);
+  color: #c2c9d9;
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .quick-cats__grid {
@@ -1903,6 +1946,12 @@ textarea {
   }
 }
 
+@media (min-width: 961px) {
+  .mobile-nav {
+    display: none;
+  }
+}
+
 @media (max-width: 560px) {
   .branch-picker__label {
     display: none;
@@ -1910,5 +1959,15 @@ textarea {
 
   .quick-cats__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 440px) {
+  .header__inner {
+    gap: 10px;
+  }
+
+  .cart-btn > span:nth-child(2) {
+    display: none;
   }
 }

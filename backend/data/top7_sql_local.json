@@ -105,8 +105,8 @@
       "nombre": "Top 7 Providencia",
       "numero_contacto": "+56 2 2345 6701",
       "email_contacto": "providencia@top7.cl",
-      "hora_apertura": "TIMESTAMP 2000-01-01 10:30:00",
-      "hora_cierre": "TIMESTAMP 2000-01-01 20:30:00",
+      "hora_apertura": "2000-01-01 10:30:00",
+      "hora_cierre": "2000-01-01 20:30:00",
       "calle_id": 1
     },
     {
@@ -114,8 +114,8 @@
       "nombre": "Top 7 Viña del Mar",
       "numero_contacto": "+56 32 276 5502",
       "email_contacto": "vina@top7.cl",
-      "hora_apertura": "TIMESTAMP 2000-01-01 11:00:00",
-      "hora_cierre": "TIMESTAMP 2000-01-01 21:00:00",
+      "hora_apertura": "2000-01-01 11:00:00",
+      "hora_cierre": "2000-01-01 21:00:00",
       "calle_id": 3
     },
     {
@@ -123,8 +123,8 @@
       "nombre": "Top 7 Concepción",
       "numero_contacto": "+56 41 291 8803",
       "email_contacto": "concepcion@top7.cl",
-      "hora_apertura": "TIMESTAMP 2000-01-01 10:00:00",
-      "hora_cierre": "TIMESTAMP 2000-01-01 20:00:00",
+      "hora_apertura": "2000-01-01 10:00:00",
+      "hora_cierre": "2000-01-01 20:00:00",
       "calle_id": 5
     }
   ],
@@ -296,8 +296,8 @@
     {
       "id": 1,
       "nombre": "Torneo Magic Draft de Viernes",
-      "inicio_evento": "TIMESTAMP 2026-09-18 19:00:00",
-      "final_evento": "TIMESTAMP 2026-09-18 23:00:00",
+      "inicio_evento": "2026-09-18 19:00:00",
+      "final_evento": "2026-09-18 23:00:00",
       "cupo_maximo": 16,
       "descripcion": "Draft de 8 rondas con sobres incluidos.",
       "categoria_evento_id": 1
@@ -305,8 +305,8 @@
     {
       "id": 2,
       "nombre": "Torneo Mitos y Leyendas Formato Libre",
-      "inicio_evento": "TIMESTAMP 2026-09-26 15:00:00",
-      "final_evento": "TIMESTAMP 2026-09-26 20:00:00",
+      "inicio_evento": "2026-09-26 15:00:00",
+      "final_evento": "2026-09-26 20:00:00",
       "cupo_maximo": 24,
       "descripcion": "Torneo clasificatorio de Mitos y Leyendas.",
       "categoria_evento_id": 1
@@ -314,8 +314,8 @@
     {
       "id": 3,
       "nombre": "Noche de Juegos de Mesa",
-      "inicio_evento": "TIMESTAMP 2026-10-02 19:00:00",
-      "final_evento": "TIMESTAMP 2026-10-02 23:00:00",
+      "inicio_evento": "2026-10-02 19:00:00",
+      "final_evento": "2026-10-02 23:00:00",
       "cupo_maximo": 30,
       "descripcion": "Noche abierta con biblioteca de juegos y anfitrión.",
       "categoria_evento_id": 3
@@ -323,8 +323,8 @@
     {
       "id": 4,
       "nombre": "Taller Introductorio de D&D",
-      "inicio_evento": "TIMESTAMP 2026-10-10 11:00:00",
-      "final_evento": "TIMESTAMP 2026-10-10 14:00:00",
+      "inicio_evento": "2026-10-10 11:00:00",
+      "final_evento": "2026-10-10 14:00:00",
       "cupo_maximo": 8,
       "descripcion": "Primera aventura guiada para nuevos jugadores de rol.",
       "categoria_evento_id": 2
@@ -332,8 +332,8 @@
     {
       "id": 5,
       "nombre": "Maratón de Catan",
-      "inicio_evento": "TIMESTAMP 2026-10-24 15:00:00",
-      "final_evento": "TIMESTAMP 2026-10-24 21:00:00",
+      "inicio_evento": "2026-10-24 15:00:00",
+      "final_evento": "2026-10-24 21:00:00",
       "cupo_maximo": 12,
       "descripcion": "Torneo por mesas con puntaje acumulado.",
       "categoria_evento_id": 1
@@ -341,8 +341,8 @@
     {
       "id": 6,
       "nombre": "Lanzamiento Nueva Expansión",
-      "inicio_evento": "TIMESTAMP 2026-10-30 18:00:00",
-      "final_evento": "TIMESTAMP 2026-10-30 21:00:00",
+      "inicio_evento": "2026-10-30 18:00:00",
+      "final_evento": "2026-10-30 21:00:00",
       "cupo_maximo": 40,
       "descripcion": "Presentación de novedades de la temporada y preventa.",
       "categoria_evento_id": 4
@@ -350,8 +350,8 @@
     {
       "id": 7,
       "nombre": "Taller Aprende a Jugar",
-      "inicio_evento": "TIMESTAMP 2026-11-07 11:00:00",
-      "final_evento": "TIMESTAMP 2026-11-07 14:00:00",
+      "inicio_evento": "2026-11-07 11:00:00",
+      "final_evento": "2026-11-07 14:00:00",
       "cupo_maximo": 15,
       "descripcion": "Explicación y partidas guiadas de juegos para principiantes.",
       "categoria_evento_id": 2
@@ -359,8 +359,8 @@
     {
       "id": 8,
       "nombre": "Tarde Familiar de Juegos",
-      "inicio_evento": "TIMESTAMP 2026-11-14 15:00:00",
-      "final_evento": "TIMESTAMP 2026-11-14 19:00:00",
+      "inicio_evento": "2026-11-14 15:00:00",
+      "final_evento": "2026-11-14 19:00:00",
       "cupo_maximo": 20,
       "descripcion": "Juegos para toda la familia con premios para niños.",
       "categoria_evento_id": 3
@@ -441,511 +441,511 @@
   "INSCRIPCION": [
     {
       "id": 1,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-16 17:00:00",
+      "fecha_inscripcion": "2026-09-16 17:00:00",
       "asistio": "N",
       "evento_id": 1
     },
     {
       "id": 2,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-08 15:45:00",
+      "fecha_inscripcion": "2026-09-08 15:45:00",
       "asistio": "S",
       "evento_id": 1
     },
     {
       "id": 3,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-08 12:00:00",
+      "fecha_inscripcion": "2026-09-08 12:00:00",
       "asistio": "S",
       "evento_id": 1
     },
     {
       "id": 4,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-16 10:45:00",
+      "fecha_inscripcion": "2026-09-16 10:45:00",
       "asistio": "S",
       "evento_id": 1
     },
     {
       "id": 5,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-07 19:30:00",
+      "fecha_inscripcion": "2026-09-07 19:30:00",
       "asistio": "S",
       "evento_id": 1
     },
     {
       "id": 6,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-13 14:45:00",
+      "fecha_inscripcion": "2026-09-13 14:45:00",
       "asistio": "N",
       "evento_id": 1
     },
     {
       "id": 7,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-09 20:30:00",
+      "fecha_inscripcion": "2026-09-09 20:30:00",
       "asistio": "S",
       "evento_id": 1
     },
     {
       "id": 8,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-09 13:45:00",
+      "fecha_inscripcion": "2026-09-09 13:45:00",
       "asistio": "S",
       "evento_id": 1
     },
     {
       "id": 9,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-15 09:30:00",
+      "fecha_inscripcion": "2026-09-15 09:30:00",
       "asistio": "S",
       "evento_id": 2
     },
     {
       "id": 10,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-19 15:45:00",
+      "fecha_inscripcion": "2026-09-19 15:45:00",
       "asistio": "N",
       "evento_id": 2
     },
     {
       "id": 11,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-19 21:45:00",
+      "fecha_inscripcion": "2026-09-19 21:45:00",
       "asistio": "S",
       "evento_id": 2
     },
     {
       "id": 12,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-17 15:45:00",
+      "fecha_inscripcion": "2026-09-17 15:45:00",
       "asistio": "S",
       "evento_id": 2
     },
     {
       "id": 13,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-13 18:15:00",
+      "fecha_inscripcion": "2026-09-13 18:15:00",
       "asistio": "S",
       "evento_id": 2
     },
     {
       "id": 14,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-12 20:00:00",
+      "fecha_inscripcion": "2026-09-12 20:00:00",
       "asistio": "S",
       "evento_id": 2
     },
     {
       "id": 15,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-19 11:45:00",
+      "fecha_inscripcion": "2026-09-19 11:45:00",
       "asistio": "N",
       "evento_id": 2
     },
     {
       "id": 16,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-12 19:45:00",
+      "fecha_inscripcion": "2026-09-12 19:45:00",
       "asistio": "S",
       "evento_id": 2
     },
     {
       "id": 17,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-14 13:45:00",
+      "fecha_inscripcion": "2026-09-14 13:45:00",
       "asistio": "S",
       "evento_id": 2
     },
     {
       "id": 18,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-21 21:45:00",
+      "fecha_inscripcion": "2026-09-21 21:45:00",
       "asistio": "S",
       "evento_id": 2
     },
     {
       "id": 19,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-25 12:30:00",
+      "fecha_inscripcion": "2026-09-25 12:30:00",
       "asistio": "S",
       "evento_id": 3
     },
     {
       "id": 20,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-01 11:45:00",
+      "fecha_inscripcion": "2026-10-01 11:45:00",
       "asistio": "S",
       "evento_id": 3
     },
     {
       "id": 21,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-24 12:30:00",
+      "fecha_inscripcion": "2026-09-24 12:30:00",
       "asistio": "S",
       "evento_id": 3
     },
     {
       "id": 22,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-24 21:45:00",
+      "fecha_inscripcion": "2026-09-24 21:45:00",
       "asistio": "S",
       "evento_id": 3
     },
     {
       "id": 23,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-23 13:30:00",
+      "fecha_inscripcion": "2026-09-23 13:30:00",
       "asistio": "S",
       "evento_id": 3
     },
     {
       "id": 24,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-19 16:30:00",
+      "fecha_inscripcion": "2026-09-19 16:30:00",
       "asistio": "S",
       "evento_id": 3
     },
     {
       "id": 25,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-29 20:45:00",
+      "fecha_inscripcion": "2026-09-29 20:45:00",
       "asistio": "N",
       "evento_id": 3
     },
     {
       "id": 26,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-21 16:30:00",
+      "fecha_inscripcion": "2026-09-21 16:30:00",
       "asistio": "S",
       "evento_id": 3
     },
     {
       "id": 27,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-20 11:45:00",
+      "fecha_inscripcion": "2026-09-20 11:45:00",
       "asistio": "N",
       "evento_id": 3
     },
     {
       "id": 28,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-30 16:00:00",
+      "fecha_inscripcion": "2026-09-30 16:00:00",
       "asistio": "S",
       "evento_id": 3
     },
     {
       "id": 29,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-28 10:00:00",
+      "fecha_inscripcion": "2026-09-28 10:00:00",
       "asistio": "S",
       "evento_id": 3
     },
     {
       "id": 30,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-27 11:00:00",
+      "fecha_inscripcion": "2026-09-27 11:00:00",
       "asistio": "S",
       "evento_id": 3
     },
     {
       "id": 31,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-30 20:15:00",
+      "fecha_inscripcion": "2026-09-30 20:15:00",
       "asistio": "S",
       "evento_id": 4
     },
     {
       "id": 32,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-02 18:30:00",
+      "fecha_inscripcion": "2026-10-02 18:30:00",
       "asistio": "S",
       "evento_id": 4
     },
     {
       "id": 33,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-29 11:30:00",
+      "fecha_inscripcion": "2026-09-29 11:30:00",
       "asistio": "S",
       "evento_id": 4
     },
     {
       "id": 34,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-03 17:15:00",
+      "fecha_inscripcion": "2026-10-03 17:15:00",
       "asistio": "S",
       "evento_id": 4
     },
     {
       "id": 35,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-08 10:00:00",
+      "fecha_inscripcion": "2026-10-08 10:00:00",
       "asistio": "S",
       "evento_id": 4
     },
     {
       "id": 36,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-29 21:00:00",
+      "fecha_inscripcion": "2026-09-29 21:00:00",
       "asistio": "S",
       "evento_id": 4
     },
     {
       "id": 37,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-16 19:30:00",
+      "fecha_inscripcion": "2026-10-16 19:30:00",
       "asistio": "N",
       "evento_id": 5
     },
     {
       "id": 38,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-16 10:45:00",
+      "fecha_inscripcion": "2026-10-16 10:45:00",
       "asistio": "N",
       "evento_id": 5
     },
     {
       "id": 39,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-16 11:15:00",
+      "fecha_inscripcion": "2026-10-16 11:15:00",
       "asistio": "N",
       "evento_id": 5
     },
     {
       "id": 40,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-17 16:15:00",
+      "fecha_inscripcion": "2026-10-17 16:15:00",
       "asistio": "N",
       "evento_id": 5
     },
     {
       "id": 41,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-13 17:45:00",
+      "fecha_inscripcion": "2026-10-13 17:45:00",
       "asistio": "N",
       "evento_id": 5
     },
     {
       "id": 42,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-23 19:15:00",
+      "fecha_inscripcion": "2026-10-23 19:15:00",
       "asistio": "N",
       "evento_id": 5
     },
     {
       "id": 43,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-23 09:45:00",
+      "fecha_inscripcion": "2026-10-23 09:45:00",
       "asistio": "N",
       "evento_id": 5
     },
     {
       "id": 44,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-16 16:00:00",
+      "fecha_inscripcion": "2026-10-16 16:00:00",
       "asistio": "N",
       "evento_id": 6
     },
     {
       "id": 45,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-27 12:15:00",
+      "fecha_inscripcion": "2026-10-27 12:15:00",
       "asistio": "N",
       "evento_id": 6
     },
     {
       "id": 46,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-27 15:30:00",
+      "fecha_inscripcion": "2026-10-27 15:30:00",
       "asistio": "N",
       "evento_id": 6
     },
     {
       "id": 47,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-23 15:00:00",
+      "fecha_inscripcion": "2026-10-23 15:00:00",
       "asistio": "N",
       "evento_id": 6
     },
     {
       "id": 48,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-23 11:30:00",
+      "fecha_inscripcion": "2026-10-23 11:30:00",
       "asistio": "N",
       "evento_id": 6
     },
     {
       "id": 49,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-27 16:45:00",
+      "fecha_inscripcion": "2026-10-27 16:45:00",
       "asistio": "N",
       "evento_id": 6
     },
     {
       "id": 50,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-17 13:45:00",
+      "fecha_inscripcion": "2026-10-17 13:45:00",
       "asistio": "N",
       "evento_id": 6
     },
     {
       "id": 51,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-27 17:45:00",
+      "fecha_inscripcion": "2026-10-27 17:45:00",
       "asistio": "N",
       "evento_id": 6
     },
     {
       "id": 52,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-22 17:30:00",
+      "fecha_inscripcion": "2026-10-22 17:30:00",
       "asistio": "N",
       "evento_id": 6
     },
     {
       "id": 53,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-16 12:15:00",
+      "fecha_inscripcion": "2026-10-16 12:15:00",
       "asistio": "N",
       "evento_id": 6
     },
     {
       "id": 54,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-29 16:30:00",
+      "fecha_inscripcion": "2026-10-29 16:30:00",
       "asistio": "N",
       "evento_id": 6
     },
     {
       "id": 55,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-23 21:15:00",
+      "fecha_inscripcion": "2026-10-23 21:15:00",
       "asistio": "N",
       "evento_id": 6
     },
     {
       "id": 56,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-29 11:30:00",
+      "fecha_inscripcion": "2026-10-29 11:30:00",
       "asistio": "N",
       "evento_id": 6
     },
     {
       "id": 57,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-21 12:00:00",
+      "fecha_inscripcion": "2026-10-21 12:00:00",
       "asistio": "N",
       "evento_id": 6
     },
     {
       "id": 58,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-20 17:15:00",
+      "fecha_inscripcion": "2026-10-20 17:15:00",
       "asistio": "N",
       "evento_id": 6
     },
     {
       "id": 59,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-28 18:30:00",
+      "fecha_inscripcion": "2026-10-28 18:30:00",
       "asistio": "N",
       "evento_id": 7
     },
     {
       "id": 60,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-27 11:00:00",
+      "fecha_inscripcion": "2026-10-27 11:00:00",
       "asistio": "N",
       "evento_id": 7
     },
     {
       "id": 61,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-25 10:45:00",
+      "fecha_inscripcion": "2026-10-25 10:45:00",
       "asistio": "N",
       "evento_id": 7
     },
     {
       "id": 62,
-      "fecha_inscripcion": "TIMESTAMP 2026-11-04 19:00:00",
+      "fecha_inscripcion": "2026-11-04 19:00:00",
       "asistio": "N",
       "evento_id": 7
     },
     {
       "id": 63,
-      "fecha_inscripcion": "TIMESTAMP 2026-10-25 20:15:00",
+      "fecha_inscripcion": "2026-10-25 20:15:00",
       "asistio": "N",
       "evento_id": 7
     },
     {
       "id": 64,
-      "fecha_inscripcion": "TIMESTAMP 2026-11-03 17:30:00",
+      "fecha_inscripcion": "2026-11-03 17:30:00",
       "asistio": "N",
       "evento_id": 8
     },
     {
       "id": 65,
-      "fecha_inscripcion": "TIMESTAMP 2026-11-09 13:30:00",
+      "fecha_inscripcion": "2026-11-09 13:30:00",
       "asistio": "N",
       "evento_id": 8
     },
     {
       "id": 66,
-      "fecha_inscripcion": "TIMESTAMP 2026-11-11 13:00:00",
+      "fecha_inscripcion": "2026-11-11 13:00:00",
       "asistio": "N",
       "evento_id": 8
     },
     {
       "id": 67,
-      "fecha_inscripcion": "TIMESTAMP 2026-11-13 21:30:00",
+      "fecha_inscripcion": "2026-11-13 21:30:00",
       "asistio": "N",
       "evento_id": 8
     },
     {
       "id": 68,
-      "fecha_inscripcion": "TIMESTAMP 2026-11-07 09:00:00",
+      "fecha_inscripcion": "2026-11-07 09:00:00",
       "asistio": "N",
       "evento_id": 8
     },
     {
       "id": 69,
-      "fecha_inscripcion": "TIMESTAMP 2026-11-10 13:00:00",
+      "fecha_inscripcion": "2026-11-10 13:00:00",
       "asistio": "N",
       "evento_id": 8
     },
     {
       "id": 70,
-      "fecha_inscripcion": "TIMESTAMP 2026-11-12 18:30:00",
+      "fecha_inscripcion": "2026-11-12 18:30:00",
       "asistio": "N",
       "evento_id": 8
     },
     {
       "id": 71,
-      "fecha_inscripcion": "TIMESTAMP 2026-11-08 18:00:00",
+      "fecha_inscripcion": "2026-11-08 18:00:00",
       "asistio": "N",
       "evento_id": 8
     },
     {
       "id": 72,
-      "fecha_inscripcion": "TIMESTAMP 2026-11-07 18:15:00",
+      "fecha_inscripcion": "2026-11-07 18:15:00",
       "asistio": "N",
       "evento_id": 8
     },
     {
       "id": 73,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-22 15:00:00",
+      "fecha_inscripcion": "2026-09-22 15:00:00",
       "asistio": "S",
       "evento_id": 9
     },
     {
       "id": 74,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-18 19:30:00",
+      "fecha_inscripcion": "2026-09-18 19:30:00",
       "asistio": "S",
       "evento_id": 9
     },
     {
       "id": 75,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-18 09:45:00",
+      "fecha_inscripcion": "2026-09-18 09:45:00",
       "asistio": "N",
       "evento_id": 9
     },
     {
       "id": 76,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-27 13:00:00",
+      "fecha_inscripcion": "2026-09-27 13:00:00",
       "asistio": "S",
       "evento_id": 9
     },
     {
       "id": 77,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-25 18:00:00",
+      "fecha_inscripcion": "2026-09-25 18:00:00",
       "asistio": "S",
       "evento_id": 9
     },
     {
       "id": 78,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-26 17:00:00",
+      "fecha_inscripcion": "2026-09-26 17:00:00",
       "asistio": "S",
       "evento_id": 9
     },
     {
       "id": 79,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-30 18:00:00",
+      "fecha_inscripcion": "2026-09-30 18:00:00",
       "asistio": "S",
       "evento_id": 9
     },
     {
       "id": 80,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-29 14:30:00",
+      "fecha_inscripcion": "2026-09-29 14:30:00",
       "asistio": "S",
       "evento_id": 10
     },
     {
       "id": 81,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-22 14:45:00",
+      "fecha_inscripcion": "2026-09-22 14:45:00",
       "asistio": "S",
       "evento_id": 10
     },
     {
       "id": 82,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-28 19:15:00",
+      "fecha_inscripcion": "2026-09-28 19:15:00",
       "asistio": "S",
       "evento_id": 10
     },
     {
       "id": 83,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-29 09:45:00",
+      "fecha_inscripcion": "2026-09-29 09:45:00",
       "asistio": "N",
       "evento_id": 10
     },
     {
       "id": 84,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-19 12:00:00",
+      "fecha_inscripcion": "2026-09-19 12:00:00",
       "asistio": "S",
       "evento_id": 10
     },
     {
       "id": 85,
-      "fecha_inscripcion": "TIMESTAMP 2026-09-23 15:30:00",
+      "fecha_inscripcion": "2026-09-23 15:30:00",
       "asistio": "N",
       "evento_id": 10
     }
@@ -2039,6 +2039,16 @@
       "rut": "12089117-0",
       "email": null,
       "telefono": "+56963785547"
+    },
+    {
+      "id": 21,
+      "primer_nombre": "Enrique",
+      "segundo_nombre": null,
+      "primer_apellido": "Vargas",
+      "segundo_apellido": null,
+      "rut": "10000021-K",
+      "email": null,
+      "telefono": null
     }
   ],
   "METODO_PAGO": [
@@ -2169,12 +2179,19 @@
       "mensaje": "Fui por fundas y no había. Me ofrecieron encargarlas, pero tardaban una semana.",
       "tipo_review_id": 2,
       "cliente_id": 12
+    },
+    {
+      "id": 13,
+      "titulo": "Mal Evento",
+      "mensaje": "Todo mal, un niño me vomito la ropa",
+      "tipo_review_id": 3,
+      "cliente_id": 21
     }
   ],
   "VENTA": [
     {
       "id": 1,
-      "fecha_venta": "DATE 2026-07-03",
+      "fecha_venta": "2026-07-03",
       "total": 167010,
       "nro_boleta": "B-100205",
       "sucursal_id": 1,
@@ -2184,7 +2201,7 @@
     },
     {
       "id": 2,
-      "fecha_venta": "DATE 2026-07-05",
+      "fecha_venta": "2026-07-05",
       "total": 37010,
       "nro_boleta": "B-100208",
       "sucursal_id": 2,
@@ -2194,7 +2211,7 @@
     },
     {
       "id": 3,
-      "fecha_venta": "DATE 2026-07-06",
+      "fecha_venta": "2026-07-06",
       "total": 44900,
       "nro_boleta": "B-100215",
       "sucursal_id": 1,
@@ -2204,7 +2221,7 @@
     },
     {
       "id": 4,
-      "fecha_venta": "DATE 2026-07-06",
+      "fecha_venta": "2026-07-06",
       "total": 80400,
       "nro_boleta": "B-100226",
       "sucursal_id": 2,
@@ -2214,7 +2231,7 @@
     },
     {
       "id": 5,
-      "fecha_venta": "DATE 2026-07-11",
+      "fecha_venta": "2026-07-11",
       "total": 59800,
       "nro_boleta": "B-100229",
       "sucursal_id": 1,
@@ -2224,7 +2241,7 @@
     },
     {
       "id": 6,
-      "fecha_venta": "DATE 2026-07-11",
+      "fecha_venta": "2026-07-11",
       "total": 39700,
       "nro_boleta": "B-100240",
       "sucursal_id": 2,
@@ -2234,7 +2251,7 @@
     },
     {
       "id": 7,
-      "fecha_venta": "DATE 2026-07-13",
+      "fecha_venta": "2026-07-13",
       "total": 79800,
       "nro_boleta": "B-100244",
       "sucursal_id": 3,
@@ -2244,7 +2261,7 @@
     },
     {
       "id": 8,
-      "fecha_venta": "DATE 2026-07-14",
+      "fecha_venta": "2026-07-14",
       "total": 69700,
       "nro_boleta": "B-100252",
       "sucursal_id": 3,
@@ -2254,7 +2271,7 @@
     },
     {
       "id": 9,
-      "fecha_venta": "DATE 2026-07-18",
+      "fecha_venta": "2026-07-18",
       "total": 152520,
       "nro_boleta": "B-100259",
       "sucursal_id": 1,
@@ -2264,7 +2281,7 @@
     },
     {
       "id": 10,
-      "fecha_venta": "DATE 2026-07-19",
+      "fecha_venta": "2026-07-19",
       "total": 118500,
       "nro_boleta": "B-100265",
       "sucursal_id": 3,
@@ -2274,7 +2291,7 @@
     },
     {
       "id": 11,
-      "fecha_venta": "DATE 2026-07-21",
+      "fecha_venta": "2026-07-21",
       "total": 87775,
       "nro_boleta": "B-100274",
       "sucursal_id": 1,
@@ -2284,7 +2301,7 @@
     },
     {
       "id": 12,
-      "fecha_venta": "DATE 2026-07-23",
+      "fecha_venta": "2026-07-23",
       "total": 14220,
       "nro_boleta": "B-100282",
       "sucursal_id": 2,
@@ -2294,7 +2311,7 @@
     },
     {
       "id": 13,
-      "fecha_venta": "DATE 2026-07-28",
+      "fecha_venta": "2026-07-28",
       "total": 104310,
       "nro_boleta": "B-100286",
       "sucursal_id": 3,
@@ -2304,7 +2321,7 @@
     },
     {
       "id": 14,
-      "fecha_venta": "DATE 2026-08-03",
+      "fecha_venta": "2026-08-03",
       "total": 56520,
       "nro_boleta": "B-100291",
       "sucursal_id": 1,
@@ -2314,7 +2331,7 @@
     },
     {
       "id": 15,
-      "fecha_venta": "DATE 2026-08-03",
+      "fecha_venta": "2026-08-03",
       "total": 28310,
       "nro_boleta": "B-100302",
       "sucursal_id": 3,
@@ -2324,7 +2341,7 @@
     },
     {
       "id": 16,
-      "fecha_venta": "DATE 2026-08-08",
+      "fecha_venta": "2026-08-08",
       "total": 14900,
       "nro_boleta": "B-100308",
       "sucursal_id": 1,
@@ -2334,7 +2351,7 @@
     },
     {
       "id": 17,
-      "fecha_venta": "DATE 2026-08-09",
+      "fecha_venta": "2026-08-09",
       "total": 17910,
       "nro_boleta": "B-100315",
       "sucursal_id": 2,
@@ -2344,7 +2361,7 @@
     },
     {
       "id": 18,
-      "fecha_venta": "DATE 2026-08-09",
+      "fecha_venta": "2026-08-09",
       "total": 91500,
       "nro_boleta": "B-100322",
       "sucursal_id": 3,
@@ -2354,7 +2371,7 @@
     },
     {
       "id": 19,
-      "fecha_venta": "DATE 2026-08-12",
+      "fecha_venta": "2026-08-12",
       "total": 97610,
       "nro_boleta": "B-100326",
       "sucursal_id": 2,
@@ -2364,7 +2381,7 @@
     },
     {
       "id": 20,
-      "fecha_venta": "DATE 2026-08-17",
+      "fecha_venta": "2026-08-17",
       "total": 183600,
       "nro_boleta": "B-100337",
       "sucursal_id": 1,
@@ -2374,7 +2391,7 @@
     },
     {
       "id": 21,
-      "fecha_venta": "DATE 2026-08-18",
+      "fecha_venta": "2026-08-18",
       "total": 62310,
       "nro_boleta": "B-100342",
       "sucursal_id": 3,
@@ -2384,7 +2401,7 @@
     },
     {
       "id": 22,
-      "fecha_venta": "DATE 2026-08-19",
+      "fecha_venta": "2026-08-19",
       "total": 90020,
       "nro_boleta": "B-100347",
       "sucursal_id": 2,
@@ -2394,7 +2411,7 @@
     },
     {
       "id": 23,
-      "fecha_venta": "DATE 2026-08-20",
+      "fecha_venta": "2026-08-20",
       "total": 114025,
       "nro_boleta": "B-100357",
       "sucursal_id": 2,
@@ -2404,7 +2421,7 @@
     },
     {
       "id": 24,
-      "fecha_venta": "DATE 2026-08-22",
+      "fecha_venta": "2026-08-22",
       "total": 127400,
       "nro_boleta": "B-100365",
       "sucursal_id": 3,
@@ -2414,7 +2431,7 @@
     },
     {
       "id": 25,
-      "fecha_venta": "DATE 2026-09-04",
+      "fecha_venta": "2026-09-04",
       "total": 72720,
       "nro_boleta": "B-100369",
       "sucursal_id": 1,
@@ -2424,7 +2441,7 @@
     },
     {
       "id": 26,
-      "fecha_venta": "DATE 2026-09-05",
+      "fecha_venta": "2026-09-05",
       "total": 59800,
       "nro_boleta": "B-100380",
       "sucursal_id": 2,
@@ -2434,7 +2451,7 @@
     },
     {
       "id": 27,
-      "fecha_venta": "DATE 2026-09-05",
+      "fecha_venta": "2026-09-05",
       "total": 39900,
       "nro_boleta": "B-100386",
       "sucursal_id": 3,
@@ -2444,7 +2461,7 @@
     },
     {
       "id": 28,
-      "fecha_venta": "DATE 2026-09-07",
+      "fecha_venta": "2026-09-07",
       "total": 37905,
       "nro_boleta": "B-100392",
       "sucursal_id": 2,
@@ -2454,7 +2471,7 @@
     },
     {
       "id": 29,
-      "fecha_venta": "DATE 2026-09-07",
+      "fecha_venta": "2026-09-07",
       "total": 53110,
       "nro_boleta": "B-100398",
       "sucursal_id": 1,
@@ -2464,7 +2481,7 @@
     },
     {
       "id": 30,
-      "fecha_venta": "DATE 2026-09-08",
+      "fecha_venta": "2026-09-08",
       "total": 147125,
       "nro_boleta": "B-100404",
       "sucursal_id": 2,
@@ -2474,7 +2491,7 @@
     },
     {
       "id": 31,
-      "fecha_venta": "DATE 2026-09-09",
+      "fecha_venta": "2026-09-09",
       "total": 9800,
       "nro_boleta": "B-100415",
       "sucursal_id": 1,
@@ -2484,7 +2501,7 @@
     },
     {
       "id": 32,
-      "fecha_venta": "DATE 2026-09-12",
+      "fecha_venta": "2026-09-12",
       "total": 71710,
       "nro_boleta": "B-100418",
       "sucursal_id": 3,
@@ -2494,7 +2511,7 @@
     },
     {
       "id": 33,
-      "fecha_venta": "DATE 2026-09-13",
+      "fecha_venta": "2026-09-13",
       "total": 44900,
       "nro_boleta": "B-100424",
       "sucursal_id": 3,
@@ -2504,7 +2521,7 @@
     },
     {
       "id": 34,
-      "fecha_venta": "DATE 2026-09-20",
+      "fecha_venta": "2026-09-20",
       "total": 49800,
       "nro_boleta": "B-100432",
       "sucursal_id": 2,
@@ -2514,7 +2531,7 @@
     },
     {
       "id": 35,
-      "fecha_venta": "DATE 2026-09-21",
+      "fecha_venta": "2026-09-21",
       "total": 136610,
       "nro_boleta": "B-100441",
       "sucursal_id": 2,
@@ -2524,7 +2541,7 @@
     },
     {
       "id": 36,
-      "fecha_venta": "DATE 2026-09-23",
+      "fecha_venta": "2026-09-23",
       "total": 42655,
       "nro_boleta": "B-100448",
       "sucursal_id": 1,
@@ -2534,7 +2551,7 @@
     },
     {
       "id": 37,
-      "fecha_venta": "DATE 2026-09-28",
+      "fecha_venta": "2026-09-28",
       "total": 129300,
       "nro_boleta": "B-100452",
       "sucursal_id": 3,
@@ -2544,7 +2561,7 @@
     },
     {
       "id": 38,
-      "fecha_venta": "DATE 2026-09-28",
+      "fecha_venta": "2026-09-28",
       "total": 87805,
       "nro_boleta": "B-100459",
       "sucursal_id": 3,
@@ -2554,7 +2571,7 @@
     },
     {
       "id": 39,
-      "fecha_venta": "DATE 2026-09-30",
+      "fecha_venta": "2026-09-30",
       "total": 33710,
       "nro_boleta": "B-100466",
       "sucursal_id": 2,
@@ -2564,7 +2581,7 @@
     },
     {
       "id": 40,
-      "fecha_venta": "DATE 2026-10-02",
+      "fecha_venta": "2026-10-02",
       "total": 91710,
       "nro_boleta": "B-100473",
       "sucursal_id": 1,
@@ -2574,7 +2591,7 @@
     },
     {
       "id": 41,
-      "fecha_venta": "DATE 2026-10-02",
+      "fecha_venta": "2026-10-02",
       "total": 145620,
       "nro_boleta": "B-100481",
       "sucursal_id": 2,
@@ -2584,7 +2601,7 @@
     },
     {
       "id": 42,
-      "fecha_venta": "DATE 2026-10-03",
+      "fecha_venta": "2026-10-03",
       "total": 97600,
       "nro_boleta": "B-100490",
       "sucursal_id": 3,
@@ -2594,7 +2611,7 @@
     },
     {
       "id": 43,
-      "fecha_venta": "DATE 2026-10-03",
+      "fecha_venta": "2026-10-03",
       "total": 126420,
       "nro_boleta": "B-100495",
       "sucursal_id": 1,
@@ -2604,7 +2621,7 @@
     },
     {
       "id": 44,
-      "fecha_venta": "DATE 2026-10-10",
+      "fecha_venta": "2026-10-10",
       "total": 42540,
       "nro_boleta": "B-100505",
       "sucursal_id": 3,
@@ -2614,7 +2631,7 @@
     },
     {
       "id": 45,
-      "fecha_venta": "DATE 2026-10-12",
+      "fecha_venta": "2026-10-12",
       "total": 131255,
       "nro_boleta": "B-100511",
       "sucursal_id": 2,

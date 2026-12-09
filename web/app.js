@@ -155,6 +155,32 @@
       .replace(/'/g, "&#39;");
   }
 
+  function getActiveBranch() {
+    return state.sucursales.find((b) => b.id === state.branchId) || state.sucursales[0];
+  }
+
+  function getProductStock(product) {
+    if (!product || !product.stockPorSucursal) return 0;
+    const raw = product.stockPorSucursal[state.branchId] ?? product.stockPorSucursal[String(state.branchId)];
+    return Math.max(0, Number(raw || 0));
+  }
+
+  let toastTimer = null;
+  function showToast(message) {
+    if (!el.toast) return;
+    el.toast.textContent = String(message || "");
+    el.toast.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.toast.hidden = true;
+    }, 3400);
+  }
+
+  function openModal(html) {
+    el.modalContent.innerHTML = html;
+    el.modalBackdrop.hidden = false;
+  }
+
   function closeModal() {
     el.modalBackdrop.hidden = true;
   }
@@ -215,16 +241,20 @@
     }
   }
 
+  let mongoReqSeq = 0;
   async function refreshMongoRules() {
     if (!state.apiOnline) {
       renderRules();
       return;
     }
+    const seq = ++mongoReqSeq;
     const params = new URLSearchParams();
     if (state.mongoSearch.trim()) params.set("juego", state.mongoSearch.trim());
     if (state.mongoFourPlus) params.set("min_jugadores_max", "4");
     const qs = params.toString();
-    state.reglasMongo = await apiRequest(`/api/mongo/reglas${qs ? `?${qs}` : ""}`);
+    const reglas = await apiRequest(`/api/mongo/reglas${qs ? `?${qs}` : ""}`);
+    if (seq !== mongoReqSeq) return;
+    state.reglasMongo = reglas;
     renderRules();
   }
 
@@ -268,6 +298,7 @@
     if (catan) {
       const stock = getProductStock(catan);
       el.heroCatanStock.textContent = stock > 0 ? `${stock} un. disponibles` : "Sin stock";
+      el.heroCatanStock.className = stock > 0 ? "stock-ok" : "stock-out";
       el.heroAddCatan.disabled = stock <= 0;
     }
   }
@@ -379,6 +410,16 @@
       (ev) => state.eventCategory === "Todas" || ev.categoria === state.eventCategory
     );
 
+    if (filtered.length === 0) {
+      el.eventsGrid.innerHTML = `
+        <div class="empty-state">
+          <strong>No hay eventos programados en esta categoría por ahora.</strong>
+          <p>Prueba otra categoría o publica un nuevo torneo con el botón "Crear torneo".</p>
+        </div>
+      `;
+      return;
+    }
+
     el.eventsGrid.innerHTML = filtered
       .map((ev) => {
         const isEnrolled = Boolean(state.enrolledMap[String(ev.id)]);
@@ -478,9 +519,12 @@
     el.rulesGrid.innerHTML = docs
       .map((doc) => {
         const isActive = doc.activo !== false;
-        const jug = doc.jugadores
-          ? `${doc.jugadores.minimo}-${doc.jugadores.maximo} jug.`
-          : doc.jugadores_texto || "General";
+        const jug =
+          doc.jugadores && doc.jugadores.minimo != null && doc.jugadores.maximo != null
+            ? doc.jugadores.minimo === doc.jugadores.maximo
+              ? `${doc.jugadores.minimo} jug.`
+              : `${doc.jugadores.minimo}-${doc.jugadores.maximo} jug.`
+            : doc.jugadores_texto || "General";
         const titulo = doc.formato ? `${doc.juego} (${doc.formato})` : doc.juego || doc._id;
         const pushField = Array.isArray(doc.reglas_especiales) ? "reglas_especiales" : "reglas_personalizadas";
         const bullets = extractRuleBullets(doc);
@@ -488,9 +532,9 @@
         return `
           <article class="rule-card ${isActive ? "" : "is-inactive"}">
             <div>
-              <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; margin-bottom:8px;">
-                <span class="rule-card__type" style="margin-bottom:0;">${escapeHtml(doc.tipo_evento || doc.categoria || "Reglamento de tienda")}</span>
-                <span class="product-card__sku">${escapeHtml(doc._id)}</span>
+              <div class="rule-card__top">
+                <span class="rule-card__type">${escapeHtml(doc.tipo_evento || doc.categoria || "Reglamento de tienda")}</span>
+                <span class="rule-card__id">${escapeHtml(doc._id)}</span>
               </div>
               <div class="rule-card__head">
                 <h3>${escapeHtml(titulo)}</h3>
@@ -569,6 +613,16 @@
     const filtered = state.reviews.filter(
       (r) => state.reviewType === "Todas" || r.tipo === state.reviewType
     );
+
+    if (filtered.length === 0) {
+      el.reviewsGrid.innerHTML = `
+        <div class="empty-state">
+          <strong>Aún no hay reseñas en esta categoría.</strong>
+          <p>Sé el primero en compartir tu experiencia usando el formulario.</p>
+        </div>
+      `;
+      return;
+    }
 
     el.reviewsGrid.innerHTML = filtered
       .map(
@@ -694,6 +748,9 @@
   function switchBranch(newBranchId) {
     state.branchId = Number(newBranchId);
     el.branchSelect.value = String(state.branchId);
+    if (el.eventNewBranch) {
+      el.eventNewBranch.value = String(state.branchId);
+    }
 
     state.cart = state.cart
       .map((item) => {
@@ -751,20 +808,33 @@
     selectCategory(quickBtn.dataset.quickCat, true);
   });
 
+  let bannerTimer = null;
+  function resetBannerTimer() {
+    if (bannerTimer) clearInterval(bannerTimer);
+    bannerTimer = setInterval(() => showBannerSlide(currentSlide + 1), 6500);
+  }
+
   if (el.bannerPrev) {
-    el.bannerPrev.addEventListener("click", () => showBannerSlide(currentSlide - 1));
+    el.bannerPrev.addEventListener("click", () => {
+      showBannerSlide(currentSlide - 1);
+      resetBannerTimer();
+    });
   }
   if (el.bannerNext) {
-    el.bannerNext.addEventListener("click", () => showBannerSlide(currentSlide + 1));
+    el.bannerNext.addEventListener("click", () => {
+      showBannerSlide(currentSlide + 1);
+      resetBannerTimer();
+    });
   }
   if (el.bannerDots) {
     el.bannerDots.addEventListener("click", (e) => {
       const dot = e.target.closest("[data-slide]");
       if (!dot) return;
       showBannerSlide(Number(dot.dataset.slide));
+      resetBannerTimer();
     });
   }
-  setInterval(() => showBannerSlide(currentSlide + 1), 6500);
+  resetBannerTimer();
 
   el.playersFilter.addEventListener("change", (e) => {
     state.players = e.target.value;
@@ -930,14 +1000,29 @@
     const existingInsc = state.enrolledMap[String(evId)];
     try {
       if (existingInsc) {
-        if (state.apiOnline && typeof existingInsc === "number") {
-          await apiRequest(`/api/sql/inscripciones/${existingInsc}`, { method: "DELETE" });
+        if (state.apiOnline) {
+          if (typeof existingInsc === "number") {
+            try {
+              await apiRequest(`/api/sql/inscripciones/${existingInsc}`, { method: "DELETE" });
+              ev.inscritos = Math.max(0, ev.inscritos - 1);
+              showToast(`Inscripción cancelada en ${ev.nombre}`);
+            } catch (delErr) {
+              if (/no encontrada/i.test(delErr.message)) {
+                showToast("La inscripción previa ya no estaba vigente; cupo liberado.");
+              } else {
+                throw delErr;
+              }
+            }
+          } else {
+            showToast(`Estado de inscripción sincronizado en ${ev.nombre}`);
+          }
+        } else {
+          ev.inscritos = Math.max(0, ev.inscritos - 1);
+          showToast(`Inscripción cancelada en ${ev.nombre}`);
         }
         delete state.enrolledMap[String(evId)];
-        ev.inscritos = Math.max(0, ev.inscritos - 1);
         saveEnrolledMap();
         renderEvents();
-        showToast(`Inscripción cancelada en ${ev.nombre}`);
         return;
       }
 
@@ -971,6 +1056,8 @@
       `);
     } catch (err) {
       showToast(err.message);
+    } finally {
+      el.checkoutBtn.disabled = state.cart.length === 0;
     }
   });
 
@@ -1000,12 +1087,15 @@
       .map((l) => l.trim())
       .filter(Boolean);
 
+    const minJug = Math.max(1, Number(el.mongoNewMin.value) || 2);
+    const maxJug = Math.max(minJug, Number(el.mongoNewMax.value) || 4);
+
     const payload = {
       juego: el.mongoNewGame.value.trim(),
       tipo_evento: el.mongoNewEvent.value.trim() || "Torneo en Tienda",
       jugadores: {
-        minimo: Number(el.mongoNewMin.value) || 2,
-        maximo: Number(el.mongoNewMax.value) || 4
+        minimo: minJug,
+        maximo: maxJug
       },
       reglas_personalizadas: lines.length ? lines : ["Regla oficial de tienda Top 7"],
       activo: true
@@ -1035,6 +1125,8 @@
       showToast("Regla guardada en el reglamento de tienda.");
     } catch (err) {
       showToast(err.message);
+    } finally {
+      el.checkoutBtn.disabled = state.cart.length === 0;
     }
   });
 
@@ -1052,6 +1144,8 @@
       }
     } catch (err) {
       showToast(err.message);
+    } finally {
+      el.checkoutBtn.disabled = state.cart.length === 0;
     }
   });
 
@@ -1116,6 +1210,8 @@
       }
     } catch (err) {
       showToast(err.message);
+    } finally {
+      el.checkoutBtn.disabled = state.cart.length === 0;
     }
   });
 
@@ -1157,10 +1253,18 @@
         state.reviews.unshift({ id: Date.now(), ...payload });
       }
       el.reviewForm.reset();
+      if (state.reviewType !== "Todas" && state.reviewType !== payload.tipo) {
+        state.reviewType = "Todas";
+        el.reviewFilters.querySelectorAll(".pill").forEach((p) => {
+          p.classList.toggle("is-active", p.dataset.reviewType === "Todas");
+        });
+      }
       renderReviews();
       showToast("¡Gracias! Tu reseña ha sido publicada.");
     } catch (err) {
       showToast(err.message);
+    } finally {
+      el.checkoutBtn.disabled = state.cart.length === 0;
     }
   });
 
@@ -1191,13 +1295,14 @@
   });
 
   el.checkoutBtn.addEventListener("click", async () => {
-    if (state.cart.length === 0) return;
+    if (state.cart.length === 0 || el.checkoutBtn.disabled) return;
 
     const branch = getActiveBranch();
     const metodoPagoId = Number(el.paymentMethodSelect.value) || 5;
     const metodoPagoLabel =
       el.paymentMethodSelect.options[el.paymentMethodSelect.selectedIndex]?.textContent || "Webpay";
 
+    el.checkoutBtn.disabled = true;
     try {
       let receipt;
       if (state.apiOnline) {
@@ -1260,6 +1365,8 @@
       `);
     } catch (err) {
       showToast(err.message);
+    } finally {
+      el.checkoutBtn.disabled = state.cart.length === 0;
     }
   });
 
@@ -1267,6 +1374,15 @@
   el.modalBackdrop.addEventListener("click", (e) => {
     if (e.target === el.modalBackdrop || e.target.id === "modal-ok-btn") {
       closeModal();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (!el.modalBackdrop.hidden) {
+      closeModal();
+    } else if (!el.cartDrawer.hidden) {
+      closeCart();
     }
   });
 

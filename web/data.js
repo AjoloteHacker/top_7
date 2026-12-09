@@ -70,11 +70,11 @@ window.TOP7_DATA.CATEGORIAS_PRODUCTO = [
 ];
 
 window.TOP7_DATA.METODOS_PAGO = [
-  "Webpay",
+  "Efectivo",
   "Tarjeta de Débito",
   "Tarjeta de Crédito",
   "Transferencia Bancaria",
-  "Efectivo"
+  "Webpay"
 ];
 
 // Fórmula exacta de poblar_tablas.sql: MOD(s.id * 17 + p.id * 13, 40) + 2

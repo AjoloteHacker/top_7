@@ -174,7 +174,8 @@ export class MongoRulesStore {
     if (this._collection) {
       const filter = {};
       if (juego && juego.trim()) {
-        filter.juego = { $regex: juego.trim(), $options: "i" };
+        const escaped = juego.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        filter.juego = { $regex: escaped, $options: "i" };
       }
       if (expansionPermitida && expansionPermitida.trim()) {
         filter.expansiones_permitidas = expansionPermitida.trim();

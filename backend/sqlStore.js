@@ -41,6 +41,7 @@ function splitSqlValues(valuesStr) {
   for (let i = 0; i < valuesStr.length; i += 1) {
     const ch = valuesStr[i];
     if (ch === "'") {
+      current += ch;
       if (inString && valuesStr[i + 1] === "'") {
         current += "'";
         i += 1;
@@ -62,19 +63,52 @@ function splitSqlValues(valuesStr) {
   return tokens;
 }
 
+function unquoteSqlString(raw) {
+  return raw.slice(1, -1).replace(/''/g, "'");
+}
+
 function parseSqlToken(raw) {
   const trimmed = raw.trim();
   if (/^NULL$/i.test(trimmed)) return null;
-  if (/^TIMESTAMP\s+'/i.test(trimmed)) {
-    return trimmed.replace(/^TIMESTAMP\s+'([^']+)'$/i, "$1");
+  if (/^TIMESTAMP\s+'[^']*'$/i.test(trimmed)) {
+    return trimmed.replace(/^TIMESTAMP\s+'([^']*)'$/i, "$1");
   }
-  if (/^DATE\s+'/i.test(trimmed)) {
-    return trimmed.replace(/^DATE\s+'([^']+)'$/i, "$1");
+  if (/^DATE\s+'[^']*'$/i.test(trimmed)) {
+    return trimmed.replace(/^DATE\s+'([^']*)'$/i, "$1");
+  }
+  if (trimmed.startsWith("'") && trimmed.endsWith("'") && trimmed.length >= 2) {
+    return unquoteSqlString(trimmed);
   }
   if (/^-?\d+(\.\d+)?$/.test(trimmed)) {
     return Number(trimmed);
   }
   return trimmed;
+}
+
+function stripSqlTemporalPrefix(val) {
+  if (typeof val !== "string") return val;
+  return val.replace(/^(?:TIMESTAMP|DATE)\s+/i, "").trim();
+}
+
+function normalizeLocalDbTemporals(db) {
+  let changed = false;
+  const cleanField = (row, key) => {
+    if (row && typeof row[key] === "string" && /^(?:TIMESTAMP|DATE)\s+/i.test(row[key])) {
+      row[key] = stripSqlTemporalPrefix(row[key]);
+      changed = true;
+    }
+  };
+  (db.SUCURSAL || []).forEach((r) => {
+    cleanField(r, "hora_apertura");
+    cleanField(r, "hora_cierre");
+  });
+  (db.TIPO_EVENTO || []).forEach((r) => {
+    cleanField(r, "inicio_evento");
+    cleanField(r, "final_evento");
+  });
+  (db.INSCRIPCION || []).forEach((r) => cleanField(r, "fecha_inscripcion"));
+  (db.VENTA || []).forEach((r) => cleanField(r, "fecha_venta"));
+  return changed;
 }
 
 function parsePoblaSql() {
@@ -205,6 +239,9 @@ export class SqlStore {
   _ensureLocalDb() {
     if (fs.existsSync(SQL_LOCAL_JSON_PATH)) {
       this._localDb = JSON.parse(fs.readFileSync(SQL_LOCAL_JSON_PATH, "utf-8"));
+      if (normalizeLocalDbTemporals(this._localDb)) {
+        this._saveLocalDb();
+      }
       return;
     }
     this._localDb = parsePoblaSql();
@@ -685,7 +722,17 @@ export class SqlStore {
     const clienteId = Number(payload.cliente_id || 1);
     const metodoPagoId = Number(payload.metodo_pago_id || 5);
     const empleadoId = Number(payload.empleado_id || (sucursalId === 1 ? 2 : sucursalId === 2 ? 6 : 10));
-    const items = Array.isArray(payload.items) ? payload.items : [];
+    const rawItems = Array.isArray(payload.items) ? payload.items : [];
+    const aggregatedMap = new Map();
+    for (const item of rawItems) {
+      const productoId = Number(item.producto_id);
+      const cantidad = Math.max(1, Math.floor(Number(item.cantidad || 1)));
+      if (!Number.isInteger(productoId) || productoId <= 0) {
+        throw new SqlBusinessError("ID de producto inválido en el carrito.");
+      }
+      aggregatedMap.set(productoId, (aggregatedMap.get(productoId) || 0) + cantidad);
+    }
+    const items = Array.from(aggregatedMap, ([producto_id, cantidad]) => ({ producto_id, cantidad }));
 
     if (items.length === 0) {
       throw new SqlBusinessError("La venta debe incluir al menos un producto.");
@@ -993,9 +1040,17 @@ export class SqlStore {
       throw new SqlBusinessError("Debe indicar 'nombre' y 'descripcion' del torneo.");
     }
 
+    const parseHourPart = (raw, fallback) => {
+      const m = String(raw || "").match(/^(\d{1,2}):(\d{2})$/);
+      if (!m) return fallback;
+      const hh = Number(m[1]);
+      const mm = Number(m[2]);
+      if (hh < 0 || hh > 23 || mm < 0 || mm > 59) return fallback;
+      return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}:00`;
+    };
     const [hIniRaw, hFinRaw] = horario.split("-").map((s) => s.trim());
-    const hIni = /^\d{2}:\d{2}$/.test(hIniRaw || "") ? `${hIniRaw}:00` : "19:00:00";
-    const hFin = /^\d{2}:\d{2}$/.test(hFinRaw || "") ? `${hFinRaw}:00` : "23:00:00";
+    const hIni = parseHourPart(hIniRaw, "19:00:00");
+    const hFin = parseHourPart(hFinRaw, "23:00:00");
     const inicioTs = `${fechaIso} ${hIni}`;
     const finalTs = `${fechaIso} ${hFin}`;
 
@@ -1072,6 +1127,43 @@ export class SqlStore {
   }
 
   async consultarAsistenciaPorFecha(fechaIso) {
+    if (this.engine === "oracle") {
+      return this._withOracle(async (conn) => {
+        const evRes = await conn.execute(
+          `SELECT e.id, e.nombre
+           FROM EVENTO e
+           JOIN TIPO_EVENTO te ON e.TIPO_EVENTO_id = te.id
+           WHERE TO_CHAR(te.inicio_evento, 'YYYY-MM-DD') = :fecha
+           ORDER BY e.id`,
+          { fecha: fechaIso }
+        );
+        const eventos = [];
+        for (const ev of evRes.rows) {
+          const insRes = await conn.execute(
+            `SELECT id, TO_CHAR(fecha_inscripcion, 'YYYY-MM-DD HH24:MI:SS') AS fecha_inscripcion, asistio, evento_id
+             FROM INSCRIPCION WHERE EVENTO_id = :ev_id ORDER BY id`,
+            { ev_id: ev.ID }
+          );
+          eventos.push({
+            evento_id: ev.ID,
+            nombre: ev.NOMBRE,
+            total_inscritos: insRes.rows.length,
+            inscripciones: insRes.rows.map((i) => ({
+              id: i.ID,
+              fecha_inscripcion: i.FECHA_INSCRIPCION,
+              asistio: i.ASISTIO,
+              evento_id: i.EVENTO_ID,
+            })),
+          });
+        }
+        return {
+          fecha_consultada: fechaIso,
+          torneos_encontrados: eventos.length,
+          eventos,
+        };
+      });
+    }
+
     const db = this._localDb;
     const matchingEvents = db.EVENTO.filter((ev) => {
       const te = db.TIPO_EVENTO.find((t) => t.id === ev.tipo_evento_id);
