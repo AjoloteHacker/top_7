@@ -496,49 +496,91 @@ window.TOP7_DATA.EVENTOS = [
   }
 ];
 
-window.TOP7_DATA.REGLAS_COMUNIDAD = [
+window.TOP7_DATA.REGLAS_MONGO_INICIALES = [
   {
-    id: "regla_torneo_catan_01",
+    _id: "regla_casual_uno_01",
+    juego: "Uno",
+    categoria: "Juego de Cartas Familiar",
+    tipo_evento: "Partida Casual en Tienda",
+    autor_regla: "Comunidad Top 7",
+    jugadores: { minimo: 2, maximo: 10 },
+    reglas_personalizadas: [
+      "Los +2 y +4 se pueden acumular",
+      "Las cartas del mismo número se pueden juntar y botar todas a la vez",
+      "Cuando juegan 2 jugadores y uno tira cambio de sentido (reversa), funciona como salto de turno",
+      "Regla del 7-0: Al jugar un 7 cambias tu mano con otro jugador"
+    ],
+    penalizacion_no_decir_uno: "Robar 2 cartas",
+    activo: true
+  },
+  {
+    _id: "Regla_desempate_1",
+    juego: "Desempate General Top 7",
+    tipo_evento: "Todos los Torneos",
+    Descripcion: "En caso de cualquier tipo de empate todos los jugadores que empataron deben jugar cachipun y el mejor de tres es el ganador",
+    activo: true
+  },
+  {
+    _id: "regla_tcg_pokemon_01",
+    juego: "Pokémon TCG",
+    categoria: "TCG",
+    tipo_evento: "Torneo Competitivo",
+    formato: "Limitado",
+    jugadores: { minimo: 2, maximo: 2 },
+    duracion_ronda_minutos: 50,
+    mejor_de: 3,
+    expansiones_permitidas: ["Dominio Delta"],
+    expansiones_prohibidas: ["Obsidian Flames"],
+    reglas_especiales: [
+      "Mazo exacto de 60 cartas",
+      "Máximo 4 copias por carta con el mismo nombre (excepto energías básicas)",
+      "6 cartas de premio por partida"
+    ],
+    activo: true
+  },
+  {
+    _id: "regla_tcg_pokemon_02",
+    juego: "Pokémon TCG",
+    categoria: "TCG",
+    tipo_evento: "Torneo Competitivo",
+    formato: "Expandido",
+    jugadores: { minimo: 2, maximo: 2 },
+    duracion_ronda_minutos: 50,
+    mejor_de: 3,
+    expansiones_permitidas: [
+      "Dominio Delta",
+      "Obsidian Flames",
+      "Black & White en adelante"
+    ],
+    cartas_baneadas: [
+      "Archeops (Noble Victories)",
+      "Chip-Chip Ice Axe",
+      "Forest of Giant Plants"
+    ],
+    reglas_especiales: [
+      "Se permite el uso de cartas ACE SPEC (máximo 1 por mazo)",
+      "Se permite el uso de Pokémon V, EX y GX"
+    ],
+    activo: true
+  },
+  {
+    _id: "regla_torneo_catan_01",
     juego: "Catan",
-    tipo: "Torneo Clasificatorio Top 7",
-    jugadores: "3 a 4 jugadores",
-    puntos: [
-      "Victoria a 12 puntos y máximo 120 segundos por turno.",
-      "Tablero variable aleatorio con regla de Ladrón Amistoso (no bloquea a jugadores con 2 PV).",
-      "Comercio marítimo habilitado; prohibido regalar recursos."
-    ]
-  },
-  {
-    id: "regla_tcg_pokemon_01",
-    juego: "Pokémon TCG (Limitado)",
-    tipo: "Torneo Competitivo",
-    jugadores: "2 jugadores",
-    puntos: [
-      "Rondas de 50 minutos al mejor de 3 partidas.",
-      "Mazo exacto de 60 cartas y máximo 4 copias por nombre (excepto energías básicas).",
-      "Expansión permitida: Dominio Delta · 6 cartas de premio."
-    ]
-  },
-  {
-    id: "regla_tcg_pokemon_02",
-    juego: "Pokémon TCG (Expandido)",
-    tipo: "Torneo Competitivo",
-    jugadores: "2 jugadores",
-    puntos: [
-      "Permite expansiones desde Black & White en adelante, incluyendo cartas ACE SPEC (máx. 1) y Pokémon V, EX y GX.",
-      "Cartas restringidas: Archeops (Noble Victories), Chip-Chip Ice Axe y Forest of Giant Plants."
-    ]
-  },
-  {
-    id: "regla_casual_uno_01",
-    juego: "UNO (Mesas Casuales)",
-    tipo: "Partida Casual en Tienda",
-    jugadores: "2 a 10 jugadores",
-    puntos: [
-      "Los +2 y +4 se pueden acumular y se pueden juntar cartas del mismo número.",
-      "Regla del 7-0: al jugar un 7 intercambias tu mano con otro jugador.",
-      "En duelos de 2 personas, Reversa funciona como salto de turno."
-    ]
+    categoria: "Estrategia / Eurogame",
+    tipo_evento: "Torneo Clasificatorio Top 7",
+    jugadores: { minimo: 3, maximo: 4 },
+    puntos_victoria_para_ganar: 12,
+    tiempo_maximo_turno_segundos: 120,
+    configuracion_mapa: {
+      tipo_tablero: "Variable aleatorio",
+      ladron_amistoso: true,
+      descripcion_ladron: "El ladrón no puede moverse al terreno de un jugador con solo 2 puntos de victoria"
+    },
+    reglas_comercio: {
+      comercio_maritimo: true,
+      prohibido_regalar_recursos: true
+    },
+    activo: true
   }
 ];
 

@@ -1,5 +1,0 @@
-starlette>=1.0.0
-uvicorn>=0.30.0
-# Opcionales para conectar a motores externos Oracle / MongoDB:
-# oracledb>=2.0.0
-# pymongo>=4.6.0

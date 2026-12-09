@@ -1,5 +1,31 @@
 [
   {
+    "_id": "regla_casual_uno_01",
+    "juego": "Uno",
+    "categoria": "Juego de Cartas Familiar",
+    "tipo_evento": "Partida Casual en Tienda",
+    "autor_regla": "Comunidad Top 7",
+    "jugadores": {
+      "minimo": 2,
+      "maximo": 10
+    },
+    "reglas_personalizadas": [
+      "Los +2 y +4 se pueden acumular",
+      "Las cartas del mismo número se pueden juntar y botar todas a la vez",
+      "Cuando juegan 2 jugadores y uno tira cambio de sentido (reversa), funciona como salto de turno",
+      "Regla del 7-0: Al jugar un 7 cambias tu mano con otro jugador"
+    ],
+    "penalizacion_no_decir_uno": "Robar 2 cartas",
+    "activo": true
+  },
+  {
+    "_id": "Regla_desempate_1",
+    "juego": "Desempate General Top 7",
+    "tipo_evento": "Todos los Torneos",
+    "Descripcion": "En caso de cualquier tipo de empate todos los jugadores que empataron deben jugar cachipun y el mejor de tres es el ganador",
+    "activo": true
+  },
+  {
     "_id": "regla_tcg_pokemon_01",
     "juego": "Pokémon TCG",
     "categoria": "TCG",
@@ -50,6 +76,28 @@
       "Se permite el uso de cartas ACE SPEC (máximo 1 por mazo)",
       "Se permite el uso de Pokémon V, EX y GX"
     ],
+    "activo": true
+  },
+  {
+    "_id": "regla_torneo_catan_01",
+    "juego": "Catan",
+    "categoria": "Estrategia / Eurogame",
+    "tipo_evento": "Torneo Clasificatorio Top 7",
+    "jugadores": {
+      "minimo": 3,
+      "maximo": 4
+    },
+    "puntos_victoria_para_ganar": 12,
+    "tiempo_maximo_turno_segundos": 120,
+    "configuracion_mapa": {
+      "tipo_tablero": "Variable aleatorio",
+      "ladron_amistoso": true,
+      "descripcion_ladron": "El ladrón no puede moverse al terreno de un jugador con solo 2 puntos de victoria"
+    },
+    "reglas_comercio": {
+      "comercio_maritimo": true,
+      "prohibido_regalar_recursos": true
+    },
     "activo": true
   }
 ]

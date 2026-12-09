@@ -1,6 +1,6 @@
-# Proyecto Top 7: Plataforma Web, API Swagger, Base de Datos Relacional y MongoDB
+# Proyecto Top 7: Plataforma Web, API Node.js (Oracle + MongoDB) y PL/SQL
 
-Solución integral desarrollada para la tienda comercial **Top 7**, especializada en juegos de mesa, cartas coleccionables (TCG), juegos de rol, rompecabezas y accesorios. El proyecto combina una base de datos relacional en **Oracle Database / SQLite** (operación comercial, inventario multitienda, eventos y reseñas), una colección documental en **MongoDB** (exclusiva para reglas de torneo y partida en tienda), una **API REST documentada con Swagger UI (OpenAPI 3.0)** y una **aplicación web interactiva**.
+Solución integral desarrollada para la tienda comercial **Top 7**, especializada en juegos de mesa, cartas coleccionables (TCG), juegos de rol, rompecabezas y accesorios. El proyecto combina una base de datos relacional en **Oracle Database** (operación comercial, inventario multitienda, eventos y reseñas), una colección documental en **MongoDB** (exclusiva para reglas de torneo y partida en tienda), un **backend en Node.js + Express con Swagger UI** y una **aplicación web interactiva** (`web/`).
 
 ---
 
@@ -10,10 +10,10 @@ Solución integral desarrollada para la tienda comercial **Top 7**, especializad
 * **Control de Concurrencia y Triggers**: Disparador a nivel de fila (`BEFORE INSERT ... FOR EACH ROW`) con bloqueo `FOR UPDATE` para control de stock atómico, y disparador a nivel de sentencia (`AFTER INSERT OR UPDATE`) para auditoría de transacciones.
 * **Modularización PL/SQL y Encapsulamiento**: Paquetes `PKG_TOP7_VENTA` (`pkg_ventas.sql`) y `pkg_producto` (`pkg_producto.sql`) con subprogramas públicos y privados, constructor de sesión y funciones de reportería.
 * **Procedimientos y Funciones Almacenadas**: Implementaciones con y sin parámetros orientadas al procesamiento de datos e invocables desde SQL y bloques PL/SQL.
+* **Tipos Compuestos, Cursores y Excepciones (`cursores_top7.sql`)**: Bloques PL/SQL con `RECORD`, `VARRAY`, cursores explícitos anidados con parámetros, excepciones predefinidas (`NO_DATA_FOUND`, `TOO_MANY_ROWS`, `SUBSCRIPT_OUTSIDE_LIMIT`) y definidas por el usuario (`ex_evento_vacio`).
 * **Base Documental MongoDB (Exclusiva para Reglas de Torneo)**: Colección `reglas_personalizadas` en `top7_db` con operaciones CRUD completas (`find`, `insertOne`, `insertMany`, `$set`, `$push`, `deleteOne`, `deleteMany`) para reglamentos flexibles de torneos y mesas casuales.
-* **API REST + Swagger UI**: Servidor ASGI construido con Starlette y Uvicorn que expone endpoints separados para la zona SQL (`/api/sql/*`) y la zona MongoDB (`/api/mongo/*`), con documentación interactiva en `/docs` y especificación en `/openapi.json`.
-* **Aplicación Web Multitienda (`web/`)**: Interfaz responsiva conectada en vivo a la API (con respaldo offline para apertura directa en navegador) para consultar stock por sucursal, simular compras con boleta y descuento de stock, inscribirse a eventos, gestionar reglas de torneo y publicar reseñas.
-* **Banco de Pruebas Realista**: Simulación operativa multitienda con 3 sucursales chilenas (Top 7 Providencia, Top 7 Viña del Mar y Top 7 Concepción), 12 colaboradores, 20 productos emblemáticos, 10 eventos y 45 ventas transaccionales.
+* **Backend Node.js + Express (`backend/`)**: API REST con drivers oficiales (`oracledb` en modo Thin y `mongodb`), documentación interactiva Swagger UI en `/docs` y respaldo JSON local automático si algún motor externo no está activo.
+* **Aplicación Web Multitienda (`web/`)**: Interfaz responsiva conectada en vivo al backend Node.js (con respaldo offline si se abre por `file://`), buscador por sucursal, carrito con descuento de stock, creación e inscripción de torneos, gestión de reglas y reseñas.
 
 ---
 
@@ -22,8 +22,8 @@ Solución integral desarrollada para la tienda comercial **Top 7**, especializad
 ```text
 top_7/
 ├── 0 - Creacion usuario desarrollador.sql
-├── Datos/
-│   └── cursores_top9.sql
+├── .env.example                           -> Variables de conexión Oracle y MongoDB
+├── package.json                           -> Dependencias Node.js (express, cors, oracledb, mongodb, dotenv)
 ├── MongoDB/
 │   └── operacionas_crud.mongodb.js        -> Script CRUD MongoDB para reglas_personalizadas
 ├── Scripts/
@@ -33,145 +33,108 @@ top_7/
 │   ├── procedimientos/                    -> Procedimiento.sql y ProcedimientoVenta.sql
 │   ├── funciones/funcion.sql              -> Funciones almacenadas
 │   ├── package/                           -> pkg_ventas.sql y pkg_producto.sql
-│   └── cursores/cursores_top7.sql         -> Cursores, RECORD y excepciones
+│   └── cursores/cursores_top7.sql         -> RECORD, VARRAY, cursores anidados y excepciones
 ├── backend/
-│   ├── app.py                             -> Aplicación Starlette, Swagger UI (/docs) y rutas API
-│   ├── config.py                          -> Rutas y variables de conexión opcionales
-│   ├── openapi_spec.py                    -> Especificación OpenAPI 3.0.3
-│   ├── sql_store.py                       -> Capa SQL (SQLite 3NF + triggers por defecto u Oracle)
-│   └── mongo_store.py                     -> Capa MongoDB exclusiva para reglas de torneo
-├── web/
-│   ├── index.html                         -> Interfaz principal de la tienda
-│   ├── styles.css                         -> Hoja de estilos responsiva
-│   ├── app.js                             -> Integración con /api/sql/* y /api/mongo/*
-│   └── data.js                            -> Respaldo de datos para modo offline
-├── run_server.py                          -> Script de inicio del servidor web y API
-└── requirements.txt                       -> Dependencias Python (starlette, uvicorn)
+│   ├── config.js                          -> Rutas y variables de entorno
+│   ├── sqlStore.js                        -> Capa SQL (OracleDB Thin o respaldo local desde poblar_tablas.sql)
+│   ├── mongoStore.js                      -> Capa MongoDB (driver oficial o respaldo JSON local)
+│   ├── openapi.js                         -> Especificación OpenAPI 3.0.3
+│   └── server.js                          -> Servidor Express, Swagger UI (/docs) y rutas /api/*
+├── diseño_actualizado/                    -> Modelo relacional (.dmd, PNG y reporte HTML)
+└── web/
+    ├── index.html                         -> Interfaz principal de la tienda
+    ├── styles.css                         -> Hoja de estilos responsiva
+    ├── app.js                             -> Integración con /api/sql/* y /api/mongo/*
+    └── data.js                            -> Respaldo de datos para apertura directa (file://)
 ```
 
 ---
 
-## 3. Ejecución de la Página Web, API y Swagger UI
+## 3. Guía Paso a Paso de Instalación y Puesta en Marcha
 
 ### Requisitos
-* Python 3.10 o superior con `starlette` y `uvicorn` instalados:
+* **Node.js 18+** (con `npm`).
+* *(Para motores reales)* **Oracle Database** (ej. Oracle XE / Free / Local) + SQL Developer o SQL*Plus, y **MongoDB** (local o Atlas). Si no se configuran en `.env`, el backend usa respaldos JSON locales automáticamente.
 
-```powershell
-pip install -r requirements.txt
-```
+---
 
-### Iniciar el servidor
+### Opción A: Arranque rápido (respaldo local automático)
 Desde la raíz del proyecto (`top_7/`):
 
 ```powershell
-python run_server.py
+npm install
+npm start
 ```
 
-Una vez iniciado, acceda a las siguientes direcciones en su navegador:
-* **Página web Top 7**: `http://127.0.0.1:8000/`
-* **Swagger UI (documentación interactiva)**: `http://127.0.0.1:8000/docs`
-* **Esquema OpenAPI JSON**: `http://127.0.0.1:8000/openapi.json`
-* **Estado del sistema (SQL + MongoDB)**: `http://127.0.0.1:8000/api/health`
-
-### Motores por defecto y conexión externa opcional
-* **Zona SQL (`/api/sql/*`)**: De forma predeterminada inicializa automáticamente una base de datos SQLite en `backend/data/top7_sql.db` utilizando el esquema 3NF, los datos de `Scripts/pobla/poblar_tablas.sql` y triggers equivalentes (`tgr_modificar_stock`, `tgr_auditoria_ventas_insert`, `tgr_auditoria_ventas_update`). Opcionalmente admite conexión a Oracle Database configurando las variables de entorno `TOP7_ORACLE_DSN`, `TOP7_ORACLE_USER` y `TOP7_ORACLE_PASSWORD` (requiere `oracledb`).
-* **Zona MongoDB (`/api/mongo/*`)**: Dedicada exclusivamente a la colección `reglas_personalizadas`. De forma predeterminada persiste los documentos en `backend/data/reglas_torneo_mongo.json`. Si cuenta con un servidor MongoDB activo y `pymongo` instalado, puede definir `TOP7_MONGO_URI` (y opcionalmente `TOP7_MONGO_DB` y `TOP7_MONGO_COLLECTION`) para operar directamente sobre MongoDB.
+Al iniciar por primera vez, el servidor genera automáticamente `backend/data/top7_sql_local.json` (a partir de `Scripts/pobla/poblar_tablas.sql`) y `backend/data/reglas_torneo_mongo.json`.
 
 ---
 
-## 4. Endpoints de la API (Swagger)
+### Opción B: Conectar a Oracle Database y MongoDB reales (Paso a Paso)
 
-### Zona SQL (`/api/sql/*`)
-* **Catálogo y Stock**:
-  * `GET /api/sql/productos`: Lista productos filtrables por sucursal, categoría o texto.
-  * `GET /api/sql/productos/jugadores/{cantidad}`: Equivalente al procedimiento `pr_cantidad_de_jugadores`.
-  * `GET /api/sql/productos/{producto_id}/resumen-global`: Equivalente a la consulta `RECORD` con `SUM(stock_disponible)` de `cursores_top7.sql`.
-  * `GET /api/sql/stock/critico`: Equivalente a `PR_REPORTE_STOCK_CRITICO` (`stock_disponible <= stock_minimo`).
-* **Ventas y Paquete PL/SQL**:
-  * `GET /api/sql/ventas`: Lista las últimas boletas registradas.
-  * `POST /api/sql/ventas`: Registra `VENTA`, `PAGO` y `N_N_VENTA_PRODUCTO`, activando el descuento atómico de stock mediante trigger.
-  * `POST /api/sql/ventas/{venta_id}/productos`: Equivalente a `PKG_TOP7_VENTA.PR_SUMAR_COMPRA`.
-  * `GET /api/sql/ventas/historico`: Equivalente a `F_TOTAL_VENTAS_HISTORICO`.
-  * `GET /api/sql/ventas/empleado-mes`: Equivalente a `F_CALCULAR_TOTAL_VENDIDO_EMPLEADO_POR_MES`.
-  * `GET /api/sql/auditoria-ventas`: Consulta los registros generados por los triggers de auditoría en `VENTA`.
-* **Sucursales, Eventos y Reseñas**:
-  * `GET /api/sql/sucursales`, `GET /api/sql/clientes`, `GET /api/sql/empleados`, `GET /api/sql/metodos-pago`.
-  * `GET /api/sql/eventos` y `GET /api/sql/eventos/asistencia?fecha=YYYY-MM-DD`.
-  * `POST /api/sql/eventos/{evento_id}/inscripciones` y `DELETE /api/sql/inscripciones/{inscripcion_id}`.
-  * `GET /api/sql/resenas` y `POST /api/sql/resenas`.
+#### Paso 1 — Crear usuario, tablas, datos y objetos PL/SQL en Oracle
+Desde **Oracle SQL Developer** (o SQL*Plus), ejecuta los scripts **en este orden exacto**:
 
-### Zona MongoDB (`/api/mongo/*`) — Exclusiva para Reglas de Torneo
-* `GET /api/mongo/reglas`: Consulta documentos (`find`) con filtros por `juego`, `expansion_permitida`, `min_jugadores_max` (`$gte`) y `solo_activas`.
-* `GET /api/mongo/reglas/{rule_id}`: Obtiene una regla por su `_id`.
-* `POST /api/mongo/reglas`: Inserta un documento (`insertOne`).
-* `POST /api/mongo/reglas/lote`: Inserta múltiples documentos (`insertMany`).
-* `PUT /api/mongo/reglas/{rule_id}`: Modifica atributos existentes (`$set`).
-* `PATCH /api/mongo/reglas/{rule_id}/push`: Agrega elementos a un arreglo de reglas (`$push`).
-* `DELETE /api/mongo/reglas/{rule_id}`: Elimina un documento por `_id` (`deleteOne`).
-* `DELETE /api/mongo/reglas/inactivas`: Elimina todas las reglas con `activo: false` (`deleteMany`).
-* `POST /api/mongo/reglas/reset`: Restaura los documentos semilla iniciales.
+1. **Conectado como `SYS` / `SYSTEM`:**
+   * `0 - Creacion usuario desarrollador.sql` → Crea el usuario `usuario` (contraseña `123456`) con cuota ilimitada y privilegios.
+2. **Conectado ya como `usuario` (`123456`):**
+   1. `Scripts/Tablas/creacion_tablas_top_7.sql` → Crea las 28 tablas relacionales en 3NF.
+   2. `Scripts/pobla/poblar_tablas.sql` → Carga los datos iniciales (3 sucursales, 12 empleados, 20 productos, stock, 10 eventos, 45 ventas y reseñas).
+   3. `Scripts/triggers/Triggers.sql` → Compila `tgr_modificar_stock` (fila) y `tgr_auditoria_ventas_sentencia` (sentencia).
+   4. `Scripts/procedimientos/Procedimiento.sql` → Compila `pr_cantidad_de_jugadores` y `pr_reporte_stock_critico`.
+   5. `Scripts/procedimientos/ProcedimientoVenta.sql` → Compila `PR_SUMAR_COMPRA`.
+   6. `Scripts/funciones/funcion.sql` → Compila `F_CALCULAR_TOTAL_VENDIDO_EMPLEADO_POR_MES` y `F_TOTAL_VENTAS_HISTORICO`.
+   7. `Scripts/package/pkg_ventas.sql` → Compila el paquete `PKG_TOP7_VENTA` (Spec + Body).
+   8. `Scripts/package/pkg_producto.sql` → Compila el paquete `pkg_producto` (Spec + Body).
+   9. `Scripts/cursores/cursores_top7.sql` → Ejecuta bloques de prueba con `RECORD`, `VARRAY`, cursores anidados con parámetros y excepciones.
 
----
+> **Nota importante:** ejecuta `poblar_tablas.sql` **antes** de `Triggers.sql` para evitar que el trigger de stock interfiera con la carga histórica inicial de ventas.
 
-## 5. Orden Estricto de Ejecución de Scripts en Oracle
+#### Paso 2 — Preparar MongoDB
+* Asegúrate de tener el servicio de MongoDB encendido (por defecto `mongodb://127.0.0.1:27017`).
+* **Carga automática (recomendado):** no hace falta insertar nada a mano. Al iniciar `npm start` con `TOP7_MONGO_URI` configurado, si la colección `reglas_personalizadas` en `top7_db` está vacía, `backend/mongoStore.js` carga automáticamente los 5 documentos iniciales.
+* **Carga manual (opcional):** puedes ejecutar `MongoDB/operacionas_crud.mongodb.js` en `mongosh` o MongoDB Compass *(ten en cuenta que al final del script hay un `deleteOne` que elimina `regla_casual_uno_01`; si quieres conservar las 5 reglas visibles en la web, ejecuta solo hasta la sección 3 o usa la carga automática)*.
 
-Para inicializar la base de datos Oracle sin conflictos de dependencias foráneas ni interferencia de disparadores durante la carga de datos, ejecute los scripts en el siguiente orden:
+#### Paso 3 — Configurar el archivo `.env`
+En la raíz `top_7/`, crea un archivo `.env` copiando `.env.example` y completa tus credenciales (ajusta `TOP7_ORACLE_DSN` según tu servicio Oracle, por ejemplo `XEPDB1`, `FREEPDB1`, `XE` u `ORCL`):
 
-```text
-1. 0 - Creacion usuario desarrollador.sql        -> Configura usuario, cuota y privilegios en Oracle.
-2. Scripts/Tablas/creacion_tablas_top_7.sql      -> Crea las 28 tablas relacionales con PKs e IDENTITY.
-3. Scripts/pobla/poblar_tablas.sql               -> Carga masiva del banco de datos inicial.
-4. Scripts/triggers/Triggers.sql                 -> Compila triggers de fila y de sentencia.
-5. Scripts/procedimientos/Procedimiento.sql      -> Compila procedimientos (con y sin parámetros).
-6. Scripts/procedimientos/ProcedimientoVenta.sql -> Compila el procedimiento PR_SUMAR_COMPRA.
-7. Scripts/funciones/funcion.sql                 -> Compila funciones (con y sin parámetros).
-8. Scripts/package/pkg_ventas.sql                -> Compila el paquete PKG_TOP7_VENTA (Spec y Body).
-9. Scripts/package/pkg_producto.sql              -> Compila el paquete pkg_producto (Spec y Body).
-10. Scripts/cursores/cursores_top7.sql           -> Ejecuta pruebas de cursores, RECORD y excepciones.
+```env
+PORT=3000
+
+TOP7_ORACLE_DSN=localhost:1521/XEPDB1
+TOP7_ORACLE_USER=usuario
+TOP7_ORACLE_PASSWORD=123456
+
+TOP7_MONGO_URI=mongodb://127.0.0.1:27017
+TOP7_MONGO_DB=top7_db
+TOP7_MONGO_COLLECTION=reglas_personalizadas
 ```
 
----
+#### Paso 4 — Instalar dependencias, iniciar y verificar
+Desde la raíz `top_7/`:
 
-## 6. Componentes PL/SQL Principales
+```powershell
+npm install
+npm start
+```
 
-### Triggers (Nivel de Fila y Sentencia)
-* **Trigger a Nivel de Fila (`tgr_modificar_stock`)**:
-  * Evento: `BEFORE INSERT ON N_N_VENTA_PRODUCTO FOR EACH ROW`.
-  * Mecanismo: Identifica la sucursal emisora y ejecuta `SELECT ... FOR UPDATE` sobre `STOCK`. Si las existencias son insuficientes, aborta con `RAISE_APPLICATION_ERROR(-20001)`. Descuenta el stock de forma atómica.
-* **Trigger a Nivel de Sentencia (`tgr_auditoria_ventas_sentencia`)**:
-  * Evento: `AFTER INSERT OR UPDATE ON VENTA` (Statement-level).
-  * Mecanismo: Audita lotes masivos de transacciones sin incurrir en error de tabla mutante (`ORA-04091`), emitiendo control global sobre el volumen de boletas emitidas.
+Luego verifica en tu navegador:
+* **Estado de conexiones:** `http://127.0.0.1:3000/api/health` → Debe mostrar `"motor": "oracle"` en `sql` y `"motor": "mongodb"` en `mongo_reglas_torneo`.
+* **Tienda web Top 7:** `http://127.0.0.1:3000/`
+* **Swagger UI (API):** `http://127.0.0.1:3000/docs`
+* **Esquema OpenAPI:** `http://127.0.0.1:3000/openapi.json`
 
-### Procedimientos Almacenados (Con y Sin Parámetros)
-* **Procedimiento con Parámetros (`pr_cantidad_de_jugadores`)**:
-  * Firma: `pr_cantidad_de_jugadores(p_cantidad_buscada IN NUMBER)`.
-  * Uso: Cursor explícito parametrizado que filtra títulos por cantidad mínima de participantes.
-* **Procedimiento sin Parámetros (`pr_reporte_stock_critico`)**:
-  * Firma: `pr_reporte_stock_critico`.
-  * Uso: Recorrido masivo de existencias multitienda que alerta sobre productos donde `stock_disponible <= stock_minimo`.
-* **Procedimiento de Transacción (`PR_SUMAR_COMPRA`)**:
-  * Orquesta la adición de productos a ventas, validando venta, producto, stock y actualizando el total.
-
-### Funciones Almacenadas (Con y Sin Parámetros)
-* **Función con Parámetros (`F_CALCULAR_TOTAL_VENDIDO_EMPLEADO_POR_MES`)**:
-  * Cruza ventas, sucursales y colaboradores según mes y año, devolviendo el nombre formateado y monto.
-* **Función sin Parámetros (`F_TOTAL_VENTAS_HISTORICO`)**:
-  * Firma: `F_TOTAL_VENTAS_HISTORICO RETURN NUMBER`.
-  * Uso: Retorna la facturación histórica global y puede consumirse directamente en sentencias `SELECT` de SQL.
-
-### Paquete Corporativo `PKG_TOP7_VENTA`
-* **Subprogramas Públicos**: Expone en su especificación las funciones de reportería (`F_CALCULAR_TOTAL_VENDIDO_EMPLEADO_POR_MES`, `F_TOTAL_VENTAS_HISTORICO`) y los procedimientos operativos (`PR_SUMAR_COMPRA`, `PR_REPORTE_STOCK_CRITICO`).
-* **Subprogramas Privados (Encapsulamiento)**: Funciones y procedimientos auxiliares internos en el cuerpo (`F_OBTENER_PRECIO`, `PR_VALIDAR_STOCK_SUCURSAL`) no accesibles fuera del paquete.
-* **Constructor de Sesión**: Bloque de inicialización que se ejecuta al instanciar el paquete en la sesión Oracle.
-
-### Consultas Avanzadas y Estructuras (`cursores_top7.sql`)
-1. **Buscador con Registro (RECORD)**: Agregación multitienda `SUM(s.stock_disponible)` con `GROUP BY`.
-2. **Cursores Anidados**: Cursor maestro por fecha y cursor interno de asistencia con excepción de negocio `ex_evento_vacio`.
+> **Nota técnica:** El backend usa `oracledb` en **modo Thin** (no requiere instalar Oracle Instant Client) y el driver oficial `mongodb`. Si en algún arranque uno de los motores no responde, la consola mostrará el motivo y usará el respaldo local para no detener la web.
 
 ---
 
-## 7. Entregables Adicionales
+## 4. Endpoints de la API (`/api/*`)
 
-* **Presentación Ejecutiva**: `Presentacion_Top7_Base_de_Datos.pptx` (15 diapositivas panorámicas 16:9, diseño corporativo sin emojis).
-* **Informe Técnico**: `Informe top_7.docx` (Documento estructurado con problemática, diccionario relacional, casos de prueba y justificaciones).
-* **Diagrama Relacional**: `modelo_relacional_crop.png` (Exportación en alta resolución desde Oracle SQL Developer Data Modeler).
+* **Zona SQL (`/api/sql/*`):**
+  * `GET /api/sql/productos`, `GET /api/sql/productos/jugadores/:cantidad`, `GET /api/sql/productos/:id/resumen-global`, `GET /api/sql/stock/critico`
+  * `GET /api/sql/ventas`, `POST /api/sql/ventas`, `POST /api/sql/ventas/:id/productos`, `GET /api/sql/ventas/historico`, `GET /api/sql/ventas/empleado-mes`, `GET /api/sql/auditoria-ventas`
+  * `GET /api/sql/sucursales`, `GET /api/sql/clientes`, `GET /api/sql/empleados`, `GET /api/sql/metodos-pago`
+  * `GET /api/sql/eventos`, `POST /api/sql/eventos`, `GET /api/sql/eventos/asistencia`, `POST /api/sql/eventos/:id/inscripciones`, `DELETE /api/sql/inscripciones/:id`
+  * `GET /api/sql/resenas`, `POST /api/sql/resenas`
+* **Zona MongoDB (`/api/mongo/*`):**
+  * `GET /api/mongo/reglas`, `GET /api/mongo/reglas/:ruleId`, `POST /api/mongo/reglas`, `POST /api/mongo/reglas/lote`, `PUT /api/mongo/reglas/:ruleId`, `PATCH /api/mongo/reglas/:ruleId/push`, `DELETE /api/mongo/reglas/:ruleId`, `DELETE /api/mongo/reglas/inactivas`, `POST /api/mongo/reglas/reset`

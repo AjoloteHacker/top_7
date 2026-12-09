@@ -13,6 +13,16 @@
     "Accesorios": "cat-theme-accesorios"
   };
 
+  const CATEGORY_ICON = {
+    "Juegos Estratégicos": "psychology",
+    "Juegos Familiares": "casino",
+    "Juegos de Cartas": "layers",
+    "Cartas Coleccionables": "style",
+    "Juegos de Rol": "explore",
+    "Rompecabezas": "extension",
+    "Accesorios": "inventory_2"
+  };
+
   const state = {
     apiOnline: false,
     branchId: 1,
@@ -26,7 +36,7 @@
     mongoSearch: "",
     mongoFourPlus: false,
     cart: [], // [{ productId, qty }]
-    enrolledMap: loadStoredObj("top7_enrolled_map"), // { [eventoId]: inscripcionId | true }
+    enrolledMap: loadStoredObj("top7_enrolled_map"), // { [eventoId]: true }
     sucursales: FALLBACK.SUCURSALES.map((b) => ({ ...b })),
     metodosPago: FALLBACK.METODOS_PAGO.map((m, idx) => ({ id: idx + 1, nombre: m })),
     productos: FALLBACK.PRODUCTOS.map((p) => ({
@@ -35,13 +45,19 @@
     })),
     eventos: FALLBACK.EVENTOS.map((e) => ({ ...e })),
     reviews: [...FALLBACK.RESENAS_INICIALES],
-    reglasMongo: [],
+    reglasMongo: FALLBACK.REGLAS_MONGO_INICIALES.map((r) => JSON.parse(JSON.stringify(r))),
     nextBoletaNum: 100512
   };
 
   const el = {
-    apiStatusPill: document.getElementById("api-status-pill"),
     branchSelect: document.getElementById("branch-select"),
+    headerSearchForm: document.getElementById("header-search-form"),
+    headerSearchInput: document.getElementById("header-search-input"),
+    quickCatsGrid: document.getElementById("quick-cats-grid"),
+    bannerSlides: document.getElementById("banner-slides"),
+    bannerPrev: document.getElementById("banner-prev"),
+    bannerNext: document.getElementById("banner-next"),
+    bannerDots: document.getElementById("banner-dots"),
     heroBranchName: document.getElementById("hero-branch-name"),
     heroCatanStock: document.getElementById("hero-catan-stock"),
     heroAddCatan: document.getElementById("hero-add-catan"),
@@ -55,6 +71,19 @@
     productsGrid: document.getElementById("products-grid"),
     eventFilters: document.getElementById("event-filters"),
     eventsGrid: document.getElementById("events-grid"),
+    navCreateTournament: document.getElementById("nav-create-tournament"),
+    tabCreateTournament: document.getElementById("tab-create-tournament"),
+    eventCreatePanel: document.getElementById("event-create-panel"),
+    eventCreateForm: document.getElementById("event-create-form"),
+    eventCancelCreateBtn: document.getElementById("event-cancel-create-btn"),
+    eventResetCreateBtn: document.getElementById("event-reset-create-btn"),
+    eventNewName: document.getElementById("event-new-name"),
+    eventNewCategory: document.getElementById("event-new-category"),
+    eventNewBranch: document.getElementById("event-new-branch"),
+    eventNewDate: document.getElementById("event-new-date"),
+    eventNewHours: document.getElementById("event-new-hours"),
+    eventNewCapacity: document.getElementById("event-new-capacity"),
+    eventNewDesc: document.getElementById("event-new-desc"),
     mongoSearchInput: document.getElementById("mongo-search-input"),
     mongo4Plus: document.getElementById("mongo-4plus"),
     mongoDeleteInactiveBtn: document.getElementById("mongo-delete-inactive-btn"),
@@ -126,6 +155,10 @@
       .replace(/'/g, "&#39;");
   }
 
+  function closeModal() {
+    el.modalBackdrop.hidden = true;
+  }
+
   async function apiRequest(url, options = {}) {
     const resp = await fetch(url, {
       headers: { "Content-Type": "application/json", ...(options.headers || {}) },
@@ -138,55 +171,14 @@
     return data;
   }
 
-  function getActiveBranch() {
-    return state.sucursales.find((b) => b.id === state.branchId) || state.sucursales[0];
-  }
-
-  function getProductStock(product) {
-    if (!product || !product.stockPorSucursal) return 0;
-    return product.stockPorSucursal[String(state.branchId)] ?? product.stockPorSucursal[state.branchId] ?? 0;
-  }
-
-  let toastTimer = null;
-  function showToast(msg) {
-    el.toast.textContent = msg;
-    el.toast.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      el.toast.hidden = true;
-    }, 3000);
-  }
-
-  function openModal(htmlContent) {
-    el.modalContent.innerHTML = htmlContent;
-    el.modalBackdrop.hidden = false;
-  }
-
-  function closeModal() {
-    el.modalBackdrop.hidden = true;
-  }
-
-  function mapFallbackRulesToMongoDocs() {
-    return FALLBACK.REGLAS_COMUNIDAD.map((r) => ({
-      _id: r.id,
-      juego: r.juego,
-      tipo_evento: r.tipo,
-      jugadores_texto: r.jugadores,
-      reglas_personalizadas: r.puntos,
-      activo: true
-    }));
-  }
-
   async function bootstrapData() {
     if (window.location.protocol === "file:") {
       state.apiOnline = false;
-      state.reglasMongo = mapFallbackRulesToMongoDocs();
-      el.apiStatusPill.textContent = "Modo Offline (abre vía run_server.py para SQL + Mongo)";
       return;
     }
 
     try {
-      const health = await apiRequest("/api/health");
+      await apiRequest("/api/health");
       const [sucursales, productos, metodos, eventos, resenas, reglas] = await Promise.all([
         apiRequest("/api/sql/sucursales"),
         apiRequest("/api/sql/productos"),
@@ -218,12 +210,8 @@
       }));
       state.reviews = resenas;
       state.reglasMongo = reglas;
-
-      el.apiStatusPill.textContent = `API Activa · SQL (${health.sql.motor}) + Mongo (${health.mongo_reglas_torneo.motor})`;
     } catch {
       state.apiOnline = false;
-      state.reglasMongo = mapFallbackRulesToMongoDocs();
-      el.apiStatusPill.textContent = "Modo Offline (respaldo local)";
     }
   }
 
@@ -245,6 +233,17 @@
       .map((b) => `<option value="${b.id}">${escapeHtml(b.nombre.replace("Top 7 ", ""))}</option>`)
       .join("");
     el.branchSelect.value = String(state.branchId);
+
+    if (el.eventNewBranch) {
+      el.eventNewBranch.innerHTML = state.sucursales
+        .map((b) => `<option value="${b.id}">${escapeHtml(b.nombre)}</option>`)
+        .join("");
+      el.eventNewBranch.value = String(state.branchId);
+    }
+
+    if (el.eventNewDate && !el.eventNewDate.value) {
+      el.eventNewDate.value = "2026-12-19";
+    }
 
     el.paymentMethodSelect.innerHTML = state.metodosPago
       .map((m) => `<option value="${m.id}">${escapeHtml(m.nombre)}</option>`)
@@ -320,6 +319,7 @@
       .map((p) => {
         const stock = getProductStock(p);
         const themeClass = CATEGORY_THEME[p.categoria] || "cat-theme-accesorios";
+        const catIcon = CATEGORY_ICON[p.categoria] || "casino";
         let stockBadge = `<span class="stock-badge stock-badge--ok">${stock} en stock</span>`;
         if (stock === 0) {
           stockBadge = `<span class="stock-badge stock-badge--out">Agotado</span>`;
@@ -338,7 +338,10 @@
           <article class="product-card">
             <div>
               <div class="product-card__banner ${themeClass}">
-                <span class="product-card__cat">${escapeHtml(p.categoria)}</span>
+                <span class="product-card__cat-wrap">
+                  <span class="material-symbols-outlined icon-sm" aria-hidden="true">${catIcon}</span>
+                  <span class="product-card__cat">${escapeHtml(p.categoria)}</span>
+                </span>
                 <span class="product-card__sku">${escapeHtml(p.sku)}</span>
               </div>
               <h3 style="margin-top: 12px;">${escapeHtml(p.nombre)}</h3>
@@ -361,7 +364,8 @@
                 data-add-id="${p.id}"
                 ${stock === 0 ? "disabled" : ""}
               >
-                ${stock === 0 ? "Sin stock en esta sede" : "Agregar al carrito"}
+                <span class="material-symbols-outlined icon-sm" aria-hidden="true">${stock === 0 ? "block" : "add_shopping_cart"}</span>
+                <span>${stock === 0 ? "Sin stock en esta sede" : "Agregar al carrito"}</span>
               </button>
             </div>
           </article>
@@ -391,8 +395,8 @@
               <h3 style="margin-top: 12px;">${escapeHtml(ev.nombre)}</h3>
               <p>${escapeHtml(ev.descripcion)}</p>
               <div class="event-meta">
-                <span>📍 ${escapeHtml(ev.sucursalNombre)}</span>
-                <span>🕒 ${escapeHtml(ev.horario)} hrs</span>
+                <span><span class="material-symbols-outlined" aria-hidden="true">location_on</span> ${escapeHtml(ev.sucursalNombre)}</span>
+                <span><span class="material-symbols-outlined" aria-hidden="true">schedule</span> ${escapeHtml(ev.horario)} hrs</span>
               </div>
             </div>
 
@@ -411,7 +415,13 @@
                 data-event-id="${ev.id}"
                 ${!isEnrolled && remaining === 0 ? "disabled" : ""}
               >
-                ${isEnrolled ? "✓ Inscrito (Cancelar cupo)" : remaining === 0 ? "Cupos agotados" : "Reservar mi cupo"}
+                ${
+                  isEnrolled
+                    ? `<span class="material-symbols-outlined icon-sm" aria-hidden="true">check_circle</span><span>Inscrito (Cancelar cupo)</span>`
+                    : remaining === 0
+                      ? "Cupos agotados"
+                      : `<span class="material-symbols-outlined icon-sm" aria-hidden="true">event_available</span><span>Reservar mi cupo</span>`
+                }
               </button>
             </div>
           </article>
@@ -444,21 +454,22 @@
   }
 
   function renderRules() {
-    let docs = state.reglasMongo;
-    if (!state.apiOnline) {
-      docs = docs.filter((d) => {
-        if (state.mongoSearch.trim() && !String(d.juego || "").toLowerCase().includes(state.mongoSearch.trim().toLowerCase())) {
-          return false;
-        }
-        return true;
-      });
-    }
+    const query = state.mongoSearch.trim().toLowerCase();
+    const docs = state.reglasMongo.filter((d) => {
+      if (query && !String(d.juego || "").toLowerCase().includes(query)) {
+        return false;
+      }
+      if (state.mongoFourPlus && !(d.jugadores && Number(d.jugadores.maximo) >= 4)) {
+        return false;
+      }
+      return true;
+    });
 
     if (docs.length === 0) {
       el.rulesGrid.innerHTML = `
         <div class="empty-state">
-          <strong>No hay reglas que coincidan con la consulta MongoDB.</strong>
-          <p>Ajusta los filtros o crea una nueva regla con el botón "+ Nueva regla".</p>
+          <strong>No hay reglamentos que coincidan con tu búsqueda.</strong>
+          <p>Prueba cambiando el juego o crea una nueva regla con el botón "Nueva regla".</p>
         </div>
       `;
       return;
@@ -478,7 +489,7 @@
           <article class="rule-card ${isActive ? "" : "is-inactive"}">
             <div>
               <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; margin-bottom:8px;">
-                <span class="rule-card__type" style="margin-bottom:0;">${escapeHtml(doc.tipo_evento || doc.categoria || "Regla MongoDB")}</span>
+                <span class="rule-card__type" style="margin-bottom:0;">${escapeHtml(doc.tipo_evento || doc.categoria || "Reglamento de tienda")}</span>
                 <span class="product-card__sku">${escapeHtml(doc._id)}</span>
               </div>
               <div class="rule-card__head">
@@ -492,13 +503,16 @@
 
             <div class="rule-card__actions">
               <button type="button" class="btn btn--outline btn--xs" data-mongo-push="${escapeHtml(doc._id)}" data-push-field="${pushField}">
-                + $push regla
+                <span class="material-symbols-outlined icon-xs" aria-hidden="true">playlist_add</span>
+                <span>Agregar punto</span>
               </button>
               <button type="button" class="btn btn--outline btn--xs" data-mongo-toggle="${escapeHtml(doc._id)}" data-active="${isActive}">
-                ${isActive ? "Desactivar ($set)" : "Activar ($set)"}
+                <span class="material-symbols-outlined icon-xs" aria-hidden="true">${isActive ? "pause_circle" : "play_circle"}</span>
+                <span>${isActive ? "Archivar" : "Reactivar"}</span>
               </button>
               <button type="button" class="btn btn--outline btn--xs" data-mongo-delete="${escapeHtml(doc._id)}">
-                Eliminar
+                <span class="material-symbols-outlined icon-xs" aria-hidden="true">delete</span>
+                <span>Eliminar</span>
               </button>
             </div>
           </article>
@@ -518,10 +532,10 @@
               <h3>${escapeHtml(b.nombre)}</h3>
               <p style="margin: 0; color: var(--muted); font-size: 0.88rem;">${escapeHtml(b.destacado || "")}</p>
               <ul class="branch-card__info">
-                <li>📍 ${escapeHtml(b.direccion)}, ${escapeHtml(b.comuna)}</li>
-                <li>🕒 ${escapeHtml(b.horario)}</li>
-                <li>📞 ${escapeHtml(b.telefono)}</li>
-                <li>✉️ ${escapeHtml(b.email)}</li>
+                <li><span class="material-symbols-outlined" aria-hidden="true">location_on</span><span>${escapeHtml(b.direccion)}, ${escapeHtml(b.comuna)}</span></li>
+                <li><span class="material-symbols-outlined" aria-hidden="true">schedule</span><span>${escapeHtml(b.horario)}</span></li>
+                <li><span class="material-symbols-outlined" aria-hidden="true">call</span><span>${escapeHtml(b.telefono)}</span></li>
+                <li><span class="material-symbols-outlined" aria-hidden="true">mail</span><span>${escapeHtml(b.email)}</span></li>
               </ul>
             </div>
 
@@ -538,7 +552,11 @@
                 style="margin-top: 14px;"
                 data-select-branch="${b.id}"
               >
-                ${isSelected ? "✓ Sucursal seleccionada" : "Ver stock de esta sucursal"}
+                ${
+                  isSelected
+                    ? `<span class="material-symbols-outlined icon-sm" aria-hidden="true">check_circle</span><span>Sucursal seleccionada</span>`
+                    : `<span class="material-symbols-outlined icon-sm" aria-hidden="true">storefront</span><span>Ver stock de esta sucursal</span>`
+                }
               </button>
             </div>
           </article>
@@ -574,7 +592,7 @@
       el.cartItems.innerHTML = `
         <div class="cart-empty">
           <strong>Tu carrito está vacío</strong>
-          <p>Agrega juegos o accesorios del catálogo para registrar una venta SQL con descuento de stock.</p>
+          <p>Agrega juegos o accesorios del catálogo para simular tu compra y reservar retiro en sucursal.</p>
         </div>
       `;
       el.cartSubtotal.textContent = "$0";
@@ -645,6 +663,34 @@
     el.cartDrawer.hidden = true;
   }
 
+  function selectCategory(cat, scrollToCatalog = false) {
+    state.category = cat;
+    el.categoryPills.querySelectorAll(".pill").forEach((p) => {
+      p.classList.toggle("is-active", p.dataset.cat === cat);
+    });
+    if (el.quickCatsGrid) {
+      el.quickCatsGrid.querySelectorAll("[data-quick-cat]").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.quickCat === cat);
+      });
+    }
+    renderCatalog();
+    if (scrollToCatalog) {
+      document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
+  let currentSlide = 0;
+  function showBannerSlide(index) {
+    if (!el.bannerSlides) return;
+    const slides = el.bannerSlides.querySelectorAll(".banner-slide");
+    const dots = el.bannerDots ? el.bannerDots.querySelectorAll("button") : [];
+    if (!slides.length) return;
+
+    currentSlide = (index + slides.length) % slides.length;
+    slides.forEach((s, idx) => s.classList.toggle("is-active", idx === currentSlide));
+    dots.forEach((d, idx) => d.classList.toggle("is-active", idx === currentSlide));
+  }
+
   function switchBranch(newBranchId) {
     state.branchId = Number(newBranchId);
     el.branchSelect.value = String(state.branchId);
@@ -674,8 +720,51 @@
 
   el.searchInput.addEventListener("input", (e) => {
     state.search = e.target.value;
+    if (el.headerSearchInput && el.headerSearchInput.value !== state.search) {
+      el.headerSearchInput.value = state.search;
+    }
     renderCatalog();
   });
+
+  if (el.headerSearchInput) {
+    el.headerSearchInput.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      el.searchInput.value = state.search;
+      renderCatalog();
+    });
+  }
+
+  if (el.headerSearchForm) {
+    el.headerSearchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.search = el.headerSearchInput.value;
+      el.searchInput.value = state.search;
+      renderCatalog();
+      document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
+    });
+  }
+
+  document.addEventListener("click", (e) => {
+    const quickBtn = e.target.closest("[data-quick-cat]");
+    if (!quickBtn) return;
+    if (quickBtn.tagName === "A") e.preventDefault();
+    selectCategory(quickBtn.dataset.quickCat, true);
+  });
+
+  if (el.bannerPrev) {
+    el.bannerPrev.addEventListener("click", () => showBannerSlide(currentSlide - 1));
+  }
+  if (el.bannerNext) {
+    el.bannerNext.addEventListener("click", () => showBannerSlide(currentSlide + 1));
+  }
+  if (el.bannerDots) {
+    el.bannerDots.addEventListener("click", (e) => {
+      const dot = e.target.closest("[data-slide]");
+      if (!dot) return;
+      showBannerSlide(Number(dot.dataset.slide));
+    });
+  }
+  setInterval(() => showBannerSlide(currentSlide + 1), 6500);
 
   el.playersFilter.addEventListener("change", (e) => {
     state.players = e.target.value;
@@ -695,10 +784,7 @@
   el.categoryPills.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-cat]");
     if (!btn) return;
-    state.category = btn.dataset.cat;
-    el.categoryPills.querySelectorAll(".pill").forEach((p) => p.classList.remove("is-active"));
-    btn.classList.add("is-active");
-    renderCatalog();
+    selectCategory(btn.dataset.cat, false);
   });
 
   el.productsGrid.addEventListener("click", (e) => {
@@ -707,14 +793,132 @@
     addToCart(Number(btn.dataset.addId));
   });
 
+  const MONTH_LABELS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+
+  function formatEventDate(isoDate) {
+    if (!isoDate || !isoDate.includes("-")) return isoDate || "Por confirmar";
+    const [year, month, day] = isoDate.split("-");
+    const monthName = MONTH_LABELS[Number(month) - 1] || month;
+    return `${Number(day)} ${monthName} ${year}`;
+  }
+
+  function setEventTab(tabMode, scrollIntoView = false) {
+    const isCreate = tabMode === "create";
+    el.eventFilters.querySelectorAll(".pill").forEach((p) => p.classList.remove("is-active"));
+
+    if (isCreate) {
+      if (el.tabCreateTournament) el.tabCreateTournament.classList.add("is-active");
+      if (el.eventCreatePanel) el.eventCreatePanel.hidden = false;
+      el.eventsGrid.hidden = true;
+    } else {
+      state.eventCategory = tabMode;
+      const targetPill = el.eventFilters.querySelector(`[data-event-cat="${tabMode}"]`);
+      if (targetPill) targetPill.classList.add("is-active");
+      if (el.eventCreatePanel) el.eventCreatePanel.hidden = true;
+      el.eventsGrid.hidden = false;
+      renderEvents();
+    }
+
+    if (scrollIntoView) {
+      document.getElementById("eventos").scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
   el.eventFilters.addEventListener("click", (e) => {
+    const createBtn = e.target.closest("[data-event-tab='create']");
+    if (createBtn) {
+      setEventTab("create");
+      return;
+    }
+
     const btn = e.target.closest("[data-event-cat]");
     if (!btn) return;
-    state.eventCategory = btn.dataset.eventCat;
-    el.eventFilters.querySelectorAll(".pill").forEach((p) => p.classList.remove("is-active"));
-    btn.classList.add("is-active");
-    renderEvents();
+    setEventTab(btn.dataset.eventCat);
   });
+
+  if (el.navCreateTournament) {
+    el.navCreateTournament.addEventListener("click", (e) => {
+      e.preventDefault();
+      setEventTab("create", true);
+    });
+  }
+
+  if (el.eventCancelCreateBtn) {
+    el.eventCancelCreateBtn.addEventListener("click", () => {
+      setEventTab(state.eventCategory || "Todas");
+    });
+  }
+
+  if (el.eventResetCreateBtn && el.eventCreateForm) {
+    el.eventResetCreateBtn.addEventListener("click", () => {
+      el.eventCreateForm.reset();
+      if (el.eventNewBranch) el.eventNewBranch.value = String(state.branchId);
+      if (el.eventNewDate) el.eventNewDate.value = "2026-12-19";
+    });
+  }
+
+  if (el.eventCreateForm) {
+    el.eventCreateForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nombre = el.eventNewName.value.trim();
+      const categoria = el.eventNewCategory.value;
+      const sucursalId = Number(el.eventNewBranch.value) || state.branchId;
+      const branch = state.sucursales.find((b) => b.id === sucursalId) || getActiveBranch();
+      const fechaIso = el.eventNewDate.value || "2026-12-19";
+      const fecha = formatEventDate(fechaIso);
+      const horario = el.eventNewHours.value.trim() || "19:00 - 23:00";
+      const cupoMaximo = Math.max(2, Number(el.eventNewCapacity.value) || 16);
+      const descripcion = el.eventNewDesc.value.trim();
+
+      if (!nombre || !descripcion) return;
+
+      try {
+        if (state.apiOnline) {
+          const created = await apiRequest("/api/sql/eventos", {
+            method: "POST",
+            body: JSON.stringify({
+              nombre,
+              categoria,
+              sucursal_id: branch.id,
+              fecha: fechaIso,
+              horario,
+              cupo_maximo: cupoMaximo,
+              descripcion
+            })
+          });
+          state.eventos.unshift({
+            ...created,
+            sucursalId: created.sucursal_id,
+            sucursalNombre: created.sucursal_nombre,
+            cupoMaximo: created.cupo_maximo
+          });
+        } else {
+          const newId = state.eventos.reduce((max, ev) => Math.max(max, ev.id), 0) + 1;
+          state.eventos.unshift({
+            id: newId,
+            nombre,
+            categoria,
+            sucursalId: branch.id,
+            sucursalNombre: branch.nombre,
+            fecha,
+            horario,
+            cupoMaximo,
+            inscritos: 0,
+            descripcion
+          });
+        }
+
+        el.eventCreateForm.reset();
+        if (el.eventNewBranch) el.eventNewBranch.value = String(state.branchId);
+        if (el.eventNewDate) el.eventNewDate.value = "2026-12-19";
+
+        setEventTab(categoria);
+        showToast(`Torneo "${nombre}" publicado en ${branch.nombre}.`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+  }
 
   el.eventsGrid.addEventListener("click", async (e) => {
     const btn = e.target.closest("[data-event-id]");
@@ -754,9 +958,9 @@
       saveEnrolledMap();
       renderEvents();
       openModal(`
-        <span class="eyebrow eyebrow--dark">Cupo confirmado en SQL</span>
+        <span class="eyebrow eyebrow--dark">Cupo confirmado</span>
         <h3 id="modal-title" style="margin: 0 0 8px; font-family: var(--font-display);">¡Nos vemos en ${escapeHtml(ev.nombre)}!</h3>
-        <p style="margin: 0 0 14px; color: var(--muted);">Tu inscripción quedó registrada en la tabla INSCRIPCION.</p>
+        <p style="margin: 0 0 14px; color: var(--muted);">Tu inscripción quedó registrada para este evento presencial.</p>
         <div class="receipt-box">
           <div class="receipt-line"><span>Sucursal</span><strong>${escapeHtml(ev.sucursalNombre)}</strong></div>
           <div class="receipt-line"><span>Fecha</span><strong>${escapeHtml(ev.fecha)}</strong></div>
@@ -819,12 +1023,16 @@
         await refreshMongoRules();
       } else {
         payload._id = payload._id || `regla_local_${Date.now()}`;
+        if (state.reglasMongo.some((d) => d._id === payload._id)) {
+          showToast(`Ya existe un reglamento con el código '${payload._id}'.`);
+          return;
+        }
         state.reglasMongo.unshift(payload);
         renderRules();
       }
       el.mongoCreateForm.reset();
       el.mongoCreateForm.hidden = true;
-      showToast("Regla insertada en MongoDB (insertOne).");
+      showToast("Regla guardada en el reglamento de tienda.");
     } catch (err) {
       showToast(err.message);
     }
@@ -835,12 +1043,12 @@
       if (state.apiOnline) {
         const res = await apiRequest("/api/mongo/reglas/inactivas", { method: "DELETE" });
         await refreshMongoRules();
-        showToast(`MongoDB deleteMany: ${res.eliminados} regla(s) inactiva(s) eliminada(s).`);
+        showToast(`${res.eliminados} regla(s) archivada(s) eliminada(s).`);
       } else {
         const before = state.reglasMongo.length;
         state.reglasMongo = state.reglasMongo.filter((d) => d.activo !== false);
         renderRules();
-        showToast(`${before - state.reglasMongo.length} inactivas eliminadas.`);
+        showToast(`${before - state.reglasMongo.length} regla(s) archivada(s) eliminada(s).`);
       }
     } catch (err) {
       showToast(err.message);
@@ -856,7 +1064,7 @@
       if (pushBtn) {
         const id = pushBtn.dataset.mongoPush;
         const field = pushBtn.dataset.pushField || "reglas_personalizadas";
-        const nueva = window.prompt(`Nueva regla para agregar ($push a ${field}) en '${id}':`);
+        const nueva = window.prompt(`Nuevo punto de reglamento para '${id}':`);
         if (!nueva || !nueva.trim()) return;
 
         if (state.apiOnline) {
@@ -873,7 +1081,7 @@
             renderRules();
           }
         }
-        showToast("Regla agregada con $push en MongoDB.");
+        showToast("Punto agregado al reglamento.");
       }
 
       if (toggleBtn) {
@@ -892,7 +1100,7 @@
             renderRules();
           }
         }
-        showToast(`Estado actualizado con $set (activo: ${!currentActive}).`);
+        showToast(!currentActive ? "Reglamento reactivado." : "Reglamento archivado.");
       }
 
       if (delBtn) {
@@ -904,7 +1112,7 @@
           state.reglasMongo = state.reglasMongo.filter((d) => d._id !== id);
           renderRules();
         }
-        showToast(`Regla '${id}' eliminada (deleteOne).`);
+        showToast(`Regla '${id}' eliminada.`);
       }
     } catch (err) {
       showToast(err.message);
@@ -950,7 +1158,7 @@
       }
       el.reviewForm.reset();
       renderReviews();
-      showToast("¡Gracias! Tu reseña se guardó en SQL.");
+      showToast("¡Gracias! Tu reseña ha sido publicada.");
     } catch (err) {
       showToast(err.message);
     }
@@ -1033,7 +1241,7 @@
       renderCart();
 
       openModal(`
-        <span class="eyebrow eyebrow--dark">Venta SQL confirmada (trigger de stock)</span>
+        <span class="eyebrow eyebrow--dark">Compra confirmada</span>
         <h3 id="modal-title" style="margin: 0 0 8px; font-family: var(--font-display);">Boleta ${escapeHtml(receipt.nro_boleta)}</h3>
         <p style="margin: 0 0 12px; color: var(--muted);">
           Retiro reservado en <strong>${escapeHtml(receipt.sucursal)}</strong> (${escapeHtml(receipt.direccion)}).

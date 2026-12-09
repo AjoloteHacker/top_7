@@ -1,6 +1,5 @@
 use("top7_db");
 
-// 1.1 Insertar un documento individual (insertOne) - Ejemplo "Uno"
 db.reglas_personalizadas.insertOne({
   "_id": "regla_casual_uno_01",
   "juego": "Uno",
@@ -26,7 +25,7 @@ db.reglas_personalizadas.insertOne({
   "Descripcion": "En caso de cualquier tipo de empate todos los jugadores que empataron deben jugar cachipun y el mejor de tres es el ganador"
 });
 
-// 1.2 Insertar múltiples documentos con estructuras variables
+
 use("top7_db");
 db.reglas_personalizadas.insertMany([
   {
@@ -106,29 +105,24 @@ db.reglas_personalizadas.insertMany([
   }
 ]);
 
-// 2.1 Obtener todas las reglas registradas en la colección
 use("top7_db");
 db.reglas_personalizadas.find();
 
-// 2.2 Buscar las reglas de un juego específico ("Pokémon TCG")
 use("top7_db");
 db.reglas_personalizadas.find({
   "juego": "Pokémon TCG"
 });
 
-// 2.3 Buscar en qué formatos está permitida la expansión "Obsidian Flames"
 use("top7_db");
 db.reglas_personalizadas.find({
   "expansiones_permitidas": "Obsidian Flames"
 });
 
-// 2.4 Buscar juegos que permitan 4 o más jugadores máximos ($gte = mayor o igual)
 use("top7_db");
 db.reglas_personalizadas.find({
   "jugadores.maximo": { "$gte": 4 }
 });
 
-// 3.1 Agregar una nueva regla personalizada al juego "Uno" usando $push (agregar a un arreglo)
 use("top7_db");
 db.reglas_personalizadas.updateOne(
   { "_id": "regla_casual_uno_01" },
@@ -139,7 +133,6 @@ db.reglas_personalizadas.updateOne(
   }
 );
 
-// 3.2 Modificar un atributo existente ($set): cambiar los puntos para ganar en Catan de 10 a 12
 use("top7_db");
 db.reglas_personalizadas.updateOne(
   { "_id": "regla_torneo_catan_01" },
@@ -151,13 +144,12 @@ db.reglas_personalizadas.updateOne(
   }
 );
 
-// 4.1 Eliminar una regla específica por su identificador (deleteOne)
+
 use("top7_db");
 db.reglas_personalizadas.deleteOne({
   "_id": "regla_casual_uno_01"
 });
 
-// 4.2 Eliminar todas las reglas que estén desactivadas (deleteMany)
 use("top7_db");
 db.reglas_personalizadas.deleteMany({
   "activo": false

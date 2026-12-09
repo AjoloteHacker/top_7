@@ -1,0 +1,18 @@
+{
+  "name": "top7-store",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Backend Node.js (Express + OracleDB + MongoDB) y tienda web para Top 7",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "mongodb": "^7.10.0",
+    "oracledb": "^6.7.0"
+  }
+}

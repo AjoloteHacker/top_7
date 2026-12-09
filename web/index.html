@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Top 7 — Juegos de Mesa, TCG, Rol y Comunidad en Chile</title>
+  <title>Top 7 — Tienda de Juegos de Mesa, TCG, Rol y Accesorios</title>
   <meta
     name="description"
     content="Tienda especializada en juegos de mesa, cartas coleccionables (TCG), juegos de rol, rompecabezas y eventos comunitarios en Providencia, Viña del Mar y Concepción."
@@ -14,51 +14,76 @@
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Barra superior de anuncio -->
+  <!-- Barra superior promocional -->
   <div class="topbar">
     <div class="container topbar__inner">
-      <span>🎲 Mesas abiertas y eventos semanales en <strong>Providencia</strong>, <strong>Viña del Mar</strong> y <strong>Concepción</strong></span>
+      <span class="topbar__promo">
+        <span class="material-symbols-outlined icon-sm" aria-hidden="true">casino</span>
+        <span>Torneos semanales y retiro en tienda en <strong>Providencia</strong>, <strong>Viña del Mar</strong> y <strong>Concepción</strong></span>
+      </span>
       <div class="topbar__right">
-        <span class="topbar__pill" id="api-status-pill">Conectando API SQL + Mongo...</span>
-        <a href="/docs" class="topbar__swagger" target="_blank" rel="noopener">Swagger UI (/docs) ↗</a>
+        <span class="topbar__pill">
+          <span class="material-symbols-outlined icon-xs" aria-hidden="true">storefront</span>
+          <span>Retiro en tienda hoy</span>
+        </span>
       </div>
     </div>
   </div>
 
-  <!-- Header principal -->
+  <!-- Header principal estilo e-commerce -->
   <header class="header" id="inicio">
     <div class="container header__inner">
       <a href="#inicio" class="brand" aria-label="Inicio Top 7">
-        <span class="brand__mark" aria-hidden="true">7</span>
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 20.66 7 20.66 17 12 22 3.34 17 3.34 7" />
+            <polygon points="12 7.2 16.5 15 7.5 15" />
+            <line x1="12" y1="2" x2="12" y2="7.2" />
+            <line x1="20.66" y1="7" x2="12" y2="7.2" />
+            <line x1="3.34" y1="7" x2="12" y2="7.2" />
+            <line x1="20.66" y1="7" x2="16.5" y2="15" />
+            <line x1="20.66" y1="17" x2="16.5" y2="15" />
+            <line x1="12" y1="22" x2="16.5" y2="15" />
+            <line x1="12" y1="22" x2="7.5" y2="15" />
+            <line x1="3.34" y1="17" x2="7.5" y2="15" />
+            <line x1="3.34" y1="7" x2="7.5" y2="15" />
+          </svg>
+        </span>
         <span class="brand__text">
           <strong>TOP 7</strong>
-          <small>Juegos de Mesa &amp; TCG</small>
+          <small>Game Center · Juegos &amp; TCG</small>
         </span>
       </a>
 
-      <nav class="nav" aria-label="Navegación principal">
-        <a href="#catalogo">Catálogo</a>
-        <a href="#eventos">Eventos</a>
-        <a href="#reglas">Reglas de Casa</a>
-        <a href="#sucursales">Sucursales</a>
-        <a href="#resenas">Reseñas</a>
-      </nav>
+      <!-- Buscador central en header -->
+      <form class="header-search" id="header-search-form" role="search">
+        <input
+          type="search"
+          id="header-search-input"
+          placeholder="¿Qué juego, carta o accesorio buscas hoy?"
+          aria-label="Buscar en la tienda"
+        />
+        <button type="submit" aria-label="Buscar">
+          <span class="material-symbols-outlined icon-md" aria-hidden="true">search</span>
+        </button>
+      </form>
 
       <div class="header__actions">
         <label class="branch-picker" for="branch-select">
-          <span class="branch-picker__label">Tu tienda</span>
+          <span class="material-symbols-outlined icon-sm" aria-hidden="true">location_on</span>
+          <span class="branch-picker__label">Sucursal</span>
           <select id="branch-select" aria-label="Seleccionar sucursal activa"></select>
         </label>
 
         <button class="cart-btn" id="open-cart-btn" type="button" aria-label="Abrir carrito de compras">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="9" cy="21" r="1"></circle>
-            <circle cx="20" cy="21" r="1"></circle>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-          </svg>
+          <span class="material-symbols-outlined icon-md" aria-hidden="true">shopping_cart</span>
           <span>Carrito</span>
           <span class="cart-btn__badge" id="cart-count">0</span>
         </button>
@@ -69,10 +94,38 @@
       </div>
     </div>
 
+    <!-- Subbarra superior de torneos y comunidad -->
+    <div class="catbar">
+      <div class="container catbar__inner">
+        <nav class="catbar__links" aria-label="Torneos y comunidad">
+          <a href="#eventos">
+            <span class="material-symbols-outlined icon-xs" aria-hidden="true">emoji_events</span>
+            <span>Torneos y Eventos</span>
+          </a>
+          <a href="#eventos" id="nav-create-tournament">
+            <span class="material-symbols-outlined icon-xs" aria-hidden="true">add_circle</span>
+            <span>Crear torneo</span>
+          </a>
+          <a href="#reglas">
+            <span class="material-symbols-outlined icon-xs" aria-hidden="true">gavel</span>
+            <span>Reglas de Torneos</span>
+          </a>
+          <a href="#sucursales">
+            <span class="material-symbols-outlined icon-xs" aria-hidden="true">storefront</span>
+            <span>Sucursales</span>
+          </a>
+          <a href="#resenas">
+            <span class="material-symbols-outlined icon-xs" aria-hidden="true">star</span>
+            <span>Reseñas</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
     <!-- Menú móvil -->
     <div class="mobile-nav" id="mobile-nav" hidden>
       <a href="#catalogo">Catálogo</a>
-      <a href="#eventos">Eventos</a>
+      <a href="#eventos">Eventos y Torneos</a>
       <a href="#reglas">Reglas de Casa</a>
       <a href="#sucursales">Sucursales</a>
       <a href="#resenas">Reseñas</a>
@@ -80,172 +133,230 @@
   </header>
 
   <main>
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero__grid">
-        <div class="hero__content">
-          <div class="eyebrow">Especialistas en juegos de mesa, TCG y rol</div>
-          <h1>Tu próxima gran partida empieza en <span>Top 7</span>.</h1>
-          <p class="hero__lead">
-            Explora nuestro catálogo de estrategia, juegos familiares, Magic: The Gathering, Mitos y Leyendas,
-            Dungeons &amp; Dragons y accesorios. Consulta el stock exacto de tu sucursal y reserva tu lugar en nuestros torneos.
-          </p>
-          <div class="hero__cta">
-            <a href="#catalogo" class="btn btn--primary">Explorar catálogo</a>
-            <a href="#eventos" class="btn btn--ghost">Ver próximos eventos</a>
-          </div>
-          <div class="hero__metrics">
-            <div class="metric">
-              <strong>20+</strong>
-              <span>Títulos y accesorios seleccionados</span>
+    <!-- Banner Slider principal estilo e-commerce -->
+    <section class="hero-banner" aria-label="Destacados de tienda">
+      <div class="container">
+        <div class="banner-shell">
+          <div class="banner-slides" id="banner-slides">
+            <!-- Slide 1 -->
+            <div class="banner-slide is-active">
+              <div class="banner-slide__content">
+                <span class="banner-badge">Destacado de la semana · <span id="hero-branch-name">Providencia</span></span>
+                <h1>Catan Edición Español y los mejores <span>Juegos de Mesa</span></h1>
+                <p>
+                  Revisa el stock disponible en tu sucursal, arma tu carrito y retira en sala el mismo día.
+                </p>
+                <div class="banner-slide__actions">
+                  <button type="button" class="btn btn--primary" id="hero-add-catan">
+                    <span class="material-symbols-outlined icon-sm" aria-hidden="true">add_shopping_cart</span>
+                    <span>Agregar Catan ($54.900)</span>
+                  </button>
+                  <a href="#catalogo" class="btn btn--ghost">Ver todo el catálogo</a>
+                </div>
+              </div>
+              <div class="banner-slide__card">
+                <div class="spotlight-mini">
+                  <span class="sku">JM-EST-001</span>
+                  <h3>Catan · Juego Base</h3>
+                  <p>Colonización y comercio para 3 a 4 jugadores.</p>
+                  <div class="spotlight-mini__row">
+                    <strong>$54.900</strong>
+                    <span id="hero-catan-stock" class="stock-ok">Disponible</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="metric">
-              <strong>3 sedes</strong>
-              <span>Providencia · Viña · Concepción</span>
-            </div>
-            <div class="metric">
-              <strong>10 eventos</strong>
-              <span>Torneos, talleres y noches abiertas</span>
-            </div>
-          </div>
-        </div>
 
-        <div class="hero__visual" aria-label="Resumen en vivo de tienda">
-          <div class="spotlight-card">
-            <div class="spotlight-card__top">
-              <span class="tag tag--amber">Recomendado de la semana</span>
-              <span class="sku">JM-EST-001</span>
-            </div>
-            <h2>Catan · Edición Español</h2>
-            <p>Clásico de colonización y comercio de recursos para 3 a 4 jugadores. Disponible para retiro hoy.</p>
-            <div class="spotlight-card__meta">
-              <div>
-                <small>Precio sala</small>
-                <strong>$54.900</strong>
+            <!-- Slide 2 -->
+            <div class="banner-slide">
+              <div class="banner-slide__content">
+                <span class="banner-badge">Juego Organizado · TCG</span>
+                <h1>Torneos de <span>Magic, Pokémon y Mitos &amp; Leyendas</span></h1>
+                <p>
+                  Súmate a nuestras fechas semanales en Providencia, Viña del Mar y Concepción con cupos en vivo.
+                </p>
+                <div class="banner-slide__actions">
+                  <a href="#eventos" class="btn btn--primary">
+                    <span class="material-symbols-outlined icon-sm" aria-hidden="true">emoji_events</span>
+                    <span>Inscribirme a un torneo</span>
+                  </a>
+                  <a href="#catalogo" class="btn btn--ghost" data-quick-cat="Cartas Coleccionables">Ver sobres y mazos TCG</a>
+                </div>
               </div>
-              <div>
-                <small>Stock en <span id="hero-branch-name">Providencia</span></small>
-                <strong id="hero-catan-stock" class="stock-ok">Disponible</strong>
+              <div class="banner-slide__card">
+                <div class="spotlight-mini">
+                  <span class="sku">TCG · LIGA OFICIAL</span>
+                  <h3>Mesas Competitivas</h3>
+                  <p>Formatos Limitado, Expandido y Draft de viernes.</p>
+                  <div class="spotlight-mini__row">
+                    <strong>3 sedes activas</strong>
+                    <span class="stock-ok">Inscripción abierta</span>
+                  </div>
+                </div>
               </div>
             </div>
-            <button type="button" class="btn btn--accent btn--full" id="hero-add-catan">
-              Agregar Catan al carrito
+
+            <!-- Slide 3 -->
+            <div class="banner-slide">
+              <div class="banner-slide__content">
+                <span class="banner-badge">Rol &amp; Estrategia</span>
+                <h1>Aventuras de <span>Dungeons &amp; Dragons</span> y Eurogames</h1>
+                <p>
+                  Manuales, talleres introductorios, dados, protectores y títulos estratégicos para todos los niveles.
+                </p>
+                <div class="banner-slide__actions">
+                  <a href="#catalogo" class="btn btn--primary" data-quick-cat="Juegos de Rol">
+                    <span class="material-symbols-outlined icon-sm" aria-hidden="true">explore</span>
+                    <span>Explorar Rol &amp; D&amp;D</span>
+                  </a>
+                  <a href="#reglas" class="btn btn--ghost">Ver reglas de mesa</a>
+                </div>
+              </div>
+              <div class="banner-slide__card">
+                <div class="spotlight-mini">
+                  <span class="sku">ROL · TALLERES</span>
+                  <h3>Aprende a Jugar</h3>
+                  <p>Mesas guiadas por anfitriones en cada sucursal.</p>
+                  <div class="spotlight-mini__row">
+                    <strong>Cupos limitados</strong>
+                    <span class="stock-ok">Todas las edades</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="banner-controls">
+            <button type="button" class="banner-arrow" id="banner-prev" aria-label="Anterior">
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+            </button>
+            <div class="banner-dots" id="banner-dots" aria-label="Diapositivas">
+              <button type="button" class="is-active" data-slide="0" aria-label="Slide 1"></button>
+              <button type="button" data-slide="1" aria-label="Slide 2"></button>
+              <button type="button" data-slide="2" aria-label="Slide 3"></button>
+            </div>
+            <button type="button" class="banner-arrow" id="banner-next" aria-label="Siguiente">
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
             </button>
           </div>
-
-          <div class="mini-cards">
-            <div class="mini-card">
-              <span class="mini-card__icon" aria-hidden="true">🃏</span>
-              <div>
-                <strong>TCG &amp; Drafts</strong>
-                <small>Magic y Mitos &amp; Leyendas</small>
-              </div>
-            </div>
-            <div class="mini-card">
-              <span class="mini-card__icon" aria-hidden="true">🐉</span>
-              <div>
-                <strong>Mesas de Rol</strong>
-                <small>Talleres de D&amp;D guiados</small>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- Barra de beneficios / categorías rápidas -->
-    <section class="highlights">
-      <div class="container highlights__grid">
-        <div class="highlight-item">
-          <span class="highlight-item__num">01</span>
-          <div>
-            <h3>Stock por sucursal</h3>
-            <p>Cambia de tienda arriba y verifica disponibilidad real en sala antes de ir.</p>
-          </div>
-        </div>
-        <div class="highlight-item">
-          <span class="highlight-item__num">02</span>
-          <div>
-            <h3>Asesoría experta</h3>
-            <p>Vendedores y anfitriones que conocen cada mecánica para recomendar tu juego ideal.</p>
-          </div>
-        </div>
-        <div class="highlight-item">
-          <span class="highlight-item__num">03</span>
-          <div>
-            <h3>Comunidad activa</h3>
-            <p>Torneos oficiales, noches familiares, lanzamientos y reglas claras en tienda.</p>
-          </div>
+    <!-- Accesos rápidos por categoría -->
+    <section class="quick-cats" aria-label="Explorar categorías">
+      <div class="container">
+        <div class="quick-cats__grid" id="quick-cats-grid">
+          <button type="button" class="quick-cat-card" data-quick-cat="Juegos Estratégicos">
+            <span class="material-symbols-outlined" aria-hidden="true">psychology</span>
+            <strong>Estrategia</strong>
+          </button>
+          <button type="button" class="quick-cat-card" data-quick-cat="Juegos Familiares">
+            <span class="material-symbols-outlined" aria-hidden="true">casino</span>
+            <strong>Familiares</strong>
+          </button>
+          <button type="button" class="quick-cat-card" data-quick-cat="Juegos de Cartas">
+            <span class="material-symbols-outlined" aria-hidden="true">layers</span>
+            <strong>Juegos de Cartas</strong>
+          </button>
+          <button type="button" class="quick-cat-card" data-quick-cat="Cartas Coleccionables">
+            <span class="material-symbols-outlined" aria-hidden="true">style</span>
+            <strong>TCG</strong>
+          </button>
+          <button type="button" class="quick-cat-card" data-quick-cat="Juegos de Rol">
+            <span class="material-symbols-outlined" aria-hidden="true">explore</span>
+            <strong>Rol &amp; D&amp;D</strong>
+          </button>
+          <button type="button" class="quick-cat-card" data-quick-cat="Rompecabezas">
+            <span class="material-symbols-outlined" aria-hidden="true">extension</span>
+            <strong>Rompecabezas</strong>
+          </button>
+          <button type="button" class="quick-cat-card" data-quick-cat="Accesorios">
+            <span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>
+            <strong>Accesorios</strong>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- Catálogo -->
-    <section class="section" id="catalogo">
+    <!-- Catálogo con Sidebar de filtros estilo Top 8 / Bsale -->
+    <section class="section section--catalog" id="catalogo">
       <div class="container">
         <div class="section__header">
           <div>
-            <span class="eyebrow eyebrow--dark">Catálogo multitienda</span>
-            <h2>Juegos, TCG, Rol y Accesorios</h2>
+            <span class="eyebrow eyebrow--dark">Tienda Online · Stock en Tiempo Real</span>
+            <h2>Catálogo de Productos</h2>
           </div>
           <p class="section__subtitle">
-            Mostrando inventario de <strong id="catalog-branch-label">Top 7 Providencia</strong>.
-            Filtra por categoría, cantidad de jugadores o busca un título.
+            Inventario disponible en <strong id="catalog-branch-label">Top 7 Providencia</strong>.
           </p>
         </div>
 
-        <!-- Controles de filtro -->
-        <div class="catalog-controls">
-          <div class="search-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input
-              type="search"
-              id="search-input"
-              placeholder="Buscar por nombre, marca, editorial o SKU..."
-              aria-label="Buscar productos"
-            />
-          </div>
+        <div class="shop-layout">
+          <!-- Sidebar de filtros -->
+          <aside class="shop-sidebar" aria-label="Filtros del catálogo">
+            <div class="sidebar-block">
+              <h3>Categorías</h3>
+              <div class="category-pills category-pills--vertical" id="category-pills" role="tablist" aria-label="Filtrar por categoría"></div>
+            </div>
 
-          <div class="filter-group">
-            <label for="players-filter">Jugadores:</label>
-            <select id="players-filter">
-              <option value="all">Cualquiera</option>
-              <option value="1">1 jugador (Solitario)</option>
-              <option value="2">2 jugadores</option>
-              <option value="4">4+ jugadores</option>
-              <option value="6">6+ jugadores (Grupo grande)</option>
-            </select>
-          </div>
+            <div class="sidebar-block">
+              <h3>Buscar título o SKU</h3>
+              <div class="search-box">
+                <span class="material-symbols-outlined icon-md" aria-hidden="true">search</span>
+                <input
+                  type="search"
+                  id="search-input"
+                  placeholder="Nombre, marca, SKU..."
+                  aria-label="Buscar productos"
+                />
+              </div>
+            </div>
 
-          <div class="filter-group">
-            <label for="sort-select">Ordenar:</label>
-            <select id="sort-select">
-              <option value="featured">Destacados</option>
-              <option value="price-asc">Menor precio</option>
-              <option value="price-desc">Mayor precio</option>
-              <option value="name">Nombre (A-Z)</option>
-            </select>
+            <div class="sidebar-block">
+              <h3>Cantidad de jugadores</h3>
+              <div class="filter-group filter-group--full">
+                <select id="players-filter" aria-label="Filtrar por jugadores">
+                  <option value="all">Cualquier cantidad</option>
+                  <option value="1">1 jugador (Solitario)</option>
+                  <option value="2">2 jugadores</option>
+                  <option value="4">4+ jugadores</option>
+                  <option value="6">6+ jugadores (Grupo grande)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sidebar-block">
+              <h3>Disponibilidad</h3>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="critical-only" />
+                <span>Solo últimas unidades (&le; 5)</span>
+              </label>
+            </div>
+          </aside>
+
+          <!-- Columna de productos -->
+          <div class="shop-main">
+            <div class="shop-toolbar">
+              <span id="results-count" class="shop-toolbar__count">20 productos</span>
+              <div class="filter-group">
+                <label for="sort-select">Ordenar por:</label>
+                <select id="sort-select">
+                  <option value="featured">Destacados</option>
+                  <option value="price-asc">Menor precio</option>
+                  <option value="price-desc">Mayor precio</option>
+                  <option value="name">Nombre (A-Z)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="products-grid" id="products-grid"></div>
           </div>
         </div>
-
-        <div class="category-pills" id="category-pills" role="tablist" aria-label="Filtrar por categoría"></div>
-
-        <div class="catalog-status">
-          <span id="results-count">20 productos</span>
-          <label class="checkbox-inline">
-            <input type="checkbox" id="critical-only" />
-            <span>Ver solo últimas unidades (stock crítico &le; 5)</span>
-          </label>
-        </div>
-
-        <div class="products-grid" id="products-grid"></div>
       </div>
     </section>
 
-    <!-- Eventos y Comunidad -->
+    <!-- Eventos y Torneos -->
     <section class="section section--dark" id="eventos">
       <div class="container">
         <div class="section__header">
@@ -264,22 +375,83 @@
           <button type="button" class="pill pill--dark" data-event-cat="Noche de Juegos">Noches de Juegos</button>
           <button type="button" class="pill pill--dark" data-event-cat="Taller">Talleres</button>
           <button type="button" class="pill pill--dark" data-event-cat="Lanzamiento">Lanzamientos</button>
+          <button type="button" class="pill pill--dark pill--create" id="tab-create-tournament" data-event-tab="create">
+            <span class="material-symbols-outlined icon-xs" aria-hidden="true">add</span>
+            <span>Crear torneo</span>
+          </button>
+        </div>
+
+        <div class="event-create-panel" id="event-create-panel" hidden>
+          <form class="event-create-form" id="event-create-form">
+            <div class="event-create-form__head">
+              <div>
+                <span class="eyebrow">Organiza tu propia mesa o liga</span>
+                <h3>Publicar nuevo torneo o evento</h3>
+              </div>
+              <button type="button" class="btn btn--ghost btn--sm" id="event-cancel-create-btn">Volver al calendario</button>
+            </div>
+
+            <div class="event-form-grid">
+              <label>
+                Nombre del torneo *
+                <input type="text" id="event-new-name" required placeholder="Ej. Liga Pokémon TCG Providencia" maxlength="70" />
+              </label>
+              <label>
+                Categoría *
+                <select id="event-new-category">
+                  <option value="Torneo">Torneo</option>
+                  <option value="Noche de Juegos">Noche de Juegos</option>
+                  <option value="Taller">Taller</option>
+                  <option value="Lanzamiento">Lanzamiento</option>
+                </select>
+              </label>
+              <label>
+                Sucursal *
+                <select id="event-new-branch"></select>
+              </label>
+              <label>
+                Fecha *
+                <input type="date" id="event-new-date" required />
+              </label>
+              <label>
+                Horario *
+                <input type="text" id="event-new-hours" required value="19:00 - 23:00" placeholder="19:00 - 23:00" maxlength="25" />
+              </label>
+              <label>
+                Cupo máximo *
+                <input type="number" id="event-new-capacity" required min="2" max="128" value="16" />
+              </label>
+            </div>
+
+            <label>
+              Descripción y formato *
+              <textarea id="event-new-desc" rows="3" required placeholder="Ej. Torneo suizo a 4 rondas al mejor de 3. Incluye sobre de premio por inscripción." maxlength="240"></textarea>
+            </label>
+
+            <div class="event-form-actions">
+              <button type="button" class="btn btn--ghost btn--sm" id="event-reset-create-btn">Limpiar</button>
+              <button type="submit" class="btn btn--primary">
+                <span class="material-symbols-outlined icon-sm" aria-hidden="true">emoji_events</span>
+                <span>Publicar torneo</span>
+              </button>
+            </div>
+          </form>
         </div>
 
         <div class="events-grid" id="events-grid"></div>
       </div>
     </section>
 
-    <!-- Reglas de Casa y Torneos (MongoDB) -->
+    <!-- Reglas de Casa y Torneos -->
     <section class="section section--tinted" id="reglas">
       <div class="container">
         <div class="section__header">
           <div>
-            <span class="eyebrow eyebrow--dark">MongoDB Exclusivo · Colección reglas_personalizadas</span>
+            <span class="eyebrow eyebrow--dark">Juego Organizado en Tienda</span>
             <h2>Reglas de Casa y Torneos</h2>
           </div>
           <p class="section__subtitle">
-            Gestionado con operaciones CRUD de MongoDB (`find`, `insertOne`, `$push`, `$set`, `deleteOne`, `deleteMany`).
+            Consulta los formatos oficiales, expansiones permitidas y acuerdos de mesa para nuestros torneos y partidas casuales.
             En caso de empate general: <em>cachipún al mejor de tres</em>.
           </p>
         </div>
@@ -288,21 +460,23 @@
           <input type="search" id="mongo-search-input" placeholder="Filtrar por juego (ej. Catan, Pokémon TCG, Uno)..." aria-label="Filtrar reglas por juego" />
           <label class="checkbox-inline">
             <input type="checkbox" id="mongo-4plus" />
-            <span>4+ jugadores ($gte: 4)</span>
+            <span>4+ jugadores</span>
           </label>
           <button type="button" class="btn btn--outline btn--sm" id="mongo-delete-inactive-btn">
-            Limpiar inactivas (deleteMany)
+            <span class="material-symbols-outlined icon-sm" aria-hidden="true">cleaning_services</span>
+            <span>Limpiar archivadas</span>
           </button>
           <button type="button" class="btn btn--primary btn--sm" id="mongo-open-create-btn">
-            + Nueva regla (insertOne)
+            <span class="material-symbols-outlined icon-sm" aria-hidden="true">add</span>
+            <span>Nueva regla</span>
           </button>
         </div>
 
         <form class="mongo-create-form" id="mongo-create-form" hidden>
-          <h3>Crear nueva regla de torneo (MongoDB insertOne)</h3>
+          <h3>Agregar regla de torneo o mesa</h3>
           <div class="mongo-form-grid">
             <label>
-              ID documento (_id)
+              Código de regla (opcional)
               <input type="text" id="mongo-new-id" placeholder="ej. regla_torneo_dnd_01" />
             </label>
             <label>
@@ -322,12 +496,12 @@
             </label>
           </div>
           <label>
-            Reglas personalizadas (una por línea)
+            Puntos del reglamento (uno por línea)
             <textarea id="mongo-new-rules" rows="3" placeholder="Ej. Tiempo máximo por turno: 90 segundos&#10;No se permite repetir carta"></textarea>
           </label>
           <div class="mongo-form-actions">
             <button type="button" class="btn btn--outline btn--sm" id="mongo-cancel-create-btn">Cancelar</button>
-            <button type="submit" class="btn btn--primary btn--sm">Guardar en MongoDB</button>
+            <button type="submit" class="btn btn--primary btn--sm">Guardar regla</button>
           </div>
         </form>
 
@@ -340,7 +514,7 @@
       <div class="container">
         <div class="section__header">
           <div>
-            <span class="eyebrow eyebrow--dark">Visítanos</span>
+            <span class="eyebrow eyebrow--dark">Tiendas Físicas</span>
             <h2>Nuestras Sucursales en Chile</h2>
           </div>
           <p class="section__subtitle">
@@ -357,7 +531,7 @@
       <div class="container">
         <div class="section__header">
           <div>
-            <span class="eyebrow eyebrow--dark">Experiencias reales</span>
+            <span class="eyebrow eyebrow--dark">Opiniones Verificadas</span>
             <h2>Lo que dice nuestra comunidad</h2>
           </div>
           <div class="review-filters" id="review-filters">
@@ -450,7 +624,7 @@
     </div>
     <div class="container footer__bottom">
       <span>© 2026 Top 7 Chile. Todos los derechos reservados.</span>
-      <span>Catálogo, inventario y eventos integrados con el modelo Top 7.</span>
+      <span>Providencia · Viña del Mar · Concepción — Tienda especializada en juegos de mesa y TCG.</span>
     </div>
   </footer>
 
@@ -482,7 +656,7 @@
     </div>
   </aside>
 
-  <!-- Modal de Confirmación (Boleta o Inscripción) -->
+  <!-- Modal de Confirmación -->
   <div class="modal-backdrop" id="modal-backdrop" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <button type="button" class="icon-close modal__close" id="modal-close-btn" aria-label="Cerrar ventana">&times;</button>

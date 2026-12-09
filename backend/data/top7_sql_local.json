@@ -1,0 +1,3599 @@
+{
+  "PAIS": [
+    {
+      "id": 1,
+      "nombre": "Chile"
+    }
+  ],
+  "REGION": [
+    {
+      "id": 1,
+      "nombre": "Región Metropolitana de Santiago",
+      "pais_id": 1
+    },
+    {
+      "id": 2,
+      "nombre": "Región de Valparaíso",
+      "pais_id": 1
+    },
+    {
+      "id": 3,
+      "nombre": "Región del Biobío",
+      "pais_id": 1
+    }
+  ],
+  "CIUDAD": [
+    {
+      "id": 1,
+      "nombre": "Santiago",
+      "region_id": 1
+    },
+    {
+      "id": 2,
+      "nombre": "Viña del Mar",
+      "region_id": 2
+    },
+    {
+      "id": 3,
+      "nombre": "Concepción",
+      "region_id": 3
+    }
+  ],
+  "LOCALIDAD": [
+    {
+      "id": 1,
+      "nombre": "Providencia",
+      "region_id": 1
+    },
+    {
+      "id": 2,
+      "nombre": "Ñuñoa",
+      "region_id": 1
+    },
+    {
+      "id": 3,
+      "nombre": "Viña del Mar Centro",
+      "region_id": 2
+    },
+    {
+      "id": 4,
+      "nombre": "Concepción Centro",
+      "region_id": 3
+    }
+  ],
+  "CALLE": [
+    {
+      "id": 1,
+      "nombre": "Av. Providencia 1234",
+      "ciudad_id": 1,
+      "localidad_id": 1
+    },
+    {
+      "id": 2,
+      "nombre": "Av. Irarrázaval 2450",
+      "ciudad_id": 1,
+      "localidad_id": 2
+    },
+    {
+      "id": 3,
+      "nombre": "Av. San Martín 520",
+      "ciudad_id": 2,
+      "localidad_id": 3
+    },
+    {
+      "id": 4,
+      "nombre": "Calle Valparaíso 310",
+      "ciudad_id": 2,
+      "localidad_id": 3
+    },
+    {
+      "id": 5,
+      "nombre": "Barros Arana 780",
+      "ciudad_id": 3,
+      "localidad_id": 4
+    },
+    {
+      "id": 6,
+      "nombre": "O'Higgins 645",
+      "ciudad_id": 3,
+      "localidad_id": 4
+    }
+  ],
+  "SUCURSAL": [
+    {
+      "id": 1,
+      "nombre": "Top 7 Providencia",
+      "numero_contacto": "+56 2 2345 6701",
+      "email_contacto": "providencia@top7.cl",
+      "hora_apertura": "TIMESTAMP 2000-01-01 10:30:00",
+      "hora_cierre": "TIMESTAMP 2000-01-01 20:30:00",
+      "calle_id": 1
+    },
+    {
+      "id": 2,
+      "nombre": "Top 7 Viña del Mar",
+      "numero_contacto": "+56 32 276 5502",
+      "email_contacto": "vina@top7.cl",
+      "hora_apertura": "TIMESTAMP 2000-01-01 11:00:00",
+      "hora_cierre": "TIMESTAMP 2000-01-01 21:00:00",
+      "calle_id": 3
+    },
+    {
+      "id": 3,
+      "nombre": "Top 7 Concepción",
+      "numero_contacto": "+56 41 291 8803",
+      "email_contacto": "concepcion@top7.cl",
+      "hora_apertura": "TIMESTAMP 2000-01-01 10:00:00",
+      "hora_cierre": "TIMESTAMP 2000-01-01 20:00:00",
+      "calle_id": 5
+    }
+  ],
+  "CARGO": [
+    {
+      "id": 1,
+      "nombre": "Gerente de Sucursal",
+      "descripcion": "Responsable de la operación, el equipo y los resultados de la sucursal."
+    },
+    {
+      "id": 2,
+      "nombre": "Vendedor",
+      "descripcion": "Atiende a clientes, recomienda juegos y gestiona ventas en sala."
+    },
+    {
+      "id": 3,
+      "nombre": "Cajero",
+      "descripcion": "Procesa pagos, emite boletas y realiza el cierre de caja diario."
+    },
+    {
+      "id": 4,
+      "nombre": "Encargado de Bodega",
+      "descripcion": "Recibe mercadería, controla inventario y repone el stock de sala."
+    },
+    {
+      "id": 5,
+      "nombre": "Anfitrión de Eventos",
+      "descripcion": "Organiza y modera torneos, talleres y noches de juegos."
+    },
+    {
+      "id": 6,
+      "nombre": "Administrador",
+      "descripcion": "Gestiona proveedores, compras y la administración general."
+    }
+  ],
+  "EMPLEADO": [
+    {
+      "id": 1,
+      "primer_nombre": "Matías",
+      "segundo_nombre": null,
+      "primer_apellido": "González",
+      "segundo_apellido": "Rojas",
+      "cargo_id": 1,
+      "sucursal_id": 1
+    },
+    {
+      "id": 2,
+      "primer_nombre": "Camila",
+      "segundo_nombre": "Andrea",
+      "primer_apellido": "Muñoz",
+      "segundo_apellido": "Soto",
+      "cargo_id": 2,
+      "sucursal_id": 1
+    },
+    {
+      "id": 3,
+      "primer_nombre": "Felipe",
+      "segundo_nombre": null,
+      "primer_apellido": "Contreras",
+      "segundo_apellido": "Díaz",
+      "cargo_id": 3,
+      "sucursal_id": 1
+    },
+    {
+      "id": 4,
+      "primer_nombre": "Valentina",
+      "segundo_nombre": null,
+      "primer_apellido": "Silva",
+      "segundo_apellido": "Pérez",
+      "cargo_id": 5,
+      "sucursal_id": 1
+    },
+    {
+      "id": 5,
+      "primer_nombre": "Sebastián",
+      "segundo_nombre": "Ignacio",
+      "primer_apellido": "Morales",
+      "segundo_apellido": "Vega",
+      "cargo_id": 1,
+      "sucursal_id": 2
+    },
+    {
+      "id": 6,
+      "primer_nombre": "Javiera",
+      "segundo_nombre": null,
+      "primer_apellido": "Fuentes",
+      "segundo_apellido": "Castro",
+      "cargo_id": 2,
+      "sucursal_id": 2
+    },
+    {
+      "id": 7,
+      "primer_nombre": "Nicolás",
+      "segundo_nombre": null,
+      "primer_apellido": "Araya",
+      "segundo_apellido": "Núñez",
+      "cargo_id": 4,
+      "sucursal_id": 2
+    },
+    {
+      "id": 8,
+      "primer_nombre": "Francisca",
+      "segundo_nombre": "Belén",
+      "primer_apellido": "Tapia",
+      "segundo_apellido": "Reyes",
+      "cargo_id": 5,
+      "sucursal_id": 2
+    },
+    {
+      "id": 9,
+      "primer_nombre": "Diego",
+      "segundo_nombre": "Alejandro",
+      "primer_apellido": "Sepúlveda",
+      "segundo_apellido": "Parra",
+      "cargo_id": 1,
+      "sucursal_id": 3
+    },
+    {
+      "id": 10,
+      "primer_nombre": "Constanza",
+      "segundo_nombre": null,
+      "primer_apellido": "Herrera",
+      "segundo_apellido": "Molina",
+      "cargo_id": 2,
+      "sucursal_id": 3
+    },
+    {
+      "id": 11,
+      "primer_nombre": "Tomás",
+      "segundo_nombre": null,
+      "primer_apellido": "Vargas",
+      "segundo_apellido": "Ortiz",
+      "cargo_id": 3,
+      "sucursal_id": 3
+    },
+    {
+      "id": 12,
+      "primer_nombre": "Antonia",
+      "segundo_nombre": null,
+      "primer_apellido": "Cárdenas",
+      "segundo_apellido": "Lagos",
+      "cargo_id": 4,
+      "sucursal_id": 3
+    }
+  ],
+  "CATEGORIA_EVENTO": [
+    {
+      "id": 1,
+      "nombre": "Torneo",
+      "descripcion": "Competencias oficiales con premios"
+    },
+    {
+      "id": 2,
+      "nombre": "Taller",
+      "descripcion": "Actividades de aprendizaje guiado"
+    },
+    {
+      "id": 3,
+      "nombre": "Noche de Juegos",
+      "descripcion": "Encuentros libres para jugar en comunidad"
+    },
+    {
+      "id": 4,
+      "nombre": "Lanzamiento",
+      "descripcion": "Presentación de novedades y expansiones"
+    }
+  ],
+  "TIPO_EVENTO": [
+    {
+      "id": 1,
+      "nombre": "Torneo Magic Draft de Viernes",
+      "inicio_evento": "TIMESTAMP 2026-09-18 19:00:00",
+      "final_evento": "TIMESTAMP 2026-09-18 23:00:00",
+      "cupo_maximo": 16,
+      "descripcion": "Draft de 8 rondas con sobres incluidos.",
+      "categoria_evento_id": 1
+    },
+    {
+      "id": 2,
+      "nombre": "Torneo Mitos y Leyendas Formato Libre",
+      "inicio_evento": "TIMESTAMP 2026-09-26 15:00:00",
+      "final_evento": "TIMESTAMP 2026-09-26 20:00:00",
+      "cupo_maximo": 24,
+      "descripcion": "Torneo clasificatorio de Mitos y Leyendas.",
+      "categoria_evento_id": 1
+    },
+    {
+      "id": 3,
+      "nombre": "Noche de Juegos de Mesa",
+      "inicio_evento": "TIMESTAMP 2026-10-02 19:00:00",
+      "final_evento": "TIMESTAMP 2026-10-02 23:00:00",
+      "cupo_maximo": 30,
+      "descripcion": "Noche abierta con biblioteca de juegos y anfitrión.",
+      "categoria_evento_id": 3
+    },
+    {
+      "id": 4,
+      "nombre": "Taller Introductorio de D&D",
+      "inicio_evento": "TIMESTAMP 2026-10-10 11:00:00",
+      "final_evento": "TIMESTAMP 2026-10-10 14:00:00",
+      "cupo_maximo": 8,
+      "descripcion": "Primera aventura guiada para nuevos jugadores de rol.",
+      "categoria_evento_id": 2
+    },
+    {
+      "id": 5,
+      "nombre": "Maratón de Catan",
+      "inicio_evento": "TIMESTAMP 2026-10-24 15:00:00",
+      "final_evento": "TIMESTAMP 2026-10-24 21:00:00",
+      "cupo_maximo": 12,
+      "descripcion": "Torneo por mesas con puntaje acumulado.",
+      "categoria_evento_id": 1
+    },
+    {
+      "id": 6,
+      "nombre": "Lanzamiento Nueva Expansión",
+      "inicio_evento": "TIMESTAMP 2026-10-30 18:00:00",
+      "final_evento": "TIMESTAMP 2026-10-30 21:00:00",
+      "cupo_maximo": 40,
+      "descripcion": "Presentación de novedades de la temporada y preventa.",
+      "categoria_evento_id": 4
+    },
+    {
+      "id": 7,
+      "nombre": "Taller Aprende a Jugar",
+      "inicio_evento": "TIMESTAMP 2026-11-07 11:00:00",
+      "final_evento": "TIMESTAMP 2026-11-07 14:00:00",
+      "cupo_maximo": 15,
+      "descripcion": "Explicación y partidas guiadas de juegos para principiantes.",
+      "categoria_evento_id": 2
+    },
+    {
+      "id": 8,
+      "nombre": "Tarde Familiar de Juegos",
+      "inicio_evento": "TIMESTAMP 2026-11-14 15:00:00",
+      "final_evento": "TIMESTAMP 2026-11-14 19:00:00",
+      "cupo_maximo": 20,
+      "descripcion": "Juegos para toda la familia con premios para niños.",
+      "categoria_evento_id": 3
+    }
+  ],
+  "EVENTO": [
+    {
+      "id": 1,
+      "nombre": "Magic Draft Providencia",
+      "descripcion": "Draft semanal en sede Providencia.",
+      "tipo_evento_id": 1,
+      "sucursal_id": 1
+    },
+    {
+      "id": 2,
+      "nombre": "Clasificatorio MyL Concepción",
+      "descripcion": "Clasificatorio regional de Mitos y Leyendas.",
+      "tipo_evento_id": 2,
+      "sucursal_id": 3
+    },
+    {
+      "id": 3,
+      "nombre": "Noche de Juegos Providencia",
+      "descripcion": "Noche de juegos abierta a la comunidad.",
+      "tipo_evento_id": 3,
+      "sucursal_id": 1
+    },
+    {
+      "id": 4,
+      "nombre": "Primera Aventura D&D Viña",
+      "descripcion": "Taller de rol para principiantes en Viña del Mar.",
+      "tipo_evento_id": 4,
+      "sucursal_id": 2
+    },
+    {
+      "id": 5,
+      "nombre": "Maratón Catan Concepción",
+      "descripcion": "Maratón de Catan por mesas.",
+      "tipo_evento_id": 5,
+      "sucursal_id": 3
+    },
+    {
+      "id": 6,
+      "nombre": "Presentación de Novedades Santiago",
+      "descripcion": "Lanzamiento de la temporada de verano.",
+      "tipo_evento_id": 6,
+      "sucursal_id": 1
+    },
+    {
+      "id": 7,
+      "nombre": "Aprende a Jugar Viña",
+      "descripcion": "Taller de juegos para principiantes.",
+      "tipo_evento_id": 7,
+      "sucursal_id": 2
+    },
+    {
+      "id": 8,
+      "nombre": "Tarde Familiar Concepción",
+      "descripcion": "Tarde de juegos familiares.",
+      "tipo_evento_id": 8,
+      "sucursal_id": 3
+    },
+    {
+      "id": 9,
+      "nombre": "Noche de Juegos Viña",
+      "descripcion": "Noche de juegos abierta a la comunidad.",
+      "tipo_evento_id": 3,
+      "sucursal_id": 2
+    },
+    {
+      "id": 10,
+      "nombre": "Noche de Juegos Concepción",
+      "descripcion": "Noche de juegos abierta a la comunidad.",
+      "tipo_evento_id": 3,
+      "sucursal_id": 3
+    }
+  ],
+  "INSCRIPCION": [
+    {
+      "id": 1,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-16 17:00:00",
+      "asistio": "N",
+      "evento_id": 1
+    },
+    {
+      "id": 2,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-08 15:45:00",
+      "asistio": "S",
+      "evento_id": 1
+    },
+    {
+      "id": 3,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-08 12:00:00",
+      "asistio": "S",
+      "evento_id": 1
+    },
+    {
+      "id": 4,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-16 10:45:00",
+      "asistio": "S",
+      "evento_id": 1
+    },
+    {
+      "id": 5,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-07 19:30:00",
+      "asistio": "S",
+      "evento_id": 1
+    },
+    {
+      "id": 6,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-13 14:45:00",
+      "asistio": "N",
+      "evento_id": 1
+    },
+    {
+      "id": 7,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-09 20:30:00",
+      "asistio": "S",
+      "evento_id": 1
+    },
+    {
+      "id": 8,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-09 13:45:00",
+      "asistio": "S",
+      "evento_id": 1
+    },
+    {
+      "id": 9,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-15 09:30:00",
+      "asistio": "S",
+      "evento_id": 2
+    },
+    {
+      "id": 10,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-19 15:45:00",
+      "asistio": "N",
+      "evento_id": 2
+    },
+    {
+      "id": 11,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-19 21:45:00",
+      "asistio": "S",
+      "evento_id": 2
+    },
+    {
+      "id": 12,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-17 15:45:00",
+      "asistio": "S",
+      "evento_id": 2
+    },
+    {
+      "id": 13,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-13 18:15:00",
+      "asistio": "S",
+      "evento_id": 2
+    },
+    {
+      "id": 14,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-12 20:00:00",
+      "asistio": "S",
+      "evento_id": 2
+    },
+    {
+      "id": 15,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-19 11:45:00",
+      "asistio": "N",
+      "evento_id": 2
+    },
+    {
+      "id": 16,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-12 19:45:00",
+      "asistio": "S",
+      "evento_id": 2
+    },
+    {
+      "id": 17,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-14 13:45:00",
+      "asistio": "S",
+      "evento_id": 2
+    },
+    {
+      "id": 18,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-21 21:45:00",
+      "asistio": "S",
+      "evento_id": 2
+    },
+    {
+      "id": 19,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-25 12:30:00",
+      "asistio": "S",
+      "evento_id": 3
+    },
+    {
+      "id": 20,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-01 11:45:00",
+      "asistio": "S",
+      "evento_id": 3
+    },
+    {
+      "id": 21,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-24 12:30:00",
+      "asistio": "S",
+      "evento_id": 3
+    },
+    {
+      "id": 22,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-24 21:45:00",
+      "asistio": "S",
+      "evento_id": 3
+    },
+    {
+      "id": 23,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-23 13:30:00",
+      "asistio": "S",
+      "evento_id": 3
+    },
+    {
+      "id": 24,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-19 16:30:00",
+      "asistio": "S",
+      "evento_id": 3
+    },
+    {
+      "id": 25,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-29 20:45:00",
+      "asistio": "N",
+      "evento_id": 3
+    },
+    {
+      "id": 26,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-21 16:30:00",
+      "asistio": "S",
+      "evento_id": 3
+    },
+    {
+      "id": 27,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-20 11:45:00",
+      "asistio": "N",
+      "evento_id": 3
+    },
+    {
+      "id": 28,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-30 16:00:00",
+      "asistio": "S",
+      "evento_id": 3
+    },
+    {
+      "id": 29,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-28 10:00:00",
+      "asistio": "S",
+      "evento_id": 3
+    },
+    {
+      "id": 30,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-27 11:00:00",
+      "asistio": "S",
+      "evento_id": 3
+    },
+    {
+      "id": 31,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-30 20:15:00",
+      "asistio": "S",
+      "evento_id": 4
+    },
+    {
+      "id": 32,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-02 18:30:00",
+      "asistio": "S",
+      "evento_id": 4
+    },
+    {
+      "id": 33,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-29 11:30:00",
+      "asistio": "S",
+      "evento_id": 4
+    },
+    {
+      "id": 34,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-03 17:15:00",
+      "asistio": "S",
+      "evento_id": 4
+    },
+    {
+      "id": 35,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-08 10:00:00",
+      "asistio": "S",
+      "evento_id": 4
+    },
+    {
+      "id": 36,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-29 21:00:00",
+      "asistio": "S",
+      "evento_id": 4
+    },
+    {
+      "id": 37,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-16 19:30:00",
+      "asistio": "N",
+      "evento_id": 5
+    },
+    {
+      "id": 38,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-16 10:45:00",
+      "asistio": "N",
+      "evento_id": 5
+    },
+    {
+      "id": 39,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-16 11:15:00",
+      "asistio": "N",
+      "evento_id": 5
+    },
+    {
+      "id": 40,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-17 16:15:00",
+      "asistio": "N",
+      "evento_id": 5
+    },
+    {
+      "id": 41,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-13 17:45:00",
+      "asistio": "N",
+      "evento_id": 5
+    },
+    {
+      "id": 42,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-23 19:15:00",
+      "asistio": "N",
+      "evento_id": 5
+    },
+    {
+      "id": 43,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-23 09:45:00",
+      "asistio": "N",
+      "evento_id": 5
+    },
+    {
+      "id": 44,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-16 16:00:00",
+      "asistio": "N",
+      "evento_id": 6
+    },
+    {
+      "id": 45,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-27 12:15:00",
+      "asistio": "N",
+      "evento_id": 6
+    },
+    {
+      "id": 46,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-27 15:30:00",
+      "asistio": "N",
+      "evento_id": 6
+    },
+    {
+      "id": 47,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-23 15:00:00",
+      "asistio": "N",
+      "evento_id": 6
+    },
+    {
+      "id": 48,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-23 11:30:00",
+      "asistio": "N",
+      "evento_id": 6
+    },
+    {
+      "id": 49,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-27 16:45:00",
+      "asistio": "N",
+      "evento_id": 6
+    },
+    {
+      "id": 50,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-17 13:45:00",
+      "asistio": "N",
+      "evento_id": 6
+    },
+    {
+      "id": 51,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-27 17:45:00",
+      "asistio": "N",
+      "evento_id": 6
+    },
+    {
+      "id": 52,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-22 17:30:00",
+      "asistio": "N",
+      "evento_id": 6
+    },
+    {
+      "id": 53,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-16 12:15:00",
+      "asistio": "N",
+      "evento_id": 6
+    },
+    {
+      "id": 54,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-29 16:30:00",
+      "asistio": "N",
+      "evento_id": 6
+    },
+    {
+      "id": 55,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-23 21:15:00",
+      "asistio": "N",
+      "evento_id": 6
+    },
+    {
+      "id": 56,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-29 11:30:00",
+      "asistio": "N",
+      "evento_id": 6
+    },
+    {
+      "id": 57,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-21 12:00:00",
+      "asistio": "N",
+      "evento_id": 6
+    },
+    {
+      "id": 58,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-20 17:15:00",
+      "asistio": "N",
+      "evento_id": 6
+    },
+    {
+      "id": 59,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-28 18:30:00",
+      "asistio": "N",
+      "evento_id": 7
+    },
+    {
+      "id": 60,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-27 11:00:00",
+      "asistio": "N",
+      "evento_id": 7
+    },
+    {
+      "id": 61,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-25 10:45:00",
+      "asistio": "N",
+      "evento_id": 7
+    },
+    {
+      "id": 62,
+      "fecha_inscripcion": "TIMESTAMP 2026-11-04 19:00:00",
+      "asistio": "N",
+      "evento_id": 7
+    },
+    {
+      "id": 63,
+      "fecha_inscripcion": "TIMESTAMP 2026-10-25 20:15:00",
+      "asistio": "N",
+      "evento_id": 7
+    },
+    {
+      "id": 64,
+      "fecha_inscripcion": "TIMESTAMP 2026-11-03 17:30:00",
+      "asistio": "N",
+      "evento_id": 8
+    },
+    {
+      "id": 65,
+      "fecha_inscripcion": "TIMESTAMP 2026-11-09 13:30:00",
+      "asistio": "N",
+      "evento_id": 8
+    },
+    {
+      "id": 66,
+      "fecha_inscripcion": "TIMESTAMP 2026-11-11 13:00:00",
+      "asistio": "N",
+      "evento_id": 8
+    },
+    {
+      "id": 67,
+      "fecha_inscripcion": "TIMESTAMP 2026-11-13 21:30:00",
+      "asistio": "N",
+      "evento_id": 8
+    },
+    {
+      "id": 68,
+      "fecha_inscripcion": "TIMESTAMP 2026-11-07 09:00:00",
+      "asistio": "N",
+      "evento_id": 8
+    },
+    {
+      "id": 69,
+      "fecha_inscripcion": "TIMESTAMP 2026-11-10 13:00:00",
+      "asistio": "N",
+      "evento_id": 8
+    },
+    {
+      "id": 70,
+      "fecha_inscripcion": "TIMESTAMP 2026-11-12 18:30:00",
+      "asistio": "N",
+      "evento_id": 8
+    },
+    {
+      "id": 71,
+      "fecha_inscripcion": "TIMESTAMP 2026-11-08 18:00:00",
+      "asistio": "N",
+      "evento_id": 8
+    },
+    {
+      "id": 72,
+      "fecha_inscripcion": "TIMESTAMP 2026-11-07 18:15:00",
+      "asistio": "N",
+      "evento_id": 8
+    },
+    {
+      "id": 73,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-22 15:00:00",
+      "asistio": "S",
+      "evento_id": 9
+    },
+    {
+      "id": 74,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-18 19:30:00",
+      "asistio": "S",
+      "evento_id": 9
+    },
+    {
+      "id": 75,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-18 09:45:00",
+      "asistio": "N",
+      "evento_id": 9
+    },
+    {
+      "id": 76,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-27 13:00:00",
+      "asistio": "S",
+      "evento_id": 9
+    },
+    {
+      "id": 77,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-25 18:00:00",
+      "asistio": "S",
+      "evento_id": 9
+    },
+    {
+      "id": 78,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-26 17:00:00",
+      "asistio": "S",
+      "evento_id": 9
+    },
+    {
+      "id": 79,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-30 18:00:00",
+      "asistio": "S",
+      "evento_id": 9
+    },
+    {
+      "id": 80,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-29 14:30:00",
+      "asistio": "S",
+      "evento_id": 10
+    },
+    {
+      "id": 81,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-22 14:45:00",
+      "asistio": "S",
+      "evento_id": 10
+    },
+    {
+      "id": 82,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-28 19:15:00",
+      "asistio": "S",
+      "evento_id": 10
+    },
+    {
+      "id": 83,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-29 09:45:00",
+      "asistio": "N",
+      "evento_id": 10
+    },
+    {
+      "id": 84,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-19 12:00:00",
+      "asistio": "S",
+      "evento_id": 10
+    },
+    {
+      "id": 85,
+      "fecha_inscripcion": "TIMESTAMP 2026-09-23 15:30:00",
+      "asistio": "N",
+      "evento_id": 10
+    }
+  ],
+  "CATEGORIA_PRODUCTO": [
+    {
+      "id": 1,
+      "nombre": "Juegos Estratégicos",
+      "descripcion": "Juegos de mesa de estrategia y gestión de recursos"
+    },
+    {
+      "id": 2,
+      "nombre": "Juegos Familiares",
+      "descripcion": "Juegos para todas las edades"
+    },
+    {
+      "id": 3,
+      "nombre": "Juegos de Cartas",
+      "descripcion": "Juegos con mazos de cartas"
+    },
+    {
+      "id": 4,
+      "nombre": "Cartas Coleccionables",
+      "descripcion": "TCG: mazos, sobres y accesorios de juego organizado"
+    },
+    {
+      "id": 5,
+      "nombre": "Juegos de Rol",
+      "descripcion": "Manuales, sets de inicio y material de rol"
+    },
+    {
+      "id": 6,
+      "nombre": "Rompecabezas",
+      "descripcion": "Puzzles de distintas piezas y dificultades"
+    },
+    {
+      "id": 7,
+      "nombre": "Accesorios",
+      "descripcion": "Fundas, dados, tapetes y otros complementos"
+    }
+  ],
+  "EDITORIAL": [
+    {
+      "id": 1,
+      "nombre": "Devir Chile",
+      "telefono": "+56 2 2890 1101",
+      "email": "contacto@devir.cl"
+    },
+    {
+      "id": 2,
+      "nombre": "Asmodee Chile",
+      "telefono": "+56 2 2890 1102",
+      "email": "ventas@asmodee.cl"
+    },
+    {
+      "id": 3,
+      "nombre": "Ediciones MyL",
+      "telefono": "+56 2 2890 1103",
+      "email": "contacto@edicionesmyl.cl"
+    },
+    {
+      "id": 4,
+      "nombre": "Wizards of the Coast Latam",
+      "telefono": "+56 2 2890 1104",
+      "email": "latam@wizards.cl"
+    },
+    {
+      "id": 5,
+      "nombre": "Ravensburger Chile",
+      "telefono": "+56 2 2890 1105",
+      "email": "info@ravensburger.cl"
+    },
+    {
+      "id": 6,
+      "nombre": "Hasbro Chile",
+      "telefono": "+56 2 2890 1106",
+      "email": "clientes@hasbro.cl"
+    }
+  ],
+  "MARCA": [
+    {
+      "id": 1,
+      "nombre": "Catan Studio",
+      "telefono": "+56 2 2890 1201",
+      "email": "info@catanstudio.cl"
+    },
+    {
+      "id": 2,
+      "nombre": "Days of Wonder",
+      "telefono": "+56 2 2890 1202",
+      "email": "info@daysofwonder.cl"
+    },
+    {
+      "id": 3,
+      "nombre": "Ravensburger",
+      "telefono": "+56 2 2890 1203",
+      "email": "info@ravensburger.cl"
+    },
+    {
+      "id": 4,
+      "nombre": "Hasbro",
+      "telefono": "+56 2 2890 1204",
+      "email": "clientes@hasbro.cl"
+    },
+    {
+      "id": 5,
+      "nombre": "Wizards of the Coast",
+      "telefono": "+56 2 2890 1205",
+      "email": "info@wizards.cl"
+    },
+    {
+      "id": 6,
+      "nombre": "Z-Man Games",
+      "telefono": "+56 2 2890 1206",
+      "email": "info@zman.cl"
+    },
+    {
+      "id": 7,
+      "nombre": "Libellud",
+      "telefono": "+56 2 2890 1207",
+      "email": "info@libellud.cl"
+    },
+    {
+      "id": 8,
+      "nombre": "Repos Production",
+      "telefono": "+56 2 2890 1208",
+      "email": "info@repos.cl"
+    },
+    {
+      "id": 9,
+      "nombre": "Mitos y Leyendas",
+      "telefono": "+56 2 2890 1209",
+      "email": "info@mitosyleyendas.cl"
+    },
+    {
+      "id": 10,
+      "nombre": "Exploding Kittens",
+      "telefono": "+56 2 2890 1210",
+      "email": "info@explodingk.cl"
+    }
+  ],
+  "IDIOMA": [
+    {
+      "id": 1,
+      "nombre": "Español"
+    },
+    {
+      "id": 2,
+      "nombre": "Inglés"
+    },
+    {
+      "id": 3,
+      "nombre": "Portugués"
+    },
+    {
+      "id": 4,
+      "nombre": "Francés"
+    },
+    {
+      "id": 5,
+      "nombre": "Alemán"
+    }
+  ],
+  "PROVEEDOR": [
+    {
+      "id": 1,
+      "nombre": "Distribuidora Lúdica SpA",
+      "telefono": "+56 2 2777 3001",
+      "email": "ventas@ludica.cl"
+    },
+    {
+      "id": 2,
+      "nombre": "Importadora Mesa Chile",
+      "telefono": "+56 2 2777 3002",
+      "email": "pedidos@importmesa.cl"
+    },
+    {
+      "id": 3,
+      "nombre": "Cartas y Más Distribuidora",
+      "telefono": "+56 2 2777 3003",
+      "email": "contacto@cartasymas.cl"
+    },
+    {
+      "id": 4,
+      "nombre": "Juegos del Sur Ltda",
+      "telefono": "+56 41 255 3004",
+      "email": "ventas@juegosdelsur.cl"
+    }
+  ],
+  "PRODUCTO": [
+    {
+      "id": 1,
+      "sku": "JM-EST-001",
+      "nombre_producto": "Catan",
+      "precio": 54900,
+      "min_jugadores": 3,
+      "max_jugadores": 4,
+      "descripcion": "Clásico de colonización y comercio de recursos.",
+      "editorial_id": 1,
+      "marca_id": 1,
+      "idioma_id": 1,
+      "categoria_producto_id": 1,
+      "proveedor_id": 1
+    },
+    {
+      "id": 2,
+      "sku": "JM-FAM-002",
+      "nombre_producto": "Ticket to Ride Europa",
+      "precio": 49900,
+      "min_jugadores": 2,
+      "max_jugadores": 5,
+      "descripcion": "Conecta ciudades europeas construyendo rutas de tren.",
+      "editorial_id": 2,
+      "marca_id": 2,
+      "idioma_id": 1,
+      "categoria_producto_id": 2,
+      "proveedor_id": 2
+    },
+    {
+      "id": 3,
+      "sku": "JM-FAM-003",
+      "nombre_producto": "Carcassonne",
+      "precio": 27900,
+      "min_jugadores": 2,
+      "max_jugadores": 5,
+      "descripcion": "Colocación de losetas para construir un paisaje medieval.",
+      "editorial_id": 1,
+      "marca_id": 6,
+      "idioma_id": 1,
+      "categoria_producto_id": 2,
+      "proveedor_id": 1
+    },
+    {
+      "id": 4,
+      "sku": "JM-EST-004",
+      "nombre_producto": "Pandemic",
+      "precio": 44900,
+      "min_jugadores": 2,
+      "max_jugadores": 4,
+      "descripcion": "Juego cooperativo para detener cuatro enfermedades.",
+      "editorial_id": 2,
+      "marca_id": 6,
+      "idioma_id": 1,
+      "categoria_producto_id": 1,
+      "proveedor_id": 2
+    },
+    {
+      "id": 5,
+      "sku": "JM-FAM-005",
+      "nombre_producto": "Dixit",
+      "precio": 36900,
+      "min_jugadores": 3,
+      "max_jugadores": 6,
+      "descripcion": "Juego de imaginación con cartas ilustradas.",
+      "editorial_id": 2,
+      "marca_id": 7,
+      "idioma_id": 1,
+      "categoria_producto_id": 2,
+      "proveedor_id": 2
+    },
+    {
+      "id": 6,
+      "sku": "JM-EST-006",
+      "nombre_producto": "7 Wonders",
+      "precio": 39900,
+      "min_jugadores": 3,
+      "max_jugadores": 7,
+      "descripcion": "Desarrollo de civilizaciones en tres eras.",
+      "editorial_id": 2,
+      "marca_id": 8,
+      "idioma_id": 1,
+      "categoria_producto_id": 1,
+      "proveedor_id": 2
+    },
+    {
+      "id": 7,
+      "sku": "TCG-MTG-007",
+      "nombre_producto": "Mazo Commander Magic: The Gathering",
+      "precio": 24900,
+      "min_jugadores": 2,
+      "max_jugadores": 4,
+      "descripcion": "Mazo preconstruido de 100 cartas.",
+      "editorial_id": 4,
+      "marca_id": 5,
+      "idioma_id": 1,
+      "categoria_producto_id": 4,
+      "proveedor_id": 3
+    },
+    {
+      "id": 8,
+      "sku": "TCG-MTG-008",
+      "nombre_producto": "Sobre Draft Booster Magic (Inglés)",
+      "precio": 5900,
+      "min_jugadores": 2,
+      "max_jugadores": 2,
+      "descripcion": "Sobre de 15 cartas para draft.",
+      "editorial_id": 4,
+      "marca_id": 5,
+      "idioma_id": 2,
+      "categoria_producto_id": 4,
+      "proveedor_id": 3
+    },
+    {
+      "id": 9,
+      "sku": "ROL-DND-009",
+      "nombre_producto": "Starter Kit Dungeons & Dragons",
+      "precio": 29900,
+      "min_jugadores": 3,
+      "max_jugadores": 6,
+      "descripcion": "Kit de inicio con aventura, dados y hojas de personaje.",
+      "editorial_id": 4,
+      "marca_id": 5,
+      "idioma_id": 1,
+      "categoria_producto_id": 5,
+      "proveedor_id": 3
+    },
+    {
+      "id": 10,
+      "sku": "ROL-DND-010",
+      "nombre_producto": "Manual del Jugador D&D",
+      "precio": 39900,
+      "min_jugadores": null,
+      "max_jugadores": null,
+      "descripcion": "Reglas básicas para crear personajes y jugar.",
+      "editorial_id": 4,
+      "marca_id": 5,
+      "idioma_id": 1,
+      "categoria_producto_id": 5,
+      "proveedor_id": 3
+    },
+    {
+      "id": 11,
+      "sku": "PUZ-RAV-011",
+      "nombre_producto": "Rompecabezas Paisaje 1000 piezas",
+      "precio": 19900,
+      "min_jugadores": 1,
+      "max_jugadores": 4,
+      "descripcion": "Puzzle de 1000 piezas con paisaje sureño.",
+      "editorial_id": 5,
+      "marca_id": 3,
+      "idioma_id": 1,
+      "categoria_producto_id": 6,
+      "proveedor_id": 4
+    },
+    {
+      "id": 12,
+      "sku": "PUZ-RAV-012",
+      "nombre_producto": "Rompecabezas Ciudad 2000 piezas",
+      "precio": 29900,
+      "min_jugadores": 1,
+      "max_jugadores": 4,
+      "descripcion": "Puzzle de gran formato de 2000 piezas.",
+      "editorial_id": 5,
+      "marca_id": 3,
+      "idioma_id": 1,
+      "categoria_producto_id": 6,
+      "proveedor_id": 4
+    },
+    {
+      "id": 13,
+      "sku": "JM-FAM-013",
+      "nombre_producto": "Monopoly Clásico",
+      "precio": 29900,
+      "min_jugadores": 2,
+      "max_jugadores": 6,
+      "descripcion": "Compra, vende e intercambia propiedades.",
+      "editorial_id": 6,
+      "marca_id": 4,
+      "idioma_id": 1,
+      "categoria_producto_id": 2,
+      "proveedor_id": 2
+    },
+    {
+      "id": 14,
+      "sku": "CAR-UNO-014",
+      "nombre_producto": "UNO",
+      "precio": 7900,
+      "min_jugadores": 2,
+      "max_jugadores": 10,
+      "descripcion": "Clásico de cartas de colores y números.",
+      "editorial_id": 6,
+      "marca_id": 4,
+      "idioma_id": 1,
+      "categoria_producto_id": 3,
+      "proveedor_id": 2
+    },
+    {
+      "id": 15,
+      "sku": "JM-FAM-015",
+      "nombre_producto": "Jenga",
+      "precio": 14900,
+      "min_jugadores": 2,
+      "max_jugadores": 8,
+      "descripcion": "Torre de bloques de madera de equilibrio.",
+      "editorial_id": 6,
+      "marca_id": 4,
+      "idioma_id": 1,
+      "categoria_producto_id": 2,
+      "proveedor_id": 2
+    },
+    {
+      "id": 16,
+      "sku": "ACC-FUN-016",
+      "nombre_producto": "Fundas Protectoras 100 un.",
+      "precio": 4900,
+      "min_jugadores": null,
+      "max_jugadores": null,
+      "descripcion": "Fundas estándar para proteger cartas.",
+      "editorial_id": 3,
+      "marca_id": 9,
+      "idioma_id": 1,
+      "categoria_producto_id": 7,
+      "proveedor_id": 3
+    },
+    {
+      "id": 17,
+      "sku": "ACC-DAD-017",
+      "nombre_producto": "Set de Dados Poliédricos 7 piezas",
+      "precio": 6900,
+      "min_jugadores": null,
+      "max_jugadores": null,
+      "descripcion": "Set completo de dados para juegos de rol.",
+      "editorial_id": 4,
+      "marca_id": 5,
+      "idioma_id": 1,
+      "categoria_producto_id": 7,
+      "proveedor_id": 3
+    },
+    {
+      "id": 18,
+      "sku": "ACC-TAP-018",
+      "nombre_producto": "Tapete de Juego Neopreno",
+      "precio": 14900,
+      "min_jugadores": null,
+      "max_jugadores": null,
+      "descripcion": "Tapete antideslizante para cartas.",
+      "editorial_id": 3,
+      "marca_id": 9,
+      "idioma_id": 1,
+      "categoria_producto_id": 7,
+      "proveedor_id": 3
+    },
+    {
+      "id": 19,
+      "sku": "TCG-MYL-019",
+      "nombre_producto": "Mazo Inicial Mitos y Leyendas",
+      "precio": 9900,
+      "min_jugadores": 2,
+      "max_jugadores": 2,
+      "descripcion": "Mazo de inicio del TCG chileno Mitos y Leyendas.",
+      "editorial_id": 3,
+      "marca_id": 9,
+      "idioma_id": 1,
+      "categoria_producto_id": 4,
+      "proveedor_id": 3
+    },
+    {
+      "id": 20,
+      "sku": "CAR-EXP-020",
+      "nombre_producto": "Exploding Kittens",
+      "precio": 19900,
+      "min_jugadores": 2,
+      "max_jugadores": 5,
+      "descripcion": "Juego de cartas de riesgo con gatos explosivos.",
+      "editorial_id": 1,
+      "marca_id": 10,
+      "idioma_id": 1,
+      "categoria_producto_id": 3,
+      "proveedor_id": 1
+    }
+  ],
+  "STOCK": [
+    {
+      "id": 1,
+      "stock_disponible": 32,
+      "stock_minimo": 5,
+      "sucursal_id": 1,
+      "producto_id": 1
+    },
+    {
+      "id": 2,
+      "stock_disponible": 5,
+      "stock_minimo": 5,
+      "sucursal_id": 1,
+      "producto_id": 2
+    },
+    {
+      "id": 3,
+      "stock_disponible": 18,
+      "stock_minimo": 5,
+      "sucursal_id": 1,
+      "producto_id": 3
+    },
+    {
+      "id": 4,
+      "stock_disponible": 31,
+      "stock_minimo": 5,
+      "sucursal_id": 1,
+      "producto_id": 4
+    },
+    {
+      "id": 5,
+      "stock_disponible": 4,
+      "stock_minimo": 5,
+      "sucursal_id": 1,
+      "producto_id": 5
+    },
+    {
+      "id": 6,
+      "stock_disponible": 17,
+      "stock_minimo": 5,
+      "sucursal_id": 1,
+      "producto_id": 6
+    },
+    {
+      "id": 7,
+      "stock_disponible": 30,
+      "stock_minimo": 5,
+      "sucursal_id": 1,
+      "producto_id": 7
+    },
+    {
+      "id": 8,
+      "stock_disponible": 3,
+      "stock_minimo": 5,
+      "sucursal_id": 1,
+      "producto_id": 8
+    },
+    {
+      "id": 9,
+      "stock_disponible": 16,
+      "stock_minimo": 5,
+      "sucursal_id": 1,
+      "producto_id": 9
+    },
+    {
+      "id": 10,
+      "stock_disponible": 29,
+      "stock_minimo": 5,
+      "sucursal_id": 1,
+      "producto_id": 10
+    },
+    {
+      "id": 11,
+      "stock_disponible": 2,
+      "stock_minimo": 5,
+      "sucursal_id": 1,
+      "producto_id": 11
+    },
+    {
+      "id": 12,
+      "stock_disponible": 15,
+      "stock_minimo": 5,
+      "sucursal_id": 1,
+      "producto_id": 12
+    },
+    {
+      "id": 13,
+      "stock_disponible": 28,
+      "stock_minimo": 5,
+      "sucursal_id": 1,
+      "producto_id": 13
+    },
+    {
+      "id": 14,
+      "stock_disponible": 41,
+      "stock_minimo": 5,
+      "sucursal_id": 1,
+      "producto_id": 14
+    },
+    {
+      "id": 15,
+      "stock_disponible": 14,
+      "stock_minimo": 5,
+      "sucursal_id": 1,
+      "producto_id": 15
+    },
+    {
+      "id": 16,
+      "stock_disponible": 27,
+      "stock_minimo": 5,
+      "sucursal_id": 1,
+      "producto_id": 16
+    },
+    {
+      "id": 17,
+      "stock_disponible": 40,
+      "stock_minimo": 5,
+      "sucursal_id": 1,
+      "producto_id": 17
+    },
+    {
+      "id": 18,
+      "stock_disponible": 13,
+      "stock_minimo": 5,
+      "sucursal_id": 1,
+      "producto_id": 18
+    },
+    {
+      "id": 19,
+      "stock_disponible": 26,
+      "stock_minimo": 5,
+      "sucursal_id": 1,
+      "producto_id": 19
+    },
+    {
+      "id": 20,
+      "stock_disponible": 39,
+      "stock_minimo": 5,
+      "sucursal_id": 1,
+      "producto_id": 20
+    },
+    {
+      "id": 21,
+      "stock_disponible": 9,
+      "stock_minimo": 5,
+      "sucursal_id": 2,
+      "producto_id": 1
+    },
+    {
+      "id": 22,
+      "stock_disponible": 22,
+      "stock_minimo": 5,
+      "sucursal_id": 2,
+      "producto_id": 2
+    },
+    {
+      "id": 23,
+      "stock_disponible": 35,
+      "stock_minimo": 5,
+      "sucursal_id": 2,
+      "producto_id": 3
+    },
+    {
+      "id": 24,
+      "stock_disponible": 8,
+      "stock_minimo": 5,
+      "sucursal_id": 2,
+      "producto_id": 4
+    },
+    {
+      "id": 25,
+      "stock_disponible": 21,
+      "stock_minimo": 5,
+      "sucursal_id": 2,
+      "producto_id": 5
+    },
+    {
+      "id": 26,
+      "stock_disponible": 34,
+      "stock_minimo": 5,
+      "sucursal_id": 2,
+      "producto_id": 6
+    },
+    {
+      "id": 27,
+      "stock_disponible": 7,
+      "stock_minimo": 5,
+      "sucursal_id": 2,
+      "producto_id": 7
+    },
+    {
+      "id": 28,
+      "stock_disponible": 20,
+      "stock_minimo": 5,
+      "sucursal_id": 2,
+      "producto_id": 8
+    },
+    {
+      "id": 29,
+      "stock_disponible": 33,
+      "stock_minimo": 5,
+      "sucursal_id": 2,
+      "producto_id": 9
+    },
+    {
+      "id": 30,
+      "stock_disponible": 6,
+      "stock_minimo": 5,
+      "sucursal_id": 2,
+      "producto_id": 10
+    },
+    {
+      "id": 31,
+      "stock_disponible": 19,
+      "stock_minimo": 5,
+      "sucursal_id": 2,
+      "producto_id": 11
+    },
+    {
+      "id": 32,
+      "stock_disponible": 32,
+      "stock_minimo": 5,
+      "sucursal_id": 2,
+      "producto_id": 12
+    },
+    {
+      "id": 33,
+      "stock_disponible": 5,
+      "stock_minimo": 5,
+      "sucursal_id": 2,
+      "producto_id": 13
+    },
+    {
+      "id": 34,
+      "stock_disponible": 18,
+      "stock_minimo": 5,
+      "sucursal_id": 2,
+      "producto_id": 14
+    },
+    {
+      "id": 35,
+      "stock_disponible": 31,
+      "stock_minimo": 5,
+      "sucursal_id": 2,
+      "producto_id": 15
+    },
+    {
+      "id": 36,
+      "stock_disponible": 4,
+      "stock_minimo": 5,
+      "sucursal_id": 2,
+      "producto_id": 16
+    },
+    {
+      "id": 37,
+      "stock_disponible": 17,
+      "stock_minimo": 5,
+      "sucursal_id": 2,
+      "producto_id": 17
+    },
+    {
+      "id": 38,
+      "stock_disponible": 30,
+      "stock_minimo": 5,
+      "sucursal_id": 2,
+      "producto_id": 18
+    },
+    {
+      "id": 39,
+      "stock_disponible": 3,
+      "stock_minimo": 5,
+      "sucursal_id": 2,
+      "producto_id": 19
+    },
+    {
+      "id": 40,
+      "stock_disponible": 16,
+      "stock_minimo": 5,
+      "sucursal_id": 2,
+      "producto_id": 20
+    },
+    {
+      "id": 41,
+      "stock_disponible": 26,
+      "stock_minimo": 5,
+      "sucursal_id": 3,
+      "producto_id": 1
+    },
+    {
+      "id": 42,
+      "stock_disponible": 39,
+      "stock_minimo": 5,
+      "sucursal_id": 3,
+      "producto_id": 2
+    },
+    {
+      "id": 43,
+      "stock_disponible": 12,
+      "stock_minimo": 5,
+      "sucursal_id": 3,
+      "producto_id": 3
+    },
+    {
+      "id": 44,
+      "stock_disponible": 25,
+      "stock_minimo": 5,
+      "sucursal_id": 3,
+      "producto_id": 4
+    },
+    {
+      "id": 45,
+      "stock_disponible": 38,
+      "stock_minimo": 5,
+      "sucursal_id": 3,
+      "producto_id": 5
+    },
+    {
+      "id": 46,
+      "stock_disponible": 11,
+      "stock_minimo": 5,
+      "sucursal_id": 3,
+      "producto_id": 6
+    },
+    {
+      "id": 47,
+      "stock_disponible": 24,
+      "stock_minimo": 5,
+      "sucursal_id": 3,
+      "producto_id": 7
+    },
+    {
+      "id": 48,
+      "stock_disponible": 37,
+      "stock_minimo": 5,
+      "sucursal_id": 3,
+      "producto_id": 8
+    },
+    {
+      "id": 49,
+      "stock_disponible": 10,
+      "stock_minimo": 5,
+      "sucursal_id": 3,
+      "producto_id": 9
+    },
+    {
+      "id": 50,
+      "stock_disponible": 23,
+      "stock_minimo": 5,
+      "sucursal_id": 3,
+      "producto_id": 10
+    },
+    {
+      "id": 51,
+      "stock_disponible": 36,
+      "stock_minimo": 5,
+      "sucursal_id": 3,
+      "producto_id": 11
+    },
+    {
+      "id": 52,
+      "stock_disponible": 9,
+      "stock_minimo": 5,
+      "sucursal_id": 3,
+      "producto_id": 12
+    },
+    {
+      "id": 53,
+      "stock_disponible": 22,
+      "stock_minimo": 5,
+      "sucursal_id": 3,
+      "producto_id": 13
+    },
+    {
+      "id": 54,
+      "stock_disponible": 35,
+      "stock_minimo": 5,
+      "sucursal_id": 3,
+      "producto_id": 14
+    },
+    {
+      "id": 55,
+      "stock_disponible": 8,
+      "stock_minimo": 5,
+      "sucursal_id": 3,
+      "producto_id": 15
+    },
+    {
+      "id": 56,
+      "stock_disponible": 21,
+      "stock_minimo": 5,
+      "sucursal_id": 3,
+      "producto_id": 16
+    },
+    {
+      "id": 57,
+      "stock_disponible": 34,
+      "stock_minimo": 5,
+      "sucursal_id": 3,
+      "producto_id": 17
+    },
+    {
+      "id": 58,
+      "stock_disponible": 7,
+      "stock_minimo": 5,
+      "sucursal_id": 3,
+      "producto_id": 18
+    },
+    {
+      "id": 59,
+      "stock_disponible": 20,
+      "stock_minimo": 5,
+      "sucursal_id": 3,
+      "producto_id": 19
+    },
+    {
+      "id": 60,
+      "stock_disponible": 33,
+      "stock_minimo": 5,
+      "sucursal_id": 3,
+      "producto_id": 20
+    }
+  ],
+  "CLIENTE": [
+    {
+      "id": 1,
+      "primer_nombre": "Ignacio",
+      "segundo_nombre": null,
+      "primer_apellido": "Salazar",
+      "segundo_apellido": "Mora",
+      "rut": "14326285-5",
+      "email": "isalazar81@mail.cl",
+      "telefono": "+56979839211"
+    },
+    {
+      "id": 2,
+      "primer_nombre": "María",
+      "segundo_nombre": "José",
+      "primer_apellido": "Bravo",
+      "segundo_apellido": "Cortés",
+      "rut": "13500668-8",
+      "email": "mbravo23@mail.cl",
+      "telefono": "+56977110001"
+    },
+    {
+      "id": 3,
+      "primer_nombre": "Cristóbal",
+      "segundo_nombre": null,
+      "primer_apellido": "Espinoza",
+      "segundo_apellido": "Leiva",
+      "rut": "12637682-0",
+      "email": "cespinoza84@mail.cl",
+      "telefono": "+56998124754"
+    },
+    {
+      "id": 4,
+      "primer_nombre": "Daniela",
+      "segundo_nombre": null,
+      "primer_apellido": "Gutiérrez",
+      "segundo_apellido": "Paz",
+      "rut": "20624272-8",
+      "email": "dgutierrez34@mail.cl",
+      "telefono": "+56962864863"
+    },
+    {
+      "id": 5,
+      "primer_nombre": "Joaquín",
+      "segundo_nombre": "Andrés",
+      "primer_apellido": "Navarro",
+      "segundo_apellido": "Ruiz",
+      "rut": "20731684-9",
+      "email": null,
+      "telefono": "+56990635781"
+    },
+    {
+      "id": 6,
+      "primer_nombre": "Paula",
+      "segundo_nombre": null,
+      "primer_apellido": "Campos",
+      "segundo_apellido": "Figueroa",
+      "rut": "17326731-2",
+      "email": "pcampos8@mail.cl",
+      "telefono": "+56984148755"
+    },
+    {
+      "id": 7,
+      "primer_nombre": "Rodrigo",
+      "segundo_nombre": null,
+      "primer_apellido": "Mendoza",
+      "segundo_apellido": "Aguilera",
+      "rut": "12191416-6",
+      "email": "rmendoza81@mail.cl",
+      "telefono": null
+    },
+    {
+      "id": 8,
+      "primer_nombre": "Fernanda",
+      "segundo_nombre": "Paz",
+      "primer_apellido": "Ibáñez",
+      "segundo_apellido": "Toro",
+      "rut": "16073617-8",
+      "email": "fibanez61@mail.cl",
+      "telefono": "+56943912239"
+    },
+    {
+      "id": 9,
+      "primer_nombre": "Gabriel",
+      "segundo_nombre": null,
+      "primer_apellido": "Escobar",
+      "segundo_apellido": "Pino",
+      "rut": "15721835-2",
+      "email": "gescobar87@mail.cl",
+      "telefono": "+56974132927"
+    },
+    {
+      "id": 10,
+      "primer_nombre": "Catalina",
+      "segundo_nombre": null,
+      "primer_apellido": "Valdés",
+      "segundo_apellido": "Olivares",
+      "rut": "14530789-9",
+      "email": null,
+      "telefono": "+56990009036"
+    },
+    {
+      "id": 11,
+      "primer_nombre": "Benjamín",
+      "segundo_nombre": "Esteban",
+      "primer_apellido": "Pizarro",
+      "segundo_apellido": "Godoy",
+      "rut": "18695356-8",
+      "email": "bpizarro91@mail.cl",
+      "telefono": "+56964154571"
+    },
+    {
+      "id": 12,
+      "primer_nombre": "Isidora",
+      "segundo_nombre": null,
+      "primer_apellido": "Jara",
+      "segundo_apellido": "Bustos",
+      "rut": "15900916-5",
+      "email": "ijara72@mail.cl",
+      "telefono": "+56995636756"
+    },
+    {
+      "id": 13,
+      "primer_nombre": "Vicente",
+      "segundo_nombre": null,
+      "primer_apellido": "Carrasco",
+      "segundo_apellido": "Zúñiga",
+      "rut": "16626517-7",
+      "email": "vcarrasco44@mail.cl",
+      "telefono": "+56997795028"
+    },
+    {
+      "id": 14,
+      "primer_nombre": "Macarena",
+      "segundo_nombre": "Sofía",
+      "primer_apellido": "Henríquez",
+      "segundo_apellido": "Ávila",
+      "rut": "15371874-1",
+      "email": "mhenriquez48@mail.cl",
+      "telefono": null
+    },
+    {
+      "id": 15,
+      "primer_nombre": "Martín",
+      "segundo_nombre": null,
+      "primer_apellido": "Orellana",
+      "segundo_apellido": "Fierro",
+      "rut": "18024847-1",
+      "email": null,
+      "telefono": "+56970820935"
+    },
+    {
+      "id": 16,
+      "primer_nombre": "Sofía",
+      "segundo_nombre": null,
+      "primer_apellido": "Quezada",
+      "segundo_apellido": "Rivas",
+      "rut": "19676586-7",
+      "email": "squezada71@mail.cl",
+      "telefono": "+56994454649"
+    },
+    {
+      "id": 17,
+      "primer_nombre": "Agustín",
+      "segundo_nombre": "Pablo",
+      "primer_apellido": "Lara",
+      "segundo_apellido": "Cabrera",
+      "rut": "19953451-3",
+      "email": "alara87@mail.cl",
+      "telefono": "+56978962044"
+    },
+    {
+      "id": 18,
+      "primer_nombre": "Trinidad",
+      "segundo_nombre": null,
+      "primer_apellido": "Maldonado",
+      "segundo_apellido": "Vera",
+      "rut": "17237740-8",
+      "email": "tmaldonado25@mail.cl",
+      "telefono": "+56950622945"
+    },
+    {
+      "id": 19,
+      "primer_nombre": "Pablo",
+      "segundo_nombre": null,
+      "primer_apellido": "Riquelme",
+      "segundo_apellido": "Saavedra",
+      "rut": "18887688-9",
+      "email": "priquelme20@mail.cl",
+      "telefono": "+56972538182"
+    },
+    {
+      "id": 20,
+      "primer_nombre": "Florencia",
+      "segundo_nombre": null,
+      "primer_apellido": "Barrera",
+      "segundo_apellido": "Yáñez",
+      "rut": "12089117-0",
+      "email": null,
+      "telefono": "+56963785547"
+    }
+  ],
+  "METODO_PAGO": [
+    {
+      "id": 1,
+      "nombre": "Efectivo"
+    },
+    {
+      "id": 2,
+      "nombre": "Tarjeta de Débito"
+    },
+    {
+      "id": 3,
+      "nombre": "Tarjeta de Crédito"
+    },
+    {
+      "id": 4,
+      "nombre": "Transferencia Bancaria"
+    },
+    {
+      "id": 5,
+      "nombre": "Webpay"
+    }
+  ],
+  "TIPO_REVIEW": [
+    {
+      "id": 1,
+      "nombre": "Producto",
+      "descripcion": "Opinión sobre un juego o accesorio"
+    },
+    {
+      "id": 2,
+      "nombre": "Sucursal",
+      "descripcion": "Opinión sobre la tienda física"
+    },
+    {
+      "id": 3,
+      "nombre": "Evento",
+      "descripcion": "Opinión sobre un torneo o taller"
+    },
+    {
+      "id": 4,
+      "nombre": "Atención al cliente",
+      "descripcion": "Opinión sobre el trato recibido"
+    }
+  ],
+  "REVIEW": [
+    {
+      "id": 1,
+      "titulo": "Excelente Catan",
+      "mensaje": "Llegó en perfecto estado y la edición en español es muy buena. Ideal para jugar en familia.",
+      "tipo_review_id": 1,
+      "cliente_id": 1
+    },
+    {
+      "id": 2,
+      "titulo": "Gran atención",
+      "mensaje": "El vendedor me recomendó un juego perfecto para mi grupo. Muy amable y paciente.",
+      "tipo_review_id": 4,
+      "cliente_id": 2
+    },
+    {
+      "id": 3,
+      "titulo": "Torneo muy bien organizado",
+      "mensaje": "Las rondas partieron a la hora y el anfitrión resolvió todas las dudas de reglas.",
+      "tipo_review_id": 3,
+      "cliente_id": 3
+    },
+    {
+      "id": 4,
+      "titulo": "Local acogedor",
+      "mensaje": "Buen espacio para jugar, mesas cómodas y un catálogo amplio. Volveré pronto.",
+      "tipo_review_id": 2,
+      "cliente_id": 4
+    },
+    {
+      "id": 5,
+      "titulo": "Mazo Commander",
+      "mensaje": "Buen mazo para empezar, aunque las cartas vienen sin fundas.",
+      "tipo_review_id": 1,
+      "cliente_id": 5
+    },
+    {
+      "id": 6,
+      "titulo": "Taller de D&D genial",
+      "mensaje": "Nunca había jugado rol y el taller me ayudó a entender todo en una tarde.",
+      "tipo_review_id": 3,
+      "cliente_id": 6
+    },
+    {
+      "id": 7,
+      "titulo": null,
+      "mensaje": "Demoraron un poco en la caja, pero el trato fue bueno.",
+      "tipo_review_id": 4,
+      "cliente_id": 7
+    },
+    {
+      "id": 8,
+      "titulo": "Puzzle desafiante",
+      "mensaje": "Las piezas son de muy buena calidad y la imagen se ve increíble armada.",
+      "tipo_review_id": 1,
+      "cliente_id": 8
+    },
+    {
+      "id": 9,
+      "titulo": "Buena sucursal en Concepción",
+      "mensaje": "Mucha variedad y precios competitivos. Recomendada para ir con amigos.",
+      "tipo_review_id": 2,
+      "cliente_id": 9
+    },
+    {
+      "id": 10,
+      "titulo": "Pandemic cooperativo",
+      "mensaje": "Perfecto para jugar en pareja o con amigos sin competir. Muy entretenido.",
+      "tipo_review_id": 1,
+      "cliente_id": 10
+    },
+    {
+      "id": 11,
+      "titulo": "Noche de juegos",
+      "mensaje": "Muy buen ambiente, conocí gente nueva y probé juegos que no conocía.",
+      "tipo_review_id": 3,
+      "cliente_id": 11
+    },
+    {
+      "id": 12,
+      "titulo": "Falta stock de accesorios",
+      "mensaje": "Fui por fundas y no había. Me ofrecieron encargarlas, pero tardaban una semana.",
+      "tipo_review_id": 2,
+      "cliente_id": 12
+    }
+  ],
+  "VENTA": [
+    {
+      "id": 1,
+      "fecha_venta": "DATE 2026-07-03",
+      "total": 167010,
+      "nro_boleta": "B-100205",
+      "sucursal_id": 1,
+      "cliente_id": 1,
+      "metodo_pago_id": 5,
+      "empleado_id": 2
+    },
+    {
+      "id": 2,
+      "fecha_venta": "DATE 2026-07-05",
+      "total": 37010,
+      "nro_boleta": "B-100208",
+      "sucursal_id": 2,
+      "cliente_id": 18,
+      "metodo_pago_id": 2,
+      "empleado_id": 6
+    },
+    {
+      "id": 3,
+      "fecha_venta": "DATE 2026-07-06",
+      "total": 44900,
+      "nro_boleta": "B-100215",
+      "sucursal_id": 1,
+      "cliente_id": 12,
+      "metodo_pago_id": 3,
+      "empleado_id": 3
+    },
+    {
+      "id": 4,
+      "fecha_venta": "DATE 2026-07-06",
+      "total": 80400,
+      "nro_boleta": "B-100226",
+      "sucursal_id": 2,
+      "cliente_id": 20,
+      "metodo_pago_id": 3,
+      "empleado_id": 6
+    },
+    {
+      "id": 5,
+      "fecha_venta": "DATE 2026-07-11",
+      "total": 59800,
+      "nro_boleta": "B-100229",
+      "sucursal_id": 1,
+      "cliente_id": 18,
+      "metodo_pago_id": 5,
+      "empleado_id": 2
+    },
+    {
+      "id": 6,
+      "fecha_venta": "DATE 2026-07-11",
+      "total": 39700,
+      "nro_boleta": "B-100240",
+      "sucursal_id": 2,
+      "cliente_id": 10,
+      "metodo_pago_id": 3,
+      "empleado_id": 6
+    },
+    {
+      "id": 7,
+      "fecha_venta": "DATE 2026-07-13",
+      "total": 79800,
+      "nro_boleta": "B-100244",
+      "sucursal_id": 3,
+      "cliente_id": 18,
+      "metodo_pago_id": 3,
+      "empleado_id": 6
+    },
+    {
+      "id": 8,
+      "fecha_venta": "DATE 2026-07-14",
+      "total": 69700,
+      "nro_boleta": "B-100252",
+      "sucursal_id": 3,
+      "cliente_id": 12,
+      "metodo_pago_id": 3,
+      "empleado_id": 10
+    },
+    {
+      "id": 9,
+      "fecha_venta": "DATE 2026-07-18",
+      "total": 152520,
+      "nro_boleta": "B-100259",
+      "sucursal_id": 1,
+      "cliente_id": 11,
+      "metodo_pago_id": 3,
+      "empleado_id": 11
+    },
+    {
+      "id": 10,
+      "fecha_venta": "DATE 2026-07-19",
+      "total": 118500,
+      "nro_boleta": "B-100265",
+      "sucursal_id": 3,
+      "cliente_id": 4,
+      "metodo_pago_id": 3,
+      "empleado_id": 3
+    },
+    {
+      "id": 11,
+      "fecha_venta": "DATE 2026-07-21",
+      "total": 87775,
+      "nro_boleta": "B-100274",
+      "sucursal_id": 1,
+      "cliente_id": 16,
+      "metodo_pago_id": 5,
+      "empleado_id": 4
+    },
+    {
+      "id": 12,
+      "fecha_venta": "DATE 2026-07-23",
+      "total": 14220,
+      "nro_boleta": "B-100282",
+      "sucursal_id": 2,
+      "cliente_id": 2,
+      "metodo_pago_id": 4,
+      "empleado_id": 6
+    },
+    {
+      "id": 13,
+      "fecha_venta": "DATE 2026-07-28",
+      "total": 104310,
+      "nro_boleta": "B-100286",
+      "sucursal_id": 3,
+      "cliente_id": 9,
+      "metodo_pago_id": 2,
+      "empleado_id": 11
+    },
+    {
+      "id": 14,
+      "fecha_venta": "DATE 2026-08-03",
+      "total": 56520,
+      "nro_boleta": "B-100291",
+      "sucursal_id": 1,
+      "cliente_id": 9,
+      "metodo_pago_id": 3,
+      "empleado_id": 4
+    },
+    {
+      "id": 15,
+      "fecha_venta": "DATE 2026-08-03",
+      "total": 28310,
+      "nro_boleta": "B-100302",
+      "sucursal_id": 3,
+      "cliente_id": 12,
+      "metodo_pago_id": 1,
+      "empleado_id": 10
+    },
+    {
+      "id": 16,
+      "fecha_venta": "DATE 2026-08-08",
+      "total": 14900,
+      "nro_boleta": "B-100308",
+      "sucursal_id": 1,
+      "cliente_id": 11,
+      "metodo_pago_id": 2,
+      "empleado_id": 3
+    },
+    {
+      "id": 17,
+      "fecha_venta": "DATE 2026-08-09",
+      "total": 17910,
+      "nro_boleta": "B-100315",
+      "sucursal_id": 2,
+      "cliente_id": 3,
+      "metodo_pago_id": 5,
+      "empleado_id": 7
+    },
+    {
+      "id": 18,
+      "fecha_venta": "DATE 2026-08-09",
+      "total": 91500,
+      "nro_boleta": "B-100322",
+      "sucursal_id": 3,
+      "cliente_id": 17,
+      "metodo_pago_id": 2,
+      "empleado_id": 9
+    },
+    {
+      "id": 19,
+      "fecha_venta": "DATE 2026-08-12",
+      "total": 97610,
+      "nro_boleta": "B-100326",
+      "sucursal_id": 2,
+      "cliente_id": 11,
+      "metodo_pago_id": 3,
+      "empleado_id": 8
+    },
+    {
+      "id": 20,
+      "fecha_venta": "DATE 2026-08-17",
+      "total": 183600,
+      "nro_boleta": "B-100337",
+      "sucursal_id": 1,
+      "cliente_id": 12,
+      "metodo_pago_id": 3,
+      "empleado_id": 1
+    },
+    {
+      "id": 21,
+      "fecha_venta": "DATE 2026-08-18",
+      "total": 62310,
+      "nro_boleta": "B-100342",
+      "sucursal_id": 3,
+      "cliente_id": 17,
+      "metodo_pago_id": 5,
+      "empleado_id": 12
+    },
+    {
+      "id": 22,
+      "fecha_venta": "DATE 2026-08-19",
+      "total": 90020,
+      "nro_boleta": "B-100347",
+      "sucursal_id": 2,
+      "cliente_id": 12,
+      "metodo_pago_id": 2,
+      "empleado_id": 6
+    },
+    {
+      "id": 23,
+      "fecha_venta": "DATE 2026-08-20",
+      "total": 114025,
+      "nro_boleta": "B-100357",
+      "sucursal_id": 2,
+      "cliente_id": 8,
+      "metodo_pago_id": 2,
+      "empleado_id": 5
+    },
+    {
+      "id": 24,
+      "fecha_venta": "DATE 2026-08-22",
+      "total": 127400,
+      "nro_boleta": "B-100365",
+      "sucursal_id": 3,
+      "cliente_id": 13,
+      "metodo_pago_id": 5,
+      "empleado_id": 9
+    },
+    {
+      "id": 25,
+      "fecha_venta": "DATE 2026-09-04",
+      "total": 72720,
+      "nro_boleta": "B-100369",
+      "sucursal_id": 1,
+      "cliente_id": 9,
+      "metodo_pago_id": 3,
+      "empleado_id": 2
+    },
+    {
+      "id": 26,
+      "fecha_venta": "DATE 2026-09-05",
+      "total": 59800,
+      "nro_boleta": "B-100380",
+      "sucursal_id": 2,
+      "cliente_id": 6,
+      "metodo_pago_id": 2,
+      "empleado_id": 5
+    },
+    {
+      "id": 27,
+      "fecha_venta": "DATE 2026-09-05",
+      "total": 39900,
+      "nro_boleta": "B-100386",
+      "sucursal_id": 3,
+      "cliente_id": 20,
+      "metodo_pago_id": 4,
+      "empleado_id": 9
+    },
+    {
+      "id": 28,
+      "fecha_venta": "DATE 2026-09-07",
+      "total": 37905,
+      "nro_boleta": "B-100392",
+      "sucursal_id": 2,
+      "cliente_id": 18,
+      "metodo_pago_id": 1,
+      "empleado_id": 8
+    },
+    {
+      "id": 29,
+      "fecha_venta": "DATE 2026-09-07",
+      "total": 53110,
+      "nro_boleta": "B-100398",
+      "sucursal_id": 1,
+      "cliente_id": 2,
+      "metodo_pago_id": 1,
+      "empleado_id": 4
+    },
+    {
+      "id": 30,
+      "fecha_venta": "DATE 2026-09-08",
+      "total": 147125,
+      "nro_boleta": "B-100404",
+      "sucursal_id": 2,
+      "cliente_id": 7,
+      "metodo_pago_id": 2,
+      "empleado_id": 6
+    },
+    {
+      "id": 31,
+      "fecha_venta": "DATE 2026-09-09",
+      "total": 9800,
+      "nro_boleta": "B-100415",
+      "sucursal_id": 1,
+      "cliente_id": 18,
+      "metodo_pago_id": 4,
+      "empleado_id": 2
+    },
+    {
+      "id": 32,
+      "fecha_venta": "DATE 2026-09-12",
+      "total": 71710,
+      "nro_boleta": "B-100418",
+      "sucursal_id": 3,
+      "cliente_id": 16,
+      "metodo_pago_id": 1,
+      "empleado_id": 11
+    },
+    {
+      "id": 33,
+      "fecha_venta": "DATE 2026-09-13",
+      "total": 44900,
+      "nro_boleta": "B-100424",
+      "sucursal_id": 3,
+      "cliente_id": 20,
+      "metodo_pago_id": 2,
+      "empleado_id": 10
+    },
+    {
+      "id": 34,
+      "fecha_venta": "DATE 2026-09-20",
+      "total": 49800,
+      "nro_boleta": "B-100432",
+      "sucursal_id": 2,
+      "cliente_id": 1,
+      "metodo_pago_id": 5,
+      "empleado_id": 8
+    },
+    {
+      "id": 35,
+      "fecha_venta": "DATE 2026-09-21",
+      "total": 136610,
+      "nro_boleta": "B-100441",
+      "sucursal_id": 2,
+      "cliente_id": 9,
+      "metodo_pago_id": 3,
+      "empleado_id": 5
+    },
+    {
+      "id": 36,
+      "fecha_venta": "DATE 2026-09-23",
+      "total": 42655,
+      "nro_boleta": "B-100448",
+      "sucursal_id": 1,
+      "cliente_id": 12,
+      "metodo_pago_id": 4,
+      "empleado_id": 3
+    },
+    {
+      "id": 37,
+      "fecha_venta": "DATE 2026-09-28",
+      "total": 129300,
+      "nro_boleta": "B-100452",
+      "sucursal_id": 3,
+      "cliente_id": 17,
+      "metodo_pago_id": 5,
+      "empleado_id": 10
+    },
+    {
+      "id": 38,
+      "fecha_venta": "DATE 2026-09-28",
+      "total": 87805,
+      "nro_boleta": "B-100459",
+      "sucursal_id": 3,
+      "cliente_id": 15,
+      "metodo_pago_id": 5,
+      "empleado_id": 11
+    },
+    {
+      "id": 39,
+      "fecha_venta": "DATE 2026-09-30",
+      "total": 33710,
+      "nro_boleta": "B-100466",
+      "sucursal_id": 2,
+      "cliente_id": 5,
+      "metodo_pago_id": 1,
+      "empleado_id": 8
+    },
+    {
+      "id": 40,
+      "fecha_venta": "DATE 2026-10-02",
+      "total": 91710,
+      "nro_boleta": "B-100473",
+      "sucursal_id": 1,
+      "cliente_id": 20,
+      "metodo_pago_id": 5,
+      "empleado_id": 3
+    },
+    {
+      "id": 41,
+      "fecha_venta": "DATE 2026-10-02",
+      "total": 145620,
+      "nro_boleta": "B-100481",
+      "sucursal_id": 2,
+      "cliente_id": 8,
+      "metodo_pago_id": 4,
+      "empleado_id": 7
+    },
+    {
+      "id": 42,
+      "fecha_venta": "DATE 2026-10-03",
+      "total": 97600,
+      "nro_boleta": "B-100490",
+      "sucursal_id": 3,
+      "cliente_id": 16,
+      "metodo_pago_id": 5,
+      "empleado_id": 12
+    },
+    {
+      "id": 43,
+      "fecha_venta": "DATE 2026-10-03",
+      "total": 126420,
+      "nro_boleta": "B-100495",
+      "sucursal_id": 1,
+      "cliente_id": 17,
+      "metodo_pago_id": 4,
+      "empleado_id": 2
+    },
+    {
+      "id": 44,
+      "fecha_venta": "DATE 2026-10-10",
+      "total": 42540,
+      "nro_boleta": "B-100505",
+      "sucursal_id": 3,
+      "cliente_id": 1,
+      "metodo_pago_id": 3,
+      "empleado_id": 9
+    },
+    {
+      "id": 45,
+      "fecha_venta": "DATE 2026-10-12",
+      "total": 131255,
+      "nro_boleta": "B-100511",
+      "sucursal_id": 2,
+      "cliente_id": 4,
+      "metodo_pago_id": 1,
+      "empleado_id": 6
+    }
+  ],
+  "N_N_VENTA_PRODUCTO": [
+    {
+      "venta_id": 1,
+      "producto_id": 7
+    },
+    {
+      "venta_id": 1,
+      "producto_id": 6
+    },
+    {
+      "venta_id": 1,
+      "producto_id": 10
+    },
+    {
+      "venta_id": 2,
+      "producto_id": 14
+    },
+    {
+      "venta_id": 2,
+      "producto_id": 12
+    },
+    {
+      "venta_id": 3,
+      "producto_id": 4
+    },
+    {
+      "venta_id": 4,
+      "producto_id": 5
+    },
+    {
+      "venta_id": 4,
+      "producto_id": 8
+    },
+    {
+      "venta_id": 4,
+      "producto_id": 20
+    },
+    {
+      "venta_id": 5,
+      "producto_id": 12
+    },
+    {
+      "venta_id": 6,
+      "producto_id": 15
+    },
+    {
+      "venta_id": 6,
+      "producto_id": 19
+    },
+    {
+      "venta_id": 7,
+      "producto_id": 6
+    },
+    {
+      "venta_id": 8,
+      "producto_id": 13
+    },
+    {
+      "venta_id": 8,
+      "producto_id": 11
+    },
+    {
+      "venta_id": 9,
+      "producto_id": 13
+    },
+    {
+      "venta_id": 9,
+      "producto_id": 7
+    },
+    {
+      "venta_id": 9,
+      "producto_id": 5
+    },
+    {
+      "venta_id": 10,
+      "producto_id": 5
+    },
+    {
+      "venta_id": 10,
+      "producto_id": 18
+    },
+    {
+      "venta_id": 11,
+      "producto_id": 15
+    },
+    {
+      "venta_id": 11,
+      "producto_id": 13
+    },
+    {
+      "venta_id": 11,
+      "producto_id": 19
+    },
+    {
+      "venta_id": 12,
+      "producto_id": 14
+    },
+    {
+      "venta_id": 13,
+      "producto_id": 1
+    },
+    {
+      "venta_id": 14,
+      "producto_id": 20
+    },
+    {
+      "venta_id": 14,
+      "producto_id": 14
+    },
+    {
+      "venta_id": 14,
+      "producto_id": 16
+    },
+    {
+      "venta_id": 15,
+      "producto_id": 15
+    },
+    {
+      "venta_id": 16,
+      "producto_id": 18
+    },
+    {
+      "venta_id": 17,
+      "producto_id": 20
+    },
+    {
+      "venta_id": 18,
+      "producto_id": 19
+    },
+    {
+      "venta_id": 18,
+      "producto_id": 18
+    },
+    {
+      "venta_id": 18,
+      "producto_id": 5
+    },
+    {
+      "venta_id": 19,
+      "producto_id": 11
+    },
+    {
+      "venta_id": 19,
+      "producto_id": 12
+    },
+    {
+      "venta_id": 20,
+      "producto_id": 5
+    },
+    {
+      "venta_id": 20,
+      "producto_id": 1
+    },
+    {
+      "venta_id": 21,
+      "producto_id": 10
+    },
+    {
+      "venta_id": 21,
+      "producto_id": 7
+    },
+    {
+      "venta_id": 22,
+      "producto_id": 20
+    },
+    {
+      "venta_id": 22,
+      "producto_id": 3
+    },
+    {
+      "venta_id": 23,
+      "producto_id": 6
+    },
+    {
+      "venta_id": 23,
+      "producto_id": 9
+    },
+    {
+      "venta_id": 23,
+      "producto_id": 17
+    },
+    {
+      "venta_id": 24,
+      "producto_id": 17
+    },
+    {
+      "venta_id": 24,
+      "producto_id": 5
+    },
+    {
+      "venta_id": 24,
+      "producto_id": 20
+    },
+    {
+      "venta_id": 25,
+      "producto_id": 7
+    },
+    {
+      "venta_id": 25,
+      "producto_id": 5
+    },
+    {
+      "venta_id": 25,
+      "producto_id": 18
+    },
+    {
+      "venta_id": 26,
+      "producto_id": 9
+    },
+    {
+      "venta_id": 27,
+      "producto_id": 6
+    },
+    {
+      "venta_id": 28,
+      "producto_id": 10
+    },
+    {
+      "venta_id": 29,
+      "producto_id": 5
+    },
+    {
+      "venta_id": 29,
+      "producto_id": 11
+    },
+    {
+      "venta_id": 30,
+      "producto_id": 9
+    },
+    {
+      "venta_id": 30,
+      "producto_id": 11
+    },
+    {
+      "venta_id": 30,
+      "producto_id": 1
+    },
+    {
+      "venta_id": 31,
+      "producto_id": 16
+    },
+    {
+      "venta_id": 32,
+      "producto_id": 15
+    },
+    {
+      "venta_id": 32,
+      "producto_id": 12
+    },
+    {
+      "venta_id": 33,
+      "producto_id": 4
+    },
+    {
+      "venta_id": 34,
+      "producto_id": 7
+    },
+    {
+      "venta_id": 35,
+      "producto_id": 10
+    },
+    {
+      "venta_id": 35,
+      "producto_id": 12
+    },
+    {
+      "venta_id": 36,
+      "producto_id": 4
+    },
+    {
+      "venta_id": 37,
+      "producto_id": 19
+    },
+    {
+      "venta_id": 37,
+      "producto_id": 2
+    },
+    {
+      "venta_id": 37,
+      "producto_id": 18
+    },
+    {
+      "venta_id": 38,
+      "producto_id": 10
+    },
+    {
+      "venta_id": 38,
+      "producto_id": 2
+    },
+    {
+      "venta_id": 39,
+      "producto_id": 19
+    },
+    {
+      "venta_id": 39,
+      "producto_id": 15
+    },
+    {
+      "venta_id": 40,
+      "producto_id": 3
+    },
+    {
+      "venta_id": 40,
+      "producto_id": 6
+    },
+    {
+      "venta_id": 41,
+      "producto_id": 5
+    },
+    {
+      "venta_id": 41,
+      "producto_id": 10
+    },
+    {
+      "venta_id": 42,
+      "producto_id": 11
+    },
+    {
+      "venta_id": 42,
+      "producto_id": 14
+    },
+    {
+      "venta_id": 42,
+      "producto_id": 2
+    },
+    {
+      "venta_id": 43,
+      "producto_id": 17
+    },
+    {
+      "venta_id": 43,
+      "producto_id": 1
+    },
+    {
+      "venta_id": 44,
+      "producto_id": 8
+    },
+    {
+      "venta_id": 44,
+      "producto_id": 17
+    },
+    {
+      "venta_id": 45,
+      "producto_id": 6
+    },
+    {
+      "venta_id": 45,
+      "producto_id": 17
+    },
+    {
+      "venta_id": 45,
+      "producto_id": 4
+    }
+  ],
+  "PAGO": [
+    {
+      "id": 1,
+      "cantidad": 2,
+      "precio_unitario": 24900,
+      "descuento_aplicado": 5,
+      "venta_id": 1
+    },
+    {
+      "id": 2,
+      "cantidad": 2,
+      "precio_unitario": 39900,
+      "descuento_aplicado": 0,
+      "venta_id": 1
+    },
+    {
+      "id": 3,
+      "cantidad": 1,
+      "precio_unitario": 39900,
+      "descuento_aplicado": 0,
+      "venta_id": 1
+    },
+    {
+      "id": 4,
+      "cantidad": 1,
+      "precio_unitario": 7900,
+      "descuento_aplicado": 10,
+      "venta_id": 2
+    },
+    {
+      "id": 5,
+      "cantidad": 1,
+      "precio_unitario": 29900,
+      "descuento_aplicado": 0,
+      "venta_id": 2
+    },
+    {
+      "id": 6,
+      "cantidad": 1,
+      "precio_unitario": 44900,
+      "descuento_aplicado": 0,
+      "venta_id": 3
+    },
+    {
+      "id": 7,
+      "cantidad": 1,
+      "precio_unitario": 36900,
+      "descuento_aplicado": 0,
+      "venta_id": 4
+    },
+    {
+      "id": 8,
+      "cantidad": 4,
+      "precio_unitario": 5900,
+      "descuento_aplicado": 0,
+      "venta_id": 4
+    },
+    {
+      "id": 9,
+      "cantidad": 1,
+      "precio_unitario": 19900,
+      "descuento_aplicado": 0,
+      "venta_id": 4
+    },
+    {
+      "id": 10,
+      "cantidad": 2,
+      "precio_unitario": 29900,
+      "descuento_aplicado": 0,
+      "venta_id": 5
+    },
+    {
+      "id": 11,
+      "cantidad": 2,
+      "precio_unitario": 14900,
+      "descuento_aplicado": 0,
+      "venta_id": 6
+    },
+    {
+      "id": 12,
+      "cantidad": 1,
+      "precio_unitario": 9900,
+      "descuento_aplicado": 0,
+      "venta_id": 6
+    },
+    {
+      "id": 13,
+      "cantidad": 2,
+      "precio_unitario": 39900,
+      "descuento_aplicado": 0,
+      "venta_id": 7
+    },
+    {
+      "id": 14,
+      "cantidad": 1,
+      "precio_unitario": 29900,
+      "descuento_aplicado": 0,
+      "venta_id": 8
+    },
+    {
+      "id": 15,
+      "cantidad": 2,
+      "precio_unitario": 19900,
+      "descuento_aplicado": 0,
+      "venta_id": 8
+    },
+    {
+      "id": 16,
+      "cantidad": 2,
+      "precio_unitario": 29900,
+      "descuento_aplicado": 10,
+      "venta_id": 9
+    },
+    {
+      "id": 17,
+      "cantidad": 1,
+      "precio_unitario": 24900,
+      "descuento_aplicado": 0,
+      "venta_id": 9
+    },
+    {
+      "id": 18,
+      "cantidad": 2,
+      "precio_unitario": 36900,
+      "descuento_aplicado": 0,
+      "venta_id": 9
+    },
+    {
+      "id": 19,
+      "cantidad": 2,
+      "precio_unitario": 36900,
+      "descuento_aplicado": 0,
+      "venta_id": 10
+    },
+    {
+      "id": 20,
+      "cantidad": 3,
+      "precio_unitario": 14900,
+      "descuento_aplicado": 0,
+      "venta_id": 10
+    },
+    {
+      "id": 21,
+      "cantidad": 1,
+      "precio_unitario": 14900,
+      "descuento_aplicado": 5,
+      "venta_id": 11
+    },
+    {
+      "id": 22,
+      "cantidad": 2,
+      "precio_unitario": 29900,
+      "descuento_aplicado": 10,
+      "venta_id": 11
+    },
+    {
+      "id": 23,
+      "cantidad": 2,
+      "precio_unitario": 9900,
+      "descuento_aplicado": 0,
+      "venta_id": 11
+    },
+    {
+      "id": 24,
+      "cantidad": 2,
+      "precio_unitario": 7900,
+      "descuento_aplicado": 10,
+      "venta_id": 12
+    },
+    {
+      "id": 25,
+      "cantidad": 2,
+      "precio_unitario": 54900,
+      "descuento_aplicado": 5,
+      "venta_id": 13
+    },
+    {
+      "id": 26,
+      "cantidad": 2,
+      "precio_unitario": 19900,
+      "descuento_aplicado": 0,
+      "venta_id": 14
+    },
+    {
+      "id": 27,
+      "cantidad": 1,
+      "precio_unitario": 7900,
+      "descuento_aplicado": 0,
+      "venta_id": 14
+    },
+    {
+      "id": 28,
+      "cantidad": 2,
+      "precio_unitario": 4900,
+      "descuento_aplicado": 10,
+      "venta_id": 14
+    },
+    {
+      "id": 29,
+      "cantidad": 2,
+      "precio_unitario": 14900,
+      "descuento_aplicado": 5,
+      "venta_id": 15
+    },
+    {
+      "id": 30,
+      "cantidad": 1,
+      "precio_unitario": 14900,
+      "descuento_aplicado": 0,
+      "venta_id": 16
+    },
+    {
+      "id": 31,
+      "cantidad": 1,
+      "precio_unitario": 19900,
+      "descuento_aplicado": 10,
+      "venta_id": 17
+    },
+    {
+      "id": 32,
+      "cantidad": 1,
+      "precio_unitario": 9900,
+      "descuento_aplicado": 0,
+      "venta_id": 18
+    },
+    {
+      "id": 33,
+      "cantidad": 3,
+      "precio_unitario": 14900,
+      "descuento_aplicado": 0,
+      "venta_id": 18
+    },
+    {
+      "id": 34,
+      "cantidad": 1,
+      "precio_unitario": 36900,
+      "descuento_aplicado": 0,
+      "venta_id": 18
+    },
+    {
+      "id": 35,
+      "cantidad": 2,
+      "precio_unitario": 19900,
+      "descuento_aplicado": 5,
+      "venta_id": 19
+    },
+    {
+      "id": 36,
+      "cantidad": 2,
+      "precio_unitario": 29900,
+      "descuento_aplicado": 0,
+      "venta_id": 19
+    },
+    {
+      "id": 37,
+      "cantidad": 2,
+      "precio_unitario": 36900,
+      "descuento_aplicado": 0,
+      "venta_id": 20
+    },
+    {
+      "id": 38,
+      "cantidad": 2,
+      "precio_unitario": 54900,
+      "descuento_aplicado": 0,
+      "venta_id": 20
+    },
+    {
+      "id": 39,
+      "cantidad": 1,
+      "precio_unitario": 39900,
+      "descuento_aplicado": 0,
+      "venta_id": 21
+    },
+    {
+      "id": 40,
+      "cantidad": 1,
+      "precio_unitario": 24900,
+      "descuento_aplicado": 10,
+      "venta_id": 21
+    },
+    {
+      "id": 41,
+      "cantidad": 2,
+      "precio_unitario": 19900,
+      "descuento_aplicado": 0,
+      "venta_id": 22
+    },
+    {
+      "id": 42,
+      "cantidad": 2,
+      "precio_unitario": 27900,
+      "descuento_aplicado": 10,
+      "venta_id": 22
+    },
+    {
+      "id": 43,
+      "cantidad": 2,
+      "precio_unitario": 39900,
+      "descuento_aplicado": 10,
+      "venta_id": 23
+    },
+    {
+      "id": 44,
+      "cantidad": 1,
+      "precio_unitario": 29900,
+      "descuento_aplicado": 5,
+      "venta_id": 23
+    },
+    {
+      "id": 45,
+      "cantidad": 2,
+      "precio_unitario": 6900,
+      "descuento_aplicado": 0,
+      "venta_id": 23
+    },
+    {
+      "id": 46,
+      "cantidad": 2,
+      "precio_unitario": 6900,
+      "descuento_aplicado": 0,
+      "venta_id": 24
+    },
+    {
+      "id": 47,
+      "cantidad": 2,
+      "precio_unitario": 36900,
+      "descuento_aplicado": 0,
+      "venta_id": 24
+    },
+    {
+      "id": 48,
+      "cantidad": 2,
+      "precio_unitario": 19900,
+      "descuento_aplicado": 0,
+      "venta_id": 24
+    },
+    {
+      "id": 49,
+      "cantidad": 1,
+      "precio_unitario": 24900,
+      "descuento_aplicado": 10,
+      "venta_id": 25
+    },
+    {
+      "id": 50,
+      "cantidad": 1,
+      "precio_unitario": 36900,
+      "descuento_aplicado": 0,
+      "venta_id": 25
+    },
+    {
+      "id": 51,
+      "cantidad": 1,
+      "precio_unitario": 14900,
+      "descuento_aplicado": 10,
+      "venta_id": 25
+    },
+    {
+      "id": 52,
+      "cantidad": 2,
+      "precio_unitario": 29900,
+      "descuento_aplicado": 0,
+      "venta_id": 26
+    },
+    {
+      "id": 53,
+      "cantidad": 1,
+      "precio_unitario": 39900,
+      "descuento_aplicado": 0,
+      "venta_id": 27
+    },
+    {
+      "id": 54,
+      "cantidad": 1,
+      "precio_unitario": 39900,
+      "descuento_aplicado": 5,
+      "venta_id": 28
+    },
+    {
+      "id": 55,
+      "cantidad": 1,
+      "precio_unitario": 36900,
+      "descuento_aplicado": 10,
+      "venta_id": 29
+    },
+    {
+      "id": 56,
+      "cantidad": 1,
+      "precio_unitario": 19900,
+      "descuento_aplicado": 0,
+      "venta_id": 29
+    },
+    {
+      "id": 57,
+      "cantidad": 1,
+      "precio_unitario": 29900,
+      "descuento_aplicado": 5,
+      "venta_id": 30
+    },
+    {
+      "id": 58,
+      "cantidad": 1,
+      "precio_unitario": 19900,
+      "descuento_aplicado": 0,
+      "venta_id": 30
+    },
+    {
+      "id": 59,
+      "cantidad": 2,
+      "precio_unitario": 54900,
+      "descuento_aplicado": 10,
+      "venta_id": 30
+    },
+    {
+      "id": 60,
+      "cantidad": 2,
+      "precio_unitario": 4900,
+      "descuento_aplicado": 0,
+      "venta_id": 31
+    },
+    {
+      "id": 61,
+      "cantidad": 1,
+      "precio_unitario": 14900,
+      "descuento_aplicado": 0,
+      "venta_id": 32
+    },
+    {
+      "id": 62,
+      "cantidad": 2,
+      "precio_unitario": 29900,
+      "descuento_aplicado": 5,
+      "venta_id": 32
+    },
+    {
+      "id": 63,
+      "cantidad": 1,
+      "precio_unitario": 44900,
+      "descuento_aplicado": 0,
+      "venta_id": 33
+    },
+    {
+      "id": 64,
+      "cantidad": 2,
+      "precio_unitario": 24900,
+      "descuento_aplicado": 0,
+      "venta_id": 34
+    },
+    {
+      "id": 65,
+      "cantidad": 2,
+      "precio_unitario": 39900,
+      "descuento_aplicado": 0,
+      "venta_id": 35
+    },
+    {
+      "id": 66,
+      "cantidad": 2,
+      "precio_unitario": 29900,
+      "descuento_aplicado": 5,
+      "venta_id": 35
+    },
+    {
+      "id": 67,
+      "cantidad": 1,
+      "precio_unitario": 44900,
+      "descuento_aplicado": 5,
+      "venta_id": 36
+    },
+    {
+      "id": 68,
+      "cantidad": 2,
+      "precio_unitario": 9900,
+      "descuento_aplicado": 0,
+      "venta_id": 37
+    },
+    {
+      "id": 69,
+      "cantidad": 1,
+      "precio_unitario": 49900,
+      "descuento_aplicado": 0,
+      "venta_id": 37
+    },
+    {
+      "id": 70,
+      "cantidad": 4,
+      "precio_unitario": 14900,
+      "descuento_aplicado": 0,
+      "venta_id": 37
+    },
+    {
+      "id": 71,
+      "cantidad": 1,
+      "precio_unitario": 39900,
+      "descuento_aplicado": 5,
+      "venta_id": 38
+    },
+    {
+      "id": 72,
+      "cantidad": 1,
+      "precio_unitario": 49900,
+      "descuento_aplicado": 0,
+      "venta_id": 38
+    },
+    {
+      "id": 73,
+      "cantidad": 2,
+      "precio_unitario": 9900,
+      "descuento_aplicado": 5,
+      "venta_id": 39
+    },
+    {
+      "id": 74,
+      "cantidad": 1,
+      "precio_unitario": 14900,
+      "descuento_aplicado": 0,
+      "venta_id": 39
+    },
+    {
+      "id": 75,
+      "cantidad": 2,
+      "precio_unitario": 27900,
+      "descuento_aplicado": 0,
+      "venta_id": 40
+    },
+    {
+      "id": 76,
+      "cantidad": 1,
+      "precio_unitario": 39900,
+      "descuento_aplicado": 10,
+      "venta_id": 40
+    },
+    {
+      "id": 77,
+      "cantidad": 2,
+      "precio_unitario": 36900,
+      "descuento_aplicado": 0,
+      "venta_id": 41
+    },
+    {
+      "id": 78,
+      "cantidad": 2,
+      "precio_unitario": 39900,
+      "descuento_aplicado": 10,
+      "venta_id": 41
+    },
+    {
+      "id": 79,
+      "cantidad": 2,
+      "precio_unitario": 19900,
+      "descuento_aplicado": 0,
+      "venta_id": 42
+    },
+    {
+      "id": 80,
+      "cantidad": 1,
+      "precio_unitario": 7900,
+      "descuento_aplicado": 0,
+      "venta_id": 42
+    },
+    {
+      "id": 81,
+      "cantidad": 1,
+      "precio_unitario": 49900,
+      "descuento_aplicado": 0,
+      "venta_id": 42
+    },
+    {
+      "id": 82,
+      "cantidad": 4,
+      "precio_unitario": 6900,
+      "descuento_aplicado": 0,
+      "venta_id": 43
+    },
+    {
+      "id": 83,
+      "cantidad": 2,
+      "precio_unitario": 54900,
+      "descuento_aplicado": 10,
+      "venta_id": 43
+    },
+    {
+      "id": 84,
+      "cantidad": 3,
+      "precio_unitario": 5900,
+      "descuento_aplicado": 0,
+      "venta_id": 44
+    },
+    {
+      "id": 85,
+      "cantidad": 4,
+      "precio_unitario": 6900,
+      "descuento_aplicado": 10,
+      "venta_id": 44
+    },
+    {
+      "id": 86,
+      "cantidad": 2,
+      "precio_unitario": 39900,
+      "descuento_aplicado": 0,
+      "venta_id": 45
+    },
+    {
+      "id": 87,
+      "cantidad": 1,
+      "precio_unitario": 6900,
+      "descuento_aplicado": 5,
+      "venta_id": 45
+    },
+    {
+      "id": 88,
+      "cantidad": 1,
+      "precio_unitario": 44900,
+      "descuento_aplicado": 0,
+      "venta_id": 45
+    }
+  ],
+  "AUDITORIA_VENTAS": []
+}
