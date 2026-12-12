@@ -444,9 +444,11 @@ export class SqlStore {
         const stockRes = await conn.execute("SELECT producto_id, sucursal_id, stock_disponible, stock_minimo FROM STOCK");
 
         const stockMap = new Map();
+        const minStockMap = new Map();
         for (const s of stockRes.rows) {
           if (!stockMap.has(s.PRODUCTO_ID)) stockMap.set(s.PRODUCTO_ID, {});
           stockMap.get(s.PRODUCTO_ID)[String(s.SUCURSAL_ID)] = s.STOCK_DISPONIBLE;
+          if (!minStockMap.has(s.PRODUCTO_ID)) minStockMap.set(s.PRODUCTO_ID, s.STOCK_MINIMO);
         }
 
         let items = prodRes.rows.map((p) => {
@@ -463,7 +465,7 @@ export class SqlStore {
             marca: p.MARCA,
             idioma: p.IDIOMA,
             categoria: p.CATEGORIA,
-            stockMinimo: 5,
+            stockMinimo: minStockMap.get(p.ID) ?? 5,
             destacado: [1, 2, 4, 7, 9, 19].includes(p.ID),
             stockPorSucursal: sMap,
           };
@@ -492,8 +494,9 @@ export class SqlStore {
       const mar = db.MARCA.find((x) => x.id === p.marca_id);
       const idm = db.IDIOMA.find((x) => x.id === p.idioma_id);
       const cat = db.CATEGORIA_PRODUCTO.find((x) => x.id === p.categoria_producto_id);
+      const stockRows = db.STOCK.filter((st) => st.producto_id === p.id);
       const stockPorSucursal = {};
-      for (const s of db.STOCK.filter((st) => st.producto_id === p.id)) {
+      for (const s of stockRows) {
         stockPorSucursal[String(s.sucursal_id)] = s.stock_disponible;
       }
 
@@ -509,7 +512,7 @@ export class SqlStore {
         marca: mar?.nombre || "",
         idioma: idm?.nombre || "",
         categoria: cat?.nombre || "",
-        stockMinimo: 5,
+        stockMinimo: stockRows[0]?.stock_minimo ?? 5,
         destacado: [1, 2, 4, 7, 9, 19].includes(p.id),
         stockPorSucursal,
       };
@@ -532,10 +535,21 @@ export class SqlStore {
   }
 
   async prCantidadDeJugadores(cantidadBuscada) {
+    if (this.engine === "oracle") {
+      await this._withOracle(async (conn) => {
+        try {
+          await conn.execute("BEGIN pkg_producto.pr_cantidad_de_jugadores(:cant); END;", {
+            cant: cantidadBuscada,
+          });
+        } catch (err) {
+          throw new SqlBusinessError(err.message, 400);
+        }
+      });
+    }
     const productos = await this.listProductos();
     const filtrados = productos.filter((p) => p.minJugadores === cantidadBuscada);
     return {
-      procedimiento: "pr_cantidad_de_jugadores",
+      procedimiento: "pkg_producto.pr_cantidad_de_jugadores",
       parametro_p_cantidad_buscada: cantidadBuscada,
       total_encontrados: filtrados.length,
       productos: filtrados,
@@ -555,7 +569,18 @@ export class SqlStore {
       stock_disponible: prod.stockPorSucursal[String(s.id)] ?? 0,
       stock_minimo: prod.stockMinimo,
     }));
-    const stockGlobal = detalle.reduce((acc, d) => acc + d.stock_disponible, 0);
+
+    let stockGlobal = detalle.reduce((acc, d) => acc + d.stock_disponible, 0);
+    if (this.engine === "oracle") {
+      stockGlobal = await this._withOracle(async (conn) => {
+        const res = await conn.execute(
+          "SELECT pkg_producto.fn_stock_global_producto(:id) AS STOCK_GLOBAL FROM DUAL",
+          { id: productoId }
+        );
+        return Number(res.rows[0]?.STOCK_GLOBAL ?? stockGlobal);
+      });
+    }
+
     return {
       id: prod.id,
       sku: prod.sku,
@@ -569,6 +594,11 @@ export class SqlStore {
   }
 
   async prReporteStockCritico() {
+    if (this.engine === "oracle") {
+      await this._withOracle(async (conn) => {
+        await conn.execute("BEGIN PKG_TOP7_VENTA.PR_REPORTE_STOCK_CRITICO; END;");
+      });
+    }
     const productos = await this.listProductos();
     const sucursales = await this.listSucursales();
     const alertas = [];
@@ -1051,6 +1081,9 @@ export class SqlStore {
     const [hIniRaw, hFinRaw] = horario.split("-").map((s) => s.trim());
     const hIni = parseHourPart(hIniRaw, "19:00:00");
     const hFin = parseHourPart(hFinRaw, "23:00:00");
+    if (hFin <= hIni) {
+      throw new SqlBusinessError("La hora de término del evento debe ser posterior a la hora de inicio.", 400);
+    }
     const inicioTs = `${fechaIso} ${hIni}`;
     const finalTs = `${fechaIso} ${hFin}`;
 
@@ -1332,7 +1365,7 @@ export class SqlStore {
           {
             fn: first.slice(0, 30),
             ln: last.slice(0, 30),
-            rut: `${Math.floor(10000000 + Math.random() * 15000000)}-K`,
+            rut: `${String(Date.now()).slice(-8)}-K`,
             cli_id: { dir: oracledb.BIND_OUT, type: oracledb.NUMBER },
           }
         );

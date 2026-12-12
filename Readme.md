@@ -6,13 +6,13 @@ Solución integral desarrollada para la tienda comercial **Top 7**, especializad
 
 ## 1. Arquitectura del Sistema
 
-* **28 Tablas en Tercera Forma Normal (3NF)**: Esquema relacional normalizado organizado en 6 niveles de dependencia estricta para garantizar consistencia referencial absoluta.
-* **Control de Concurrencia y Triggers**: Disparador a nivel de fila (`BEFORE INSERT ... FOR EACH ROW`) con bloqueo `FOR UPDATE` para control de stock atómico, y disparador a nivel de sentencia (`AFTER INSERT OR UPDATE`) para auditoría de transacciones.
-* **Modularización PL/SQL y Encapsulamiento**: Paquetes `PKG_TOP7_VENTA` (`pkg_ventas.sql`) y `pkg_producto` (`pkg_producto.sql`) con subprogramas públicos y privados, constructor de sesión y funciones de reportería.
+* **28 Tablas en Tercera Forma Normal (3NF)**: Esquema relacional normalizado organizado en 6 niveles de dependencia estricta, con limpieza idempotente al recrear el esquema y restricciones `UNIQUE` y `CHECK` de integridad de negocio.
+* **Control de Concurrencia y Triggers**: Disparador a nivel de fila (`BEFORE INSERT ... FOR EACH ROW`) con bloqueo `FOR UPDATE` para control de stock atómico, y disparador a nivel de sentencia (`AFTER INSERT OR UPDATE`) para auditoría de transacciones (con verificación no mutante vía `SAVEPOINT`/`ROLLBACK`).
+* **Modularización PL/SQL y Encapsulamiento**: Paquetes `PKG_TOP7_VENTA` (`pkg_ventas.sql`) y `pkg_producto` (`pkg_producto.sql`) con subprogramas públicos y privados, bloque de inicialización de sesión y funciones de reportería y stock global.
 * **Procedimientos y Funciones Almacenadas**: Implementaciones con y sin parámetros orientadas al procesamiento de datos e invocables desde SQL y bloques PL/SQL.
 * **Tipos Compuestos, Cursores y Excepciones (`cursores_top7.sql`)**: Bloques PL/SQL con `RECORD`, `VARRAY`, cursores explícitos anidados con parámetros, excepciones predefinidas (`NO_DATA_FOUND`, `TOO_MANY_ROWS`, `SUBSCRIPT_OUTSIDE_LIMIT`) y definidas por el usuario (`ex_evento_vacio`).
 * **Base Documental MongoDB (Exclusiva para Reglas de Torneo)**: Colección `reglas_personalizadas` en `top7_db` con operaciones CRUD completas (`find`, `insertOne`, `insertMany`, `$set`, `$push`, `deleteOne`, `deleteMany`) para reglamentos flexibles de torneos y mesas casuales.
-* **Backend Node.js + Express (`backend/`)**: API REST con drivers oficiales (`oracledb` en modo Thin y `mongodb`), documentación interactiva Swagger UI en `/docs` y respaldo JSON local automático si algún motor externo no está activo.
+* **Backend Node.js + Express (`backend/`)**: API REST con drivers oficiales (`oracledb` en modo Thin y `mongodb`), integración directa con `PKG_TOP7_VENTA` y `pkg_producto` en modo Oracle, documentación interactiva Swagger UI en `/docs` y respaldo JSON local automático si algún motor externo no está activo.
 * **Aplicación Web Multitienda (`web/`)**: Interfaz responsiva conectada en vivo al backend Node.js (con respaldo offline si se abre por `file://`), buscador por sucursal, carrito con descuento de stock, creación e inscripción de torneos, gestión de reglas y reseñas.
 
 ---
@@ -78,14 +78,14 @@ Desde **Oracle SQL Developer** (o SQL*Plus), ejecuta los scripts **en este orden
 1. **Conectado como `SYS` / `SYSTEM`:**
    * `0 - Creacion usuario desarrollador.sql` → Crea el usuario `usuario` (contraseña `123456`) con cuota ilimitada y privilegios.
 2. **Conectado ya como `usuario` (`123456`):**
-   1. `Scripts/Tablas/creacion_tablas_top_7.sql` → Crea las 28 tablas relacionales en 3NF.
+   1. `Scripts/Tablas/creacion_tablas_top_7.sql` → Limpia de forma idempotente y crea las 28 tablas relacionales en 3NF con sus restricciones `UNIQUE` y `CHECK`.
    2. `Scripts/pobla/poblar_tablas.sql` → Carga los datos iniciales (3 sucursales, 12 empleados, 20 productos, stock, 10 eventos, 45 ventas y reseñas).
-   3. `Scripts/triggers/Triggers.sql` → Compila `tgr_modificar_stock` (fila) y `tgr_auditoria_ventas_sentencia` (sentencia).
+   3. `Scripts/triggers/Triggers.sql` → Compila `tgr_modificar_stock` (fila) y `tgr_auditoria_ventas_sentencia` (sentencia), con prueba segura bajo `SAVEPOINT`/`ROLLBACK`.
    4. `Scripts/procedimientos/Procedimiento.sql` → Compila `pr_cantidad_de_jugadores` y `pr_reporte_stock_critico`.
    5. `Scripts/procedimientos/ProcedimientoVenta.sql` → Compila `PR_SUMAR_COMPRA`.
    6. `Scripts/funciones/funcion.sql` → Compila `F_CALCULAR_TOTAL_VENDIDO_EMPLEADO_POR_MES` y `F_TOTAL_VENTAS_HISTORICO`.
-   7. `Scripts/package/pkg_ventas.sql` → Compila el paquete `PKG_TOP7_VENTA` (Spec + Body).
-   8. `Scripts/package/pkg_producto.sql` → Compila el paquete `pkg_producto` (Spec + Body).
+   7. `Scripts/package/pkg_ventas.sql` → Compila el paquete `PKG_TOP7_VENTA` (Spec + Body con miembros públicos/privados y constructor de sesión).
+   8. `Scripts/package/pkg_producto.sql` → Compila el paquete `pkg_producto` (Spec + Body con `pr_cantidad_de_jugadores`, `fn_stock_global_producto`, subprogramas privados y constructor de sesión).
    9. `Scripts/cursores/cursores_top7.sql` → Ejecuta bloques de prueba con `RECORD`, `VARRAY`, cursores anidados con parámetros y excepciones.
 
 > **Nota importante:** ejecuta `poblar_tablas.sql` **antes** de `Triggers.sql` para evitar que el trigger de stock interfiera con la carga histórica inicial de ventas.
@@ -93,10 +93,10 @@ Desde **Oracle SQL Developer** (o SQL*Plus), ejecuta los scripts **en este orden
 #### Paso 2 — Preparar MongoDB
 * Asegúrate de tener el servicio de MongoDB encendido (por defecto `mongodb://127.0.0.1:27017`).
 * **Carga automática (recomendado):** no hace falta insertar nada a mano. Al iniciar `npm start` con `TOP7_MONGO_URI` configurado, si la colección `reglas_personalizadas` en `top7_db` está vacía, `backend/mongoStore.js` carga automáticamente los 5 documentos iniciales.
-* **Carga manual (opcional):** puedes ejecutar `MongoDB/operacionas_crud.mongodb.js` en `mongosh` o MongoDB Compass *(ten en cuenta que al final del script hay un `deleteOne` que elimina `regla_casual_uno_01`; si quieres conservar las 5 reglas visibles en la web, ejecuta solo hasta la sección 3 o usa la carga automática)*.
+* **Carga manual / prueba CRUD (opcional):** puedes ejecutar `MongoDB/operacionas_crud.mongodb.js` completo en `mongosh` o MongoDB Compass. El script es idempotente (reinicia la colección al comienzo y realiza las pruebas de `deleteOne` y `deleteMany` sobre documentos temporales, dejando intactas las 5 reglas base).
 
 #### Paso 3 — Configurar el archivo `.env`
-En la raíz `top_7/`, crea un archivo `.env` copiando `.env.example` y completa tus credenciales (ajusta `TOP7_ORACLE_DSN` según tu servicio Oracle, por ejemplo `XEPDB1`, `FREEPDB1`, `XE` u `ORCL`):
+En la raíz `top_7/`, crea o ajusta el archivo `.env` tomando como base `.env.example` y completa tus credenciales (ajusta `TOP7_ORACLE_DSN` según tu servicio Oracle, por ejemplo `XEPDB1`, `FREEPDB1`, `XE` u `ORCL`; si dejas `TOP7_ORACLE_DSN=` vacío, SQL funcionará con el respaldo JSON local mientras MongoDB se conecta en vivo):
 
 ```env
 PORT=3000

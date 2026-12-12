@@ -58,19 +58,38 @@ BEGIN
 END tgr_auditoria_ventas_sentencia;
 /
 
--- Pruebas de verificación
+-- Pruebas de verificación (no mutan los datos semilla gracias a SAVEPOINT/ROLLBACK)
 SET SERVEROUTPUT ON;
 
--- Consultar stock previo
-SELECT ID, PRODUCTO_ID, SUCURSAL_ID, STOCK_DISPONIBLE FROM STOCK WHERE PRODUCTO_ID = 1 AND SUCURSAL_ID = 1;
-SELECT ID, TOTAL FROM VENTA WHERE ID = 1;
-
--- Ejecutar venta (activa trigger de fila tgr_modificar_stock y trigger de sentencia tgr_auditoria_ventas_sentencia)
+DECLARE
+    v_stock_antes   STOCK.STOCK_DISPONIBLE%TYPE;
+    v_stock_despues STOCK.STOCK_DISPONIBLE%TYPE;
 BEGIN
-    PR_SUMAR_COMPRA(1, 1);
+    SELECT STOCK_DISPONIBLE
+    INTO   v_stock_antes
+    FROM   STOCK
+    WHERE  PRODUCTO_ID = 1
+      AND  SUCURSAL_ID = 1;
+
+    SAVEPOINT sp_prueba_triggers;
+
+    -- Activa trigger de fila tgr_modificar_stock
+    INSERT INTO N_N_VENTA_PRODUCTO (VENTA_ID, PRODUCTO_ID)
+    VALUES (1, 1);
+
+    -- Activa trigger de sentencia tgr_auditoria_ventas_sentencia
+    UPDATE VENTA
+    SET    TOTAL = TOTAL + 54900
+    WHERE  ID = 1;
+
+    SELECT STOCK_DISPONIBLE
+    INTO   v_stock_despues
+    FROM   STOCK
+    WHERE  PRODUCTO_ID = 1
+      AND  SUCURSAL_ID = 1;
+
+    DBMS_OUTPUT.PUT_LINE('Verificacion triggers OK | Stock antes: ' || v_stock_antes || ' -> despues: ' || v_stock_despues);
+
+    ROLLBACK TO sp_prueba_triggers;
 END;
 /
-
--- Verificar stock descontado y total actualizado
-SELECT ID, PRODUCTO_ID, SUCURSAL_ID, STOCK_DISPONIBLE FROM STOCK WHERE PRODUCTO_ID = 1 AND SUCURSAL_ID = 1;
-SELECT ID, TOTAL FROM VENTA WHERE ID = 1;

@@ -319,10 +319,10 @@ INSERT INTO VENTA (fecha_venta, total, nro_boleta, SUCURSAL_id, CLIENTE_id, METO
 INSERT INTO VENTA (fecha_venta, total, nro_boleta, SUCURSAL_id, CLIENTE_id, METODO_PAGO_id, EMPLEADO_id) VALUES (DATE '2026-07-06', 80400, 'B-100226', 2, 20, 3, 6);
 INSERT INTO VENTA (fecha_venta, total, nro_boleta, SUCURSAL_id, CLIENTE_id, METODO_PAGO_id, EMPLEADO_id) VALUES (DATE '2026-07-11', 59800, 'B-100229', 1, 18, 5, 2);
 INSERT INTO VENTA (fecha_venta, total, nro_boleta, SUCURSAL_id, CLIENTE_id, METODO_PAGO_id, EMPLEADO_id) VALUES (DATE '2026-07-11', 39700, 'B-100240', 2, 10, 3, 6);
-INSERT INTO VENTA (fecha_venta, total, nro_boleta, SUCURSAL_id, CLIENTE_id, METODO_PAGO_id, EMPLEADO_id) VALUES (DATE '2026-07-13', 79800, 'B-100244', 3, 18, 3, 6);
+INSERT INTO VENTA (fecha_venta, total, nro_boleta, SUCURSAL_id, CLIENTE_id, METODO_PAGO_id, EMPLEADO_id) VALUES (DATE '2026-07-13', 79800, 'B-100244', 3, 18, 3, 10);
 INSERT INTO VENTA (fecha_venta, total, nro_boleta, SUCURSAL_id, CLIENTE_id, METODO_PAGO_id, EMPLEADO_id) VALUES (DATE '2026-07-14', 69700, 'B-100252', 3, 12, 3, 10);
-INSERT INTO VENTA (fecha_venta, total, nro_boleta, SUCURSAL_id, CLIENTE_id, METODO_PAGO_id, EMPLEADO_id) VALUES (DATE '2026-07-18', 152520, 'B-100259', 1, 11, 3, 11);
-INSERT INTO VENTA (fecha_venta, total, nro_boleta, SUCURSAL_id, CLIENTE_id, METODO_PAGO_id, EMPLEADO_id) VALUES (DATE '2026-07-19', 118500, 'B-100265', 3, 4, 3, 3);
+INSERT INTO VENTA (fecha_venta, total, nro_boleta, SUCURSAL_id, CLIENTE_id, METODO_PAGO_id, EMPLEADO_id) VALUES (DATE '2026-07-18', 152520, 'B-100259', 1, 11, 3, 3);
+INSERT INTO VENTA (fecha_venta, total, nro_boleta, SUCURSAL_id, CLIENTE_id, METODO_PAGO_id, EMPLEADO_id) VALUES (DATE '2026-07-19', 118500, 'B-100265', 3, 4, 3, 11);
 INSERT INTO VENTA (fecha_venta, total, nro_boleta, SUCURSAL_id, CLIENTE_id, METODO_PAGO_id, EMPLEADO_id) VALUES (DATE '2026-07-21', 87775, 'B-100274', 1, 16, 5, 4);
 INSERT INTO VENTA (fecha_venta, total, nro_boleta, SUCURSAL_id, CLIENTE_id, METODO_PAGO_id, EMPLEADO_id) VALUES (DATE '2026-07-23', 14220, 'B-100282', 2, 2, 4, 6);
 INSERT INTO VENTA (fecha_venta, total, nro_boleta, SUCURSAL_id, CLIENTE_id, METODO_PAGO_id, EMPLEADO_id) VALUES (DATE '2026-07-28', 104310, 'B-100286', 3, 9, 2, 11);

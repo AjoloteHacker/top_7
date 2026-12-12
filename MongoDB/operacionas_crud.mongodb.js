@@ -1,5 +1,9 @@
 use("top7_db");
 
+// Reinicio limpio de la coleccion para ejecucion idempotente
+db.reglas_personalizadas.deleteMany({});
+
+// CREATE (insertOne)
 db.reglas_personalizadas.insertOne({
   "_id": "regla_casual_uno_01",
   "juego": "Uno",
@@ -19,14 +23,15 @@ db.reglas_personalizadas.insertOne({
   "activo": true
 });
 
-use("top7_db");
 db.reglas_personalizadas.insertOne({
   "_id": "Regla_desempate_1",
-  "Descripcion": "En caso de cualquier tipo de empate todos los jugadores que empataron deben jugar cachipun y el mejor de tres es el ganador"
+  "juego": "Desempate General Top 7",
+  "tipo_evento": "Todos los Torneos",
+  "Descripcion": "En caso de cualquier tipo de empate todos los jugadores que empataron deben jugar cachipun y el mejor de tres es el ganador",
+  "activo": true
 });
 
-
-use("top7_db");
+// CREATE (insertMany)
 db.reglas_personalizadas.insertMany([
   {
     "_id": "regla_tcg_pokemon_01",
@@ -105,25 +110,22 @@ db.reglas_personalizadas.insertMany([
   }
 ]);
 
-use("top7_db");
+// READ (find con distintos filtros)
 db.reglas_personalizadas.find();
 
-use("top7_db");
 db.reglas_personalizadas.find({
   "juego": "Pokémon TCG"
 });
 
-use("top7_db");
 db.reglas_personalizadas.find({
   "expansiones_permitidas": "Obsidian Flames"
 });
 
-use("top7_db");
 db.reglas_personalizadas.find({
   "jugadores.maximo": { "$gte": 4 }
 });
 
-use("top7_db");
+// UPDATE ($push y $set)
 db.reglas_personalizadas.updateOne(
   { "_id": "regla_casual_uno_01" },
   {
@@ -133,7 +135,6 @@ db.reglas_personalizadas.updateOne(
   }
 );
 
-use("top7_db");
 db.reglas_personalizadas.updateOne(
   { "_id": "regla_torneo_catan_01" },
   {
@@ -144,13 +145,26 @@ db.reglas_personalizadas.updateOne(
   }
 );
 
+// DELETE (insertamos documentos temporales de prueba para no eliminar las 5 reglas base)
+db.reglas_personalizadas.insertMany([
+  {
+    "_id": "regla_prueba_temporal_01",
+    "juego": "Prueba Temporal",
+    "tipo_evento": "Test CRUD",
+    "activo": true
+  },
+  {
+    "_id": "regla_inactiva_temporal_01",
+    "juego": "Regla Obsoleta",
+    "tipo_evento": "Archivo",
+    "activo": false
+  }
+]);
 
-use("top7_db");
 db.reglas_personalizadas.deleteOne({
-  "_id": "regla_casual_uno_01"
+  "_id": "regla_prueba_temporal_01"
 });
 
-use("top7_db");
 db.reglas_personalizadas.deleteMany({
   "activo": false
 });

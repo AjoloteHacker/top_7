@@ -2039,16 +2039,6 @@
       "rut": "12089117-0",
       "email": null,
       "telefono": "+56963785547"
-    },
-    {
-      "id": 21,
-      "primer_nombre": "Enrique",
-      "segundo_nombre": null,
-      "primer_apellido": "Vargas",
-      "segundo_apellido": null,
-      "rut": "10000021-K",
-      "email": null,
-      "telefono": null
     }
   ],
   "METODO_PAGO": [
@@ -2179,13 +2169,6 @@
       "mensaje": "Fui por fundas y no había. Me ofrecieron encargarlas, pero tardaban una semana.",
       "tipo_review_id": 2,
       "cliente_id": 12
-    },
-    {
-      "id": 13,
-      "titulo": "Mal Evento",
-      "mensaje": "Todo mal, un niño me vomito la ropa",
-      "tipo_review_id": 3,
-      "cliente_id": 21
     }
   ],
   "VENTA": [
@@ -2257,7 +2240,7 @@
       "sucursal_id": 3,
       "cliente_id": 18,
       "metodo_pago_id": 3,
-      "empleado_id": 6
+      "empleado_id": 10
     },
     {
       "id": 8,
@@ -2277,7 +2260,7 @@
       "sucursal_id": 1,
       "cliente_id": 11,
       "metodo_pago_id": 3,
-      "empleado_id": 11
+      "empleado_id": 3
     },
     {
       "id": 10,
@@ -2287,7 +2270,7 @@
       "sucursal_id": 3,
       "cliente_id": 4,
       "metodo_pago_id": 3,
-      "empleado_id": 3
+      "empleado_id": 11
     },
     {
       "id": 11,
