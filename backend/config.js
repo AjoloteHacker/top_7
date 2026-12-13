@@ -18,6 +18,13 @@ export const MONGO_LOCAL_JSON_PATH = path.join(DATA_DIR, "reglas_torneo_mongo.js
 export const ORACLE_DSN = (process.env.TOP7_ORACLE_DSN || "").trim();
 export const ORACLE_USER = (process.env.TOP7_ORACLE_USER || "").trim();
 export const ORACLE_PASSWORD = (process.env.TOP7_ORACLE_PASSWORD || "").trim();
+const rawWalletDir = (process.env.TOP7_ORACLE_WALLET_DIR || "").trim();
+export const ORACLE_WALLET_DIR = rawWalletDir
+  ? path.isAbsolute(rawWalletDir)
+    ? rawWalletDir
+    : path.resolve(BASE_DIR, rawWalletDir)
+  : "";
+export const ORACLE_WALLET_PASSWORD = (process.env.TOP7_ORACLE_WALLET_PASSWORD || "").trim();
 
 export const MONGO_URI = (process.env.TOP7_MONGO_URI || "").trim();
 export const MONGO_DB_NAME = (process.env.TOP7_MONGO_DB || "top7_db").trim();

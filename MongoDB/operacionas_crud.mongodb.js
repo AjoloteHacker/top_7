@@ -27,7 +27,7 @@ db.reglas_personalizadas.insertOne({
   "_id": "Regla_desempate_1",
   "juego": "Desempate General Top 7",
   "tipo_evento": "Todos los Torneos",
-  "Descripcion": "En caso de cualquier tipo de empate todos los jugadores que empataron deben jugar cachipun y el mejor de tres es el ganador",
+  "Descripcion": "En caso de cualquier tipo de empate, todos los jugadores que empataron deben jugar cachipún y el mejor de tres es el ganador.",
   "activo": true
 });
 

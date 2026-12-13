@@ -6,6 +6,8 @@ import {
   ORACLE_DSN,
   ORACLE_PASSWORD,
   ORACLE_USER,
+  ORACLE_WALLET_DIR,
+  ORACLE_WALLET_PASSWORD,
   POBLA_SQL_PATH,
   SQL_LOCAL_JSON_PATH,
 } from "./config.js";
@@ -216,13 +218,24 @@ export class SqlStore {
 
     if (ORACLE_DSN && ORACLE_USER && ORACLE_PASSWORD) {
       try {
-        this.pool = await oracledb.createPool({
+        const poolConfig = {
           user: ORACLE_USER,
           password: ORACLE_PASSWORD,
           connectString: ORACLE_DSN,
           poolMin: 1,
           poolMax: 4,
-        });
+        };
+        if (ORACLE_WALLET_DIR) {
+          if (!fs.existsSync(ORACLE_WALLET_DIR)) {
+            throw new Error(`La carpeta del Wallet no existe: ${ORACLE_WALLET_DIR}`);
+          }
+          poolConfig.configDir = ORACLE_WALLET_DIR;
+          poolConfig.walletLocation = ORACLE_WALLET_DIR;
+          if (ORACLE_WALLET_PASSWORD) {
+            poolConfig.walletPassword = ORACLE_WALLET_PASSWORD;
+          }
+        }
+        this.pool = await oracledb.createPool(poolConfig);
         const conn = await this.pool.getConnection();
         await conn.execute("SELECT 1 AS OK FROM DUAL");
         await conn.close();
@@ -274,6 +287,7 @@ export class SqlStore {
     return {
       motor: this.engine,
       oracle_configurado: Boolean(ORACLE_DSN && ORACLE_USER && ORACLE_PASSWORD),
+      oracle_wallet_configurado: Boolean(ORACLE_WALLET_DIR),
       oracle_error: this.oracleError,
       respaldo_local: path.basename(SQL_LOCAL_JSON_PATH),
       resumen: counts,

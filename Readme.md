@@ -96,7 +96,7 @@ Desde **Oracle SQL Developer** (o SQL*Plus), ejecuta los scripts **en este orden
 * **Carga manual / prueba CRUD (opcional):** puedes ejecutar `MongoDB/operacionas_crud.mongodb.js` completo en `mongosh` o MongoDB Compass. El script es idempotente (reinicia la colección al comienzo y realiza las pruebas de `deleteOne` y `deleteMany` sobre documentos temporales, dejando intactas las 5 reglas base).
 
 #### Paso 3 — Configurar el archivo `.env`
-En la raíz `top_7/`, crea o ajusta el archivo `.env` tomando como base `.env.example` y completa tus credenciales (ajusta `TOP7_ORACLE_DSN` según tu servicio Oracle, por ejemplo `XEPDB1`, `FREEPDB1`, `XE` u `ORCL`; si dejas `TOP7_ORACLE_DSN=` vacío, SQL funcionará con el respaldo JSON local mientras MongoDB se conecta en vivo):
+En la raíz `top_7/`, crea o ajusta el archivo `.env` tomando como base `.env.example` y completa tus credenciales (ajusta `TOP7_ORACLE_DSN` según tu servicio Oracle, por ejemplo `XEPDB1`, `FREEPDB1`, `XE` u `ORCL`; si te conectas a **Oracle Cloud Autonomous Database con Wallet**, agrega además `TOP7_ORACLE_WALLET_DIR` apuntando a la carpeta descomprimida del Wallet y `TOP7_ORACLE_WALLET_PASSWORD`. Si dejas `TOP7_ORACLE_DSN=` vacío, SQL funcionará con el respaldo JSON local mientras MongoDB se conecta en vivo):
 
 ```env
 PORT=3000
@@ -104,6 +104,9 @@ PORT=3000
 TOP7_ORACLE_DSN=localhost:1521/XEPDB1
 TOP7_ORACLE_USER=usuario
 TOP7_ORACLE_PASSWORD=123456
+# Opcional para Oracle Cloud Autonomous Database (Wallet mTLS)
+TOP7_ORACLE_WALLET_DIR=
+TOP7_ORACLE_WALLET_PASSWORD=
 
 TOP7_MONGO_URI=mongodb://127.0.0.1:27017
 TOP7_MONGO_DB=top7_db
@@ -124,7 +127,7 @@ Luego verifica en tu navegador:
 * **Swagger UI (API):** `http://127.0.0.1:3000/docs`
 * **Esquema OpenAPI:** `http://127.0.0.1:3000/openapi.json`
 
-> **Nota técnica:** El backend usa `oracledb` en **modo Thin** (no requiere instalar Oracle Instant Client) y el driver oficial `mongodb`. Si en algún arranque uno de los motores no responde, la consola mostrará el motivo y usará el respaldo local para no detener la web.
+> **Nota técnica:** El backend usa `oracledb` en **modo Thin** (no requiere instalar Oracle Instant Client, incluso para conexiones mTLS con Wallet vía `configDir` / `walletLocation` / `walletPassword`) y el driver oficial `mongodb`. Si en algún arranque uno de los motores no responde, la consola mostrará el motivo y usará el respaldo local para no detener la web.
 
 ---
 
