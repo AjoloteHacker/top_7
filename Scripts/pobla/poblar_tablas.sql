@@ -42,18 +42,30 @@ INSERT INTO CARGO (nombre, descripcion) VALUES ('Anfitrión de Eventos', 'Organi
 INSERT INTO CARGO (nombre, descripcion) VALUES ('Administrador', 'Gestiona proveedores, compras y la administración general.');
 
 -- EMPLEADO
-INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Matías', NULL, 'González', 'Rojas', 1, 1); --Local 1 (1)
-INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Camila', 'Andrea', 'Muñoz', 'Soto', 2, 1); --Local 1 (2)
-INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Felipe', NULL, 'Contreras', 'Díaz', 3, 1); --Local 1 (3)
-INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Valentina', NULL, 'Silva', 'Pérez', 5, 1); --Local 1 (4)
-INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Sebastián', 'Ignacio', 'Morales', 'Vega', 1, 2); --Local 2 (5)
-INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Javiera', NULL, 'Fuentes', 'Castro', 2, 2); --Local 2 (6)
-INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Nicolás', NULL, 'Araya', 'Núñez', 4, 2); --Local 2 (7)
-INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Francisca', 'Belén', 'Tapia', 'Reyes', 5, 2); --Local 2 (8)
-INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Diego', 'Alejandro', 'Sepúlveda', 'Parra', 1, 3); --Local 3 (9)
-INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Constanza', NULL, 'Herrera', 'Molina', 2, 3); --Local 3 (10)
-INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Tomás', NULL, 'Vargas', 'Ortiz', 3, 3); --Local 3 (11)
-INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Antonia', NULL, 'Cárdenas', 'Lagos', 4, 3); --Local 3 (12)
+INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Matías', NULL, 'González', 'Rojas', 1, 1);
+--Local 1 (1)
+INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Camila', 'Andrea', 'Muñoz', 'Soto', 2, 1);
+--Local 1 (2)
+INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Felipe', NULL, 'Contreras', 'Díaz', 3, 1);
+--Local 1 (3)
+INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Valentina', NULL, 'Silva', 'Pérez', 5, 1);
+--Local 1 (4)
+INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Sebastián', 'Ignacio', 'Morales', 'Vega', 1, 2);
+--Local 2 (5)
+INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Javiera', NULL, 'Fuentes', 'Castro', 2, 2);
+--Local 2 (6)
+INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Nicolás', NULL, 'Araya', 'Núñez', 4, 2);
+--Local 2 (7)
+INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Francisca', 'Belén', 'Tapia', 'Reyes', 5, 2);
+--Local 2 (8)
+INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Diego', 'Alejandro', 'Sepúlveda', 'Parra', 1, 3);
+--Local 3 (9)
+INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Constanza', NULL, 'Herrera', 'Molina', 2, 3);
+--Local 3 (10)
+INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Tomás', NULL, 'Vargas', 'Ortiz', 3, 3);
+--Local 3 (11)
+INSERT INTO EMPLEADO (primer_nombre, segundo_nombre, primer_apellido, segundo_apellido, CARGO_id, SUCURSAL_id) VALUES ('Antonia', NULL, 'Cárdenas', 'Lagos', 4, 3);
+--Local 3 (12)
 
 -- CONTRATO
 INSERT INTO CONTRATO (inicio_contrato, fin_contrato, EMPLEADO_id) VALUES (TIMESTAMP '2022-03-01 09:00:00', NULL, 1);
