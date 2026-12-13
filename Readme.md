@@ -23,6 +23,7 @@ Solución integral desarrollada para la tienda comercial **Top 7**, especializad
 top_7/
 ├── 0 - Creacion usuario desarrollador.sql
 ├── .env.example                           -> Variables de conexión Oracle y MongoDB
+├── Wallet_BOD045XCVVDHU5MZ/               -> Wallet ADB (credenciales; ignorado por git)
 ├── package.json                           -> Dependencias Node.js (express, cors, oracledb, mongodb, dotenv)
 ├── MongoDB/
 │   └── operacionas_crud.mongodb.js        -> Script CRUD MongoDB para reglas_personalizadas
@@ -54,7 +55,7 @@ top_7/
 
 ### Requisitos
 * **Node.js 18+** (con `npm`).
-* *(Para motores reales)* **Oracle Database** (ej. Oracle XE / Free / Local) + SQL Developer o SQL*Plus, y **MongoDB** (local o Atlas). Si no se configuran en `.env`, el backend usa respaldos JSON locales automáticamente.
+* *(Para motores reales)* **Oracle Database** (local o **Oracle Cloud ADB** con wallet) + SQL Developer o SQL*Plus, y **MongoDB** (local o Atlas). Si no se configuran en `.env`, el backend usa respaldos JSON locales automáticamente.
 
 ---
 
@@ -90,23 +91,30 @@ Desde **Oracle SQL Developer** (o SQL*Plus), ejecuta los scripts **en este orden
 
 > **Nota importante:** ejecuta `poblar_tablas.sql` **antes** de `Triggers.sql` para evitar que el trigger de stock interfiera con la carga histórica inicial de ventas.
 
+> **Si usas Oracle Autonomous Database (ADB):** descarga el wallet desde OCI y descomprímelo en `Wallet_BOD045XCVVDHU5MZ/` (esa carpeta está en `.gitignore`). Conéctate como `ADMIN` y ejecuta `ALTER USER <esquema> QUOTA UNLIMITED ON DATA;` y `GRANT CREATE SEQUENCE, CREATE TRIGGER, CREATE PROCEDURE TO <esquema>;` antes de correr los scripts como ese usuario. Sin `CREATE SEQUENCE` las columnas `IDENTITY` fallan con `ORA-01031`.
+
 #### Paso 2 — Preparar MongoDB
 * Asegúrate de tener el servicio de MongoDB encendido (por defecto `mongodb://127.0.0.1:27017`).
 * **Carga automática (recomendado):** no hace falta insertar nada a mano. Al iniciar `npm start` con `TOP7_MONGO_URI` configurado, si la colección `reglas_personalizadas` en `top7_db` está vacía, `backend/mongoStore.js` carga automáticamente los 5 documentos iniciales.
 * **Carga manual / prueba CRUD (opcional):** puedes ejecutar `MongoDB/operacionas_crud.mongodb.js` completo en `mongosh` o MongoDB Compass. El script es idempotente (reinicia la colección al comienzo y realiza las pruebas de `deleteOne` y `deleteMany` sobre documentos temporales, dejando intactas las 5 reglas base).
 
 #### Paso 3 — Configurar el archivo `.env`
-En la raíz `top_7/`, crea o ajusta el archivo `.env` tomando como base `.env.example` y completa tus credenciales (ajusta `TOP7_ORACLE_DSN` según tu servicio Oracle, por ejemplo `XEPDB1`, `FREEPDB1`, `XE` u `ORCL`; si te conectas a **Oracle Cloud Autonomous Database con Wallet**, agrega además `TOP7_ORACLE_WALLET_DIR` apuntando a la carpeta descomprimida del Wallet y `TOP7_ORACLE_WALLET_PASSWORD`. Si dejas `TOP7_ORACLE_DSN=` vacío, SQL funcionará con el respaldo JSON local mientras MongoDB se conecta en vivo):
+En la raíz `top_7/`, crea o ajusta el archivo `.env` tomando como base `.env.example`. Para **Oracle Cloud ADB** usa el alias del `tnsnames.ora` del wallet y las variables `TOP7_ORACLE_WALLET_*` (`TOP7_ORACLE_WALLET_DIR` acepta rutas absolutas o relativas a la raíz); para Oracle local basta con el DSN y las credenciales. Si dejas `TOP7_ORACLE_DSN=` vacío, SQL funcionará con el respaldo JSON local mientras MongoDB se conecta en vivo:
 
 ```env
 PORT=3000
 
-TOP7_ORACLE_DSN=localhost:1521/XEPDB1
-TOP7_ORACLE_USER=usuario
-TOP7_ORACLE_PASSWORD=123456
-# Opcional para Oracle Cloud Autonomous Database (Wallet mTLS)
-TOP7_ORACLE_WALLET_DIR=
-TOP7_ORACLE_WALLET_PASSWORD=
+# Oracle Autonomous Database (wallet mTLS)
+TOP7_ORACLE_DSN=bod045xcvvdhu5mz_high
+TOP7_ORACLE_USER=top_7
+TOP7_ORACLE_PASSWORD=<tu_clave>
+TOP7_ORACLE_WALLET_DIR=Wallet_BOD045XCVVDHU5MZ
+TOP7_ORACLE_WALLET_PASSWORD=<clave_del_wallet>
+
+# Alternativa local (Oracle XE / Free)
+# TOP7_ORACLE_DSN=localhost:1521/XEPDB1
+# TOP7_ORACLE_USER=usuario
+# TOP7_ORACLE_PASSWORD=123456
 
 TOP7_MONGO_URI=mongodb://127.0.0.1:27017
 TOP7_MONGO_DB=top7_db
@@ -127,7 +135,7 @@ Luego verifica en tu navegador:
 * **Swagger UI (API):** `http://127.0.0.1:3000/docs`
 * **Esquema OpenAPI:** `http://127.0.0.1:3000/openapi.json`
 
-> **Nota técnica:** El backend usa `oracledb` en **modo Thin** (no requiere instalar Oracle Instant Client, incluso para conexiones mTLS con Wallet vía `configDir` / `walletLocation` / `walletPassword`) y el driver oficial `mongodb`. Si en algún arranque uno de los motores no responde, la consola mostrará el motivo y usará el respaldo local para no detener la web.
+> **Nota técnica:** El backend usa `oracledb` en **modo Thin** (no requiere instalar Oracle Instant Client) y el driver oficial `mongodb`. Para ADB, el modo Thin lee el wallet desde `TOP7_ORACLE_WALLET_DIR` (`configDir` + `walletLocation`) y descifra la clave PEM con `TOP7_ORACLE_WALLET_PASSWORD`. Si en algún arranque uno de los motores no responde, la consola mostrará el motivo y usará el respaldo local para no detener la web.
 
 ---
 

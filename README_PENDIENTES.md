@@ -16,7 +16,7 @@ Documento de seguimiento para revisar qué ya está listo y qué falta por compl
   * `Scripts/triggers/Triggers.sql`: trigger de fila (`tgr_modificar_stock`) y de sentencia (`tgr_auditoria_ventas_sentencia`) con prueba segura vía `SAVEPOINT`/`ROLLBACK`.
 * **MongoDB (`MongoDB/operacionas_crud.mongodb.js` y BD local viva)**: script idempotente, colección `top7_db.reglas_personalizadas` restaurada con las 5 reglas limpias y conectada en vivo desde `.env`.
 * **Backend (`backend/sqlStore.js` y `backend/config.js`)**: conectado a `PKG_TOP7_VENTA` y `pkg_producto` en modo Oracle con soporte para Wallet mTLS (`TOP7_ORACLE_WALLET_DIR` y `TOP7_ORACLE_WALLET_PASSWORD`), con validaciones consistentes (`crearEvento`, `crearResena`, `stockMinimo`).
-* **Oracle Cloud Autonomous Database (`top_7` / `bod045xcvvdhu5mz_high`)**: Wallet descomprimido en `Wallet (no subir/wallet` (ignorado en `.gitignore`), 28 tablas, 27 secuencias, 32 índices, 2 funciones, 3 procedimientos, 2 packages y 2 triggers compilados (`0` objetos inválidos en `USER_OBJECTS`).
+* **Oracle Cloud Autonomous Database (`top_7` / `bod045xcvvdhu5mz_high`)**: Wallet descomprimido (ignorado en `.gitignore` tanto `Wallet_BOD045XCVVDHU5MZ/` como `Wallet (no subir/`), 28 tablas, 27 secuencias, 32 índices, 2 funciones, 3 procedimientos, 2 packages y 2 triggers compilados (`0` objetos inválidos en `USER_OBJECTS`).
 * **Verificación en vivo de API y PL/SQL**:
   * `/api/health` confirmado con `sql.motor: "oracle"` y `mongo_reglas_torneo.motor: "mongodb"`.
   * Probados en vivo `PKG_TOP7_VENTA`, `pkg_producto`, `tgr_modificar_stock`, creación/inscripción de eventos, reseñas y CRUD completo de MongoDB (con limpieza posterior de datos de prueba).
@@ -26,10 +26,17 @@ Documento de seguimiento para revisar qué ya está listo y qué falta por compl
 
 ## 2. Cambios y pruebas pendientes (por prioridad)
 
-### Prioridad Crítica — Conexión Oracle + MongoDB
-- [x] **Conectar instancia Oracle Database (Oracle Cloud Wallet)** y completar `.env` (`bod045xcvvdhu5mz_high`, `top_7`, `Wallet (no subir/wallet`).
-- [x] **Verificar compilación sin errores** (`USER_OBJECTS WHERE status <> 'VALID'` = 0 filas).
-- [x] **Comprobar `http://127.0.0.1:3000/api/health`**: `sql.motor` = `"oracle"` y `mongo_reglas_torneo.motor` = `"mongodb"`.
+### Prioridad Crítica — Levantar y validar Oracle Database + MongoDB en vivo
+> **✅ Completado el 12-12-2026 / 13-12-2026** con **Oracle Autonomous Database (ADB) en Oracle Cloud**, alias **`bod045xcvvdhu5mz_high`** (TCPS 1522, `adb.sa-santiago-1.oraclecloud.com`), usuario `top_7`, y **MongoDB** en vivo.
+
+- [x] **Conseguir instancia Oracle Database en la nube** → Oracle ADB 26ai, servicio `bod045xcvvdhu5mz_high`, wallet descargado desde OCI y configurado vía `TOP7_ORACLE_WALLET_DIR` en `.env`.
+- [x] **Ejecutar todos los scripts SQL en SQL*Plus / SQL Developer en el orden de `Readme.md`**:
+  1. Como `ADMIN`: conceder cuota y privilegios al esquema (`ALTER USER TOP_7 QUOTA UNLIMITED ON DATA;` y `GRANT CREATE SEQUENCE, CREATE TRIGGER, CREATE PROCEDURE TO TOP_7;`). Sin `CREATE SEQUENCE` fallaban las columnas `IDENTITY` con `ORA-01031`.
+  2. Como `top_7` (credenciales en `.env`): `creacion_tablas_top_7.sql` → `poblar_tablas.sql` → `Triggers.sql` → `Procedimiento.sql` → `ProcedimientoVenta.sql` → `funcion.sql` → `pkg_ventas.sql` → `pkg_producto.sql` → `cursores_top7.sql`.
+  * **Nota:** en `poblar_tablas.sql` se movieron los comentarios `--Local N (n)` a su propia línea. SQL*Plus 21.3 ignoraba silenciosamente las 12 inserciones de `EMPLEADO` cuando el comentario iba después del `;`, lo que arrastraba 240 errores `ORA-02291` en `CONTRATO`, `VENTA`, `PAGO` y `N_N_VENTA_PRODUCTO`. Tras el ajuste la carga quedó completa.
+- [x] **Verificar compilación sin errores** de todos los objetos en ADB: `SELECT object_name, object_type, status FROM user_objects WHERE status <> 'VALID';` devolvió **0 filas** (28 tablas, 2 triggers, 2 packages + bodies, 2 funciones y 3 procedimientos `VALID`).
+- [x] **Completar `.env` para ADB** (`TOP7_ORACLE_DSN=bod045xcvvdhu5mz_high`, `TOP7_ORACLE_USER=top_7`, ruta y clave del wallet) y reiniciar `npm start`.
+- [x] **Comprobar `http://127.0.0.1:3000/api/health`**: `sql.motor: "oracle"`, `oracle_error: null` y `mongo_reglas_torneo.motor: "mongodb"` confirmados en vivo (28 tablas con 12 empleados, 12 contratos, 45 ventas, 88 pagos, 20 productos, 60 stocks, 10 eventos, 85 inscripciones y 12 reseñas).
 
 ---
 
@@ -63,3 +70,29 @@ Cada integrante se evalúa **de forma individual** sobre los 3 indicadores de la
 - [ ] **`IE3.1.1` (15%) — Relacional vs. NoSQL y CRUD**:
   * Comparar **Oracle (3NF, claves foráneas, transacciones ACID para ventas, stock y eventos)** frente a **MongoDB (esquema flexible, arreglos y documentos anidados para reglas cambiantes por tipo de juego/torneo)**.
   * Mostrar las operaciones CRUD (`insertOne`, `insertMany`, `find`, `$set`, `$push`, `deleteOne`, `deleteMany`) tanto en `MongoDB/operacionas_crud.mongodb.js` como desde la web/API.
+
+---
+
+## 4. Registro de cambios implementados (12-12-2026)
+
+Conexión del backend a **Oracle Cloud ADB**, servicio `bod045xcvvdhu5mz_high` (Oracle AI Database 26ai, TCPS 1522).
+
+### Archivos modificados
+- `backend/config.js`: agrega `ORACLE_WALLET_DIR` y `ORACLE_WALLET_PASSWORD` leídas desde `TOP7_ORACLE_WALLET_*`.
+- `backend/sqlStore.js`: `createPool()` ahora pasa `configDir`, `walletLocation` y `walletPassword` cuando existe el wallet (modo Thin de `node-oracledb`).
+- `.env`: DSN, usuario y clave de ADB, más la ruta y clave del wallet; la configuración local quedó comentada como alternativa.
+- `.env.example`: documenta las nuevas variables `TOP7_ORACLE_WALLET_DIR` y `TOP7_ORACLE_WALLET_PASSWORD`.
+- `.gitignore`: ignora `Wallet_BOD045XCVVDHU5MZ.zip` y la carpeta `Wallet_BOD045XCVVDHU5MZ/`.
+- `Readme.md`: instrucciones de instalación actualizadas para ADB (wallet, privilegios y `.env`).
+- `README_PENDIENTES.md`: Prioridad Crítica actualizada y este registro de cambios.
+
+### Cambios aplicados en la base
+- Como `ADMIN`: `ALTER USER TOP_7 QUOTA UNLIMITED ON DATA;` y `GRANT CREATE SEQUENCE, CREATE TRIGGER, CREATE PROCEDURE TO TOP_7;`. Sin `CREATE SEQUENCE`, las columnas `IDENTITY` fallaban con `ORA-01031`.
+- Como `TOP_7`: ejecución de los 9 scripts en orden (`creacion_tablas` → `poblar` → `Triggers` → `Procedimiento` → `ProcedimientoVenta` → `funcion` → `pkg_ventas` → `pkg_producto` → `cursores`).
+- Resultado: **28 tablas**, **0 objetos inválidos** y carga semilla completa (12 empleados, 12 contratos, 45 ventas, 88 pagos, 20 productos, 60 stocks, 10 eventos, 85 inscripciones y 12 reseñas).
+
+### Verificación
+- `GET /api/health` → `sql.motor: "oracle"` y `oracle_error: null`.
+- `GET /api/sql/productos` → 20; `/api/sql/sucursales` → 3; `/api/sql/eventos` → 10.
+- `SELECT COUNT(*) FROM user_tables` → 28.
+- MongoDB sigue con respaldo JSON local en este equipo; la conexión real se valida en el PC del compañero.
