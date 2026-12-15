@@ -94,6 +94,16 @@ function stripSqlTemporalPrefix(val) {
 
 function normalizeLocalDbTemporals(db) {
   let changed = false;
+  if (!Array.isArray(db.AUDITORIA_VENTAS)) {
+    db.AUDITORIA_VENTAS = [];
+    changed = true;
+  }
+  (db.N_N_VENTA_PRODUCTO || []).forEach((row) => {
+    if (row && row.cantidad == null) {
+      row.cantidad = 1;
+      changed = true;
+    }
+  });
   const cleanField = (row, key) => {
     if (row && typeof row[key] === "string" && /^(?:TIMESTAMP|DATE)\s+/i.test(row[key])) {
       row[key] = stripSqlTemporalPrefix(row[key]);
@@ -170,15 +180,18 @@ function parsePoblaSql() {
     columns.forEach((col, idx) => {
       row[col] = values[idx] ?? null;
     });
+    if (table === "N_N_VENTA_PRODUCTO" && row.cantidad == null) {
+      row.cantidad = 1;
+    }
     db[table].push(row);
   }
 
-  // Generar STOCK equivalente al CROSS JOIN de poblar_tablas.sql
+  // Generar STOCK equivalente al CROSS JOIN de poblar_tablas.sql (1..4 unidades)
   for (const suc of db.SUCURSAL) {
     for (const prod of db.PRODUCTO) {
       db.STOCK.push({
         id: db.STOCK.length + 1,
-        stock_disponible: ((suc.id * 17 + prod.id * 13) % 40) + 2,
+        stock_disponible: ((suc.id + prod.id) % 4) + 1,
         stock_minimo: 5,
         sucursal_id: suc.id,
         producto_id: prod.id,
@@ -202,6 +215,20 @@ function fullPersonName(row) {
   ]
     .filter(Boolean)
     .join(" ");
+}
+
+async function fetchRefCursor(resultSet) {
+  const rows = [];
+  try {
+    while (true) {
+      const batch = await resultSet.getRows(100);
+      if (!batch || batch.length === 0) break;
+      rows.push(...batch);
+    }
+  } finally {
+    await resultSet.close();
+  }
+  return rows;
 }
 
 export class SqlStore {
@@ -550,14 +577,56 @@ export class SqlStore {
 
   async prCantidadDeJugadores(cantidadBuscada) {
     if (this.engine === "oracle") {
-      await this._withOracle(async (conn) => {
+      return this._withOracle(async (conn) => {
+        let cursorRows;
         try {
-          await conn.execute("BEGIN pkg_producto.pr_cantidad_de_jugadores(:cant); END;", {
-            cant: cantidadBuscada,
-          });
+          const res = await conn.execute(
+            "BEGIN pkg_producto.pr_cantidad_de_jugadores(:cant, :cur); END;",
+            {
+              cant: cantidadBuscada,
+              cur: { dir: oracledb.BIND_OUT, type: oracledb.CURSOR },
+            }
+          );
+          cursorRows = await fetchRefCursor(res.outBinds.cur);
         } catch (err) {
           throw new SqlBusinessError(err.message, 400);
         }
+
+        const stockRes = await conn.execute(
+          "SELECT producto_id, sucursal_id, stock_disponible, stock_minimo FROM STOCK"
+        );
+        const stockMap = new Map();
+        const minStockMap = new Map();
+        for (const s of stockRes.rows) {
+          if (!stockMap.has(s.PRODUCTO_ID)) stockMap.set(s.PRODUCTO_ID, {});
+          stockMap.get(s.PRODUCTO_ID)[String(s.SUCURSAL_ID)] = s.STOCK_DISPONIBLE;
+          if (!minStockMap.has(s.PRODUCTO_ID)) minStockMap.set(s.PRODUCTO_ID, s.STOCK_MINIMO);
+        }
+
+        const productos = cursorRows.map((p) => ({
+          id: p.ID,
+          sku: p.SKU,
+          nombre: p.NOMBRE_PRODUCTO,
+          precio: p.PRECIO,
+          minJugadores: p.MIN_JUGADORES,
+          maxJugadores: p.MAX_JUGADORES,
+          descripcion: p.DESCRIPCION,
+          editorial: p.EDITORIAL,
+          marca: p.MARCA,
+          idioma: p.IDIOMA,
+          categoria: p.CATEGORIA,
+          stockMinimo: minStockMap.get(p.ID) ?? 5,
+          destacado: [1, 2, 4, 7, 9, 19].includes(p.ID),
+          stockPorSucursal: stockMap.get(p.ID) || {},
+        }));
+
+        return {
+          procedimiento: "pkg_producto.pr_cantidad_de_jugadores",
+          origen_datos: "SYS_REFCURSOR",
+          parametro_p_cantidad_buscada: cantidadBuscada,
+          total_encontrados: productos.length,
+          productos,
+        };
       });
     }
     const productos = await this.listProductos();
@@ -609,8 +678,27 @@ export class SqlStore {
 
   async prReporteStockCritico() {
     if (this.engine === "oracle") {
-      await this._withOracle(async (conn) => {
-        await conn.execute("BEGIN PKG_TOP7_VENTA.PR_REPORTE_STOCK_CRITICO; END;");
+      return this._withOracle(async (conn) => {
+        const res = await conn.execute(
+          "BEGIN PKG_TOP7_VENTA.PR_REPORTE_STOCK_CRITICO(:cur); END;",
+          { cur: { dir: oracledb.BIND_OUT, type: oracledb.CURSOR } }
+        );
+        const cursorRows = await fetchRefCursor(res.outBinds.cur);
+        const alertas = cursorRows.map((r) => ({
+          sucursal_id: r.SUCURSAL_ID,
+          nombre_sucursal: r.NOMBRE_SUCURSAL,
+          producto_id: r.PRODUCTO_ID,
+          sku: r.SKU,
+          nombre_producto: r.NOMBRE_PRODUCTO,
+          stock_disponible: r.STOCK_DISPONIBLE,
+          stock_minimo: r.STOCK_MINIMO,
+        }));
+        return {
+          procedimiento: "PKG_TOP7_VENTA.PR_REPORTE_STOCK_CRITICO",
+          origen_datos: "SYS_REFCURSOR",
+          total_alertas: alertas.length,
+          alertas,
+        };
       });
     }
     const productos = await this.listProductos();
@@ -820,25 +908,11 @@ export class SqlStore {
             const precio = Number(prodRes.rows[0].PRECIO);
             const nombre = prodRes.rows[0].NOMBRE_PRODUCTO;
 
-            // Inserta 1 fila en N_N_VENTA_PRODUCTO (dispara tgr_modificar_stock) y descuenta el resto si cantidad > 1
+            // Inserta en N_N_VENTA_PRODUCTO con cantidad: tgr_modificar_stock valida FOR UPDATE y descuenta stock atomicamente
             await conn.execute(
-              "INSERT INTO N_N_VENTA_PRODUCTO (VENTA_ID, PRODUCTO_ID) VALUES (:v, :p)",
-              { v: ventaId, p: productoId }
+              "INSERT INTO N_N_VENTA_PRODUCTO (VENTA_ID, PRODUCTO_ID, CANTIDAD) VALUES (:v, :p, :c)",
+              { v: ventaId, p: productoId, c: cantidad }
             );
-            if (cantidad > 1) {
-              const stRes = await conn.execute(
-                "SELECT stock_disponible FROM STOCK WHERE PRODUCTO_ID = :p AND SUCURSAL_ID = :s FOR UPDATE",
-                { p: productoId, s: sucursalId }
-              );
-              const disp = Number(stRes.rows[0]?.STOCK_DISPONIBLE ?? 0);
-              if (disp < cantidad - 1) {
-                throw new SqlBusinessError(`Stock insuficiente para ${nombre}.`, 400);
-              }
-              await conn.execute(
-                "UPDATE STOCK SET STOCK_DISPONIBLE = STOCK_DISPONIBLE - :extra WHERE PRODUCTO_ID = :p AND SUCURSAL_ID = :s",
-                { extra: cantidad - 1, p: productoId, s: sucursalId }
-              );
-            }
 
             await conn.execute(
               "INSERT INTO PAGO (cantidad, precio_unitario, descuento_aplicado, VENTA_id) VALUES (:c, :pu, 0, :v)",
@@ -901,7 +975,7 @@ export class SqlStore {
       line.stockRow.stock_disponible -= line.cantidad;
       const subtotal = line.prod.precio * line.cantidad;
       total += subtotal;
-      db.N_N_VENTA_PRODUCTO.push({ venta_id: ventaId, producto_id: line.prod.id });
+      db.N_N_VENTA_PRODUCTO.push({ venta_id: ventaId, producto_id: line.prod.id, cantidad: line.cantidad });
       db.PAGO.push({
         id: nextId(db.PAGO),
         cantidad: line.cantidad,
@@ -952,13 +1026,18 @@ export class SqlStore {
     };
   }
 
-  async prSumarCompra(ventaId, productoId) {
+  async prSumarCompra(ventaId, productoId, cantidad = 1) {
+    const qty = Math.floor(Number(cantidad));
+    if (!Number.isInteger(qty) || qty <= 0) {
+      throw new SqlBusinessError("La cantidad debe ser un entero positivo.", 400);
+    }
+
     if (this.engine === "oracle") {
       return this._withOracle(async (conn) => {
         try {
           await conn.execute(
-            "BEGIN PKG_TOP7_VENTA.PR_SUMAR_COMPRA(:p_prod, :p_venta); END;",
-            { p_prod: productoId, p_venta: ventaId }
+            "BEGIN PKG_TOP7_VENTA.PR_SUMAR_COMPRA(:p_prod, :p_venta, :p_cant); END;",
+            { p_prod: productoId, p_venta: ventaId, p_cant: qty }
           );
           await conn.commit();
         } catch (err) {
@@ -970,6 +1049,7 @@ export class SqlStore {
           procedimiento: "PKG_TOP7_VENTA.PR_SUMAR_COMPRA",
           venta_id: ventaId,
           producto_id: productoId,
+          cantidad: qty,
           nuevo_total: vRes.rows[0]?.TOTAL ?? 0,
         };
       });
@@ -987,13 +1067,13 @@ export class SqlStore {
     }
 
     const stockRow = db.STOCK.find((s) => s.producto_id === productoId && s.sucursal_id === venta.sucursal_id);
-    if (!stockRow || stockRow.stock_disponible < 1) {
+    if (!stockRow || stockRow.stock_disponible < qty) {
       throw new SqlBusinessError(`Stock insuficiente para el producto ID ${productoId}.`, 400);
     }
 
-    stockRow.stock_disponible -= 1;
-    db.N_N_VENTA_PRODUCTO.push({ venta_id: ventaId, producto_id: productoId });
-    venta.total += prod.precio;
+    stockRow.stock_disponible -= qty;
+    db.N_N_VENTA_PRODUCTO.push({ venta_id: ventaId, producto_id: productoId, cantidad: qty });
+    venta.total += prod.precio * qty;
     db.AUDITORIA_VENTAS.push({
       id: nextId(db.AUDITORIA_VENTAS),
       evento: "UPDATE",
@@ -1008,11 +1088,32 @@ export class SqlStore {
       procedimiento: "PKG_TOP7_VENTA.PR_SUMAR_COMPRA",
       venta_id: ventaId,
       producto_id: productoId,
+      cantidad: qty,
       nuevo_total: venta.total,
     };
   }
 
   async listAuditoriaVentas(limit = 20) {
+    if (this.engine === "oracle") {
+      return this._withOracle(async (conn) => {
+        const res = await conn.execute(
+          `SELECT id, evento, total_ventas, monto_acumulado, usuario_bd,
+                  TO_CHAR(fecha_log, 'YYYY-MM-DD HH24:MI:SS') AS fecha_log
+           FROM AUDITORIA_VENTAS
+           ORDER BY id DESC
+           FETCH FIRST :lim ROWS ONLY`,
+          { lim: limit }
+        );
+        return res.rows.map((r) => ({
+          id: r.ID,
+          evento: r.EVENTO,
+          total_ventas: r.TOTAL_VENTAS,
+          monto_acumulado: r.MONTO_ACUMULADO,
+          usuario_bd: r.USUARIO_BD,
+          fecha_log: r.FECHA_LOG,
+        }));
+      });
+    }
     return [...this._localDb.AUDITORIA_VENTAS].sort((a, b) => b.id - a.id).slice(0, limit);
   }
 

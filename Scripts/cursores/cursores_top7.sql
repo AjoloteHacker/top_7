@@ -39,23 +39,29 @@ EXCEPTION
 END;
 /
 
--- 2. Colección VARRAY y control de índice fuera de rango
+-- 2. Colección VARRAY cargada desde tabla real y control de índice fuera de rango
 DECLARE
-    TYPE t_edades IS VARRAY(5) OF VARCHAR2(30);
-    v_categorias_edad t_edades;
+    TYPE t_metodos_pago IS VARRAY(5) OF METODO_PAGO.nombre%TYPE;
+    v_metodos t_metodos_pago;
 BEGIN
-    DBMS_OUTPUT.PUT_LINE('--- Clasificación de edades ---');
+    DBMS_OUTPUT.PUT_LINE('--- Medios de pago habilitados en Top 7 ---');
 
-    v_categorias_edad := t_edades('Bebés (0-3)', 'Niños (4-8)', 'Preadolescentes (9-12)', 'Adolescentes (13-17)', 'Adultos (18+)');
+    SELECT nombre
+    BULK COLLECT INTO v_metodos
+    FROM   METODO_PAGO
+    ORDER BY id
+    FETCH FIRST 5 ROWS ONLY;
 
-    -- Se itera hasta 6 para probar el control de excepción
+    -- Se itera hasta 6 (limite del VARRAY = 5) para demostrar el control de excepción
     FOR i IN 1..6 LOOP
-        DBMS_OUTPUT.PUT_LINE(i || '. ' || v_categorias_edad(i));
+        DBMS_OUTPUT.PUT_LINE(i || '. ' || v_metodos(i));
     END LOOP;
 
 EXCEPTION
     WHEN SUBSCRIPT_OUTSIDE_LIMIT THEN 
         DBMS_OUTPUT.PUT_LINE('Captura preventiva: Índice fuera del límite del VARRAY.');
+    WHEN SUBSCRIPT_BEYOND_COUNT THEN
+        DBMS_OUTPUT.PUT_LINE('Captura preventiva: Índice mayor a la cantidad cargada en el VARRAY.');
     WHEN OTHERS THEN
         DBMS_OUTPUT.PUT_LINE('Error inesperado: ' || SQLERRM);
 END;
@@ -85,21 +91,26 @@ BEGIN
     FOR reg_torneo IN c_torneos(v_fecha_busqueda) LOOP
         v_torneos_encontrados := v_torneos_encontrados + 1;
         DBMS_OUTPUT.PUT_LINE('Evento: ' || reg_torneo.nombre_evento || ' (ID: ' || reg_torneo.id_evento || ')');
-       
-        v_cantidad_inscritos := 0;
-       
-        FOR reg_inscripcion IN c_inscritos(reg_torneo.id_evento) LOOP
-            DBMS_OUTPUT.PUT_LINE('  - Inscripción #' || reg_inscripcion.id_inscripcion || 
-                                 ' | Asistencia: ' || reg_inscripcion.asistio || 
-                                 ' | Fecha: ' || TO_CHAR(reg_inscripcion.fecha_inscripcion, 'YYYY-MM-DD HH24:MI'));
-            v_cantidad_inscritos := v_cantidad_inscritos + 1;
-        END LOOP;
-       
-        IF v_cantidad_inscritos = 0 THEN
-            RAISE ex_evento_vacio;
-        ELSE
-            DBMS_OUTPUT.PUT_LINE('Total registrados: ' || v_cantidad_inscritos);
-        END IF;
+
+        BEGIN
+            v_cantidad_inscritos := 0;
+
+            FOR reg_inscripcion IN c_inscritos(reg_torneo.id_evento) LOOP
+                DBMS_OUTPUT.PUT_LINE('  - Inscripción #' || reg_inscripcion.id_inscripcion || 
+                                     ' | Asistencia: ' || reg_inscripcion.asistio || 
+                                     ' | Fecha: ' || TO_CHAR(reg_inscripcion.fecha_inscripcion, 'YYYY-MM-DD HH24:MI'));
+                v_cantidad_inscritos := v_cantidad_inscritos + 1;
+            END LOOP;
+
+            IF v_cantidad_inscritos = 0 THEN
+                RAISE ex_evento_vacio;
+            ELSE
+                DBMS_OUTPUT.PUT_LINE('Total registrados: ' || v_cantidad_inscritos);
+            END IF;
+        EXCEPTION
+            WHEN ex_evento_vacio THEN
+                DBMS_OUTPUT.PUT_LINE('Alerta: El evento "' || reg_torneo.nombre_evento || '" no registra inscripciones.');
+        END;
     END LOOP;
    
     IF v_torneos_encontrados = 0 THEN
@@ -107,8 +118,6 @@ BEGIN
     END IF;
 
 EXCEPTION
-    WHEN ex_evento_vacio THEN
-        DBMS_OUTPUT.PUT_LINE('Alerta: El evento no registra inscripciones.');
     WHEN OTHERS THEN
         DBMS_OUTPUT.PUT_LINE('Error inesperado: ' || SQLERRM);
 END;

@@ -6,9 +6,9 @@ Solución integral desarrollada para la tienda comercial **Top 7**, especializad
 
 ## 1. Arquitectura del Sistema
 
-* **28 Tablas en Tercera Forma Normal (3NF)**: Esquema relacional normalizado organizado en 6 niveles de dependencia estricta, con limpieza idempotente al recrear el esquema y restricciones `UNIQUE` y `CHECK` de integridad de negocio.
-* **Control de Concurrencia y Triggers**: Disparador a nivel de fila (`BEFORE INSERT ... FOR EACH ROW`) con bloqueo `FOR UPDATE` para control de stock atómico, y disparador a nivel de sentencia (`AFTER INSERT OR UPDATE`) para auditoría de transacciones (con verificación no mutante vía `SAVEPOINT`/`ROLLBACK`).
-* **Modularización PL/SQL y Encapsulamiento**: Paquetes `PKG_TOP7_VENTA` (`pkg_ventas.sql`) y `pkg_producto` (`pkg_producto.sql`) con subprogramas públicos y privados, bloque de inicialización de sesión y funciones de reportería y stock global.
+* **29 Tablas en Tercera Forma Normal (3NF)**: Esquema relacional normalizado organizado en 6 niveles de dependencia estricta (28 tablas de dominio + `AUDITORIA_VENTAS`), con limpieza idempotente al recrear el esquema y restricciones `UNIQUE` y `CHECK` de integridad de negocio.
+* **Control de Concurrencia y Triggers**: Disparador a nivel de fila (`BEFORE INSERT ... FOR EACH ROW`) con bloqueo `FOR UPDATE` para descuento atómico de `:NEW.CANTIDAD`, y disparador a nivel de sentencia (`AFTER INSERT OR UPDATE`) que persiste la auditoría en `AUDITORIA_VENTAS` (con verificación no mutante vía `SAVEPOINT`/`ROLLBACK`).
+* **Modularización PL/SQL y Encapsulamiento**: Paquetes `PKG_TOP7_VENTA` (`pkg_ventas.sql`) y `pkg_producto` (`pkg_producto.sql`) con subprogramas públicos (incluyendo salida vía `SYS_REFCURSOR`) y privados, bloque de inicialización de sesión y funciones de reportería y stock global.
 * **Procedimientos y Funciones Almacenadas**: Implementaciones con y sin parámetros orientadas al procesamiento de datos e invocables desde SQL y bloques PL/SQL.
 * **Tipos Compuestos, Cursores y Excepciones (`cursores_top7.sql`)**: Bloques PL/SQL con `RECORD`, `VARRAY`, cursores explícitos anidados con parámetros, excepciones predefinidas (`NO_DATA_FOUND`, `TOO_MANY_ROWS`, `SUBSCRIPT_OUTSIDE_LIMIT`) y definidas por el usuario (`ex_evento_vacio`).
 * **Base Documental MongoDB (Exclusiva para Reglas de Torneo)**: Colección `reglas_personalizadas` en `top7_db` con operaciones CRUD completas (`find`, `insertOne`, `insertMany`, `$set`, `$push`, `deleteOne`, `deleteMany`) para reglamentos flexibles de torneos y mesas casuales.
@@ -28,7 +28,7 @@ top_7/
 ├── MongoDB/
 │   └── operacionas_crud.mongodb.js        -> Script CRUD MongoDB para reglas_personalizadas
 ├── Scripts/
-│   ├── Tablas/creacion_tablas_top_7.sql   -> DDL de las 28 tablas relacionales
+│   ├── Tablas/creacion_tablas_top_7.sql   -> DDL de las 29 tablas relacionales
 │   ├── pobla/poblar_tablas.sql            -> Carga inicial de datos
 │   ├── triggers/Triggers.sql              -> Triggers de stock y auditoría
 │   ├── procedimientos/                    -> Procedimiento.sql y ProcedimientoVenta.sql
@@ -79,7 +79,7 @@ Desde **Oracle SQL Developer** (o SQL*Plus), ejecuta los scripts **en este orden
 1. **Conectado como `SYS` / `SYSTEM`:**
    * `0 - Creacion usuario desarrollador.sql` → Crea el usuario `usuario` (contraseña `123456`) con cuota ilimitada y privilegios.
 2. **Conectado ya como `usuario` (`123456`):**
-   1. `Scripts/Tablas/creacion_tablas_top_7.sql` → Limpia de forma idempotente y crea las 28 tablas relacionales en 3NF con sus restricciones `UNIQUE` y `CHECK`.
+   1. `Scripts/Tablas/creacion_tablas_top_7.sql` → Limpia de forma idempotente y crea las 29 tablas relacionales en 3NF con sus restricciones `UNIQUE` y `CHECK`.
    2. `Scripts/pobla/poblar_tablas.sql` → Carga los datos iniciales (3 sucursales, 12 empleados, 20 productos, stock, 10 eventos, 45 ventas y reseñas).
    3. `Scripts/triggers/Triggers.sql` → Compila `tgr_modificar_stock` (fila) y `tgr_auditoria_ventas_sentencia` (sentencia), con prueba segura bajo `SAVEPOINT`/`ROLLBACK`.
    4. `Scripts/procedimientos/Procedimiento.sql` → Compila `pr_cantidad_de_jugadores` y `pr_reporte_stock_critico`.

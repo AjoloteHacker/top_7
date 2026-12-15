@@ -1420,420 +1420,420 @@
   "STOCK": [
     {
       "id": 1,
-      "stock_disponible": 32,
+      "stock_disponible": 3,
       "stock_minimo": 5,
       "sucursal_id": 1,
       "producto_id": 1
     },
     {
       "id": 2,
-      "stock_disponible": 5,
+      "stock_disponible": 4,
       "stock_minimo": 5,
       "sucursal_id": 1,
       "producto_id": 2
     },
     {
       "id": 3,
-      "stock_disponible": 18,
+      "stock_disponible": 1,
       "stock_minimo": 5,
       "sucursal_id": 1,
       "producto_id": 3
     },
     {
       "id": 4,
-      "stock_disponible": 31,
+      "stock_disponible": 2,
       "stock_minimo": 5,
       "sucursal_id": 1,
       "producto_id": 4
     },
     {
       "id": 5,
-      "stock_disponible": 4,
+      "stock_disponible": 3,
       "stock_minimo": 5,
       "sucursal_id": 1,
       "producto_id": 5
     },
     {
       "id": 6,
-      "stock_disponible": 17,
+      "stock_disponible": 4,
       "stock_minimo": 5,
       "sucursal_id": 1,
       "producto_id": 6
     },
     {
       "id": 7,
-      "stock_disponible": 30,
+      "stock_disponible": 1,
       "stock_minimo": 5,
       "sucursal_id": 1,
       "producto_id": 7
     },
     {
       "id": 8,
-      "stock_disponible": 3,
+      "stock_disponible": 2,
       "stock_minimo": 5,
       "sucursal_id": 1,
       "producto_id": 8
     },
     {
       "id": 9,
-      "stock_disponible": 16,
+      "stock_disponible": 3,
       "stock_minimo": 5,
       "sucursal_id": 1,
       "producto_id": 9
     },
     {
       "id": 10,
-      "stock_disponible": 29,
+      "stock_disponible": 4,
       "stock_minimo": 5,
       "sucursal_id": 1,
       "producto_id": 10
     },
     {
       "id": 11,
-      "stock_disponible": 2,
+      "stock_disponible": 1,
       "stock_minimo": 5,
       "sucursal_id": 1,
       "producto_id": 11
     },
     {
       "id": 12,
-      "stock_disponible": 15,
+      "stock_disponible": 2,
       "stock_minimo": 5,
       "sucursal_id": 1,
       "producto_id": 12
     },
     {
       "id": 13,
-      "stock_disponible": 28,
+      "stock_disponible": 3,
       "stock_minimo": 5,
       "sucursal_id": 1,
       "producto_id": 13
     },
     {
       "id": 14,
-      "stock_disponible": 41,
+      "stock_disponible": 4,
       "stock_minimo": 5,
       "sucursal_id": 1,
       "producto_id": 14
     },
     {
       "id": 15,
-      "stock_disponible": 14,
+      "stock_disponible": 1,
       "stock_minimo": 5,
       "sucursal_id": 1,
       "producto_id": 15
     },
     {
       "id": 16,
-      "stock_disponible": 27,
+      "stock_disponible": 2,
       "stock_minimo": 5,
       "sucursal_id": 1,
       "producto_id": 16
     },
     {
       "id": 17,
-      "stock_disponible": 40,
+      "stock_disponible": 3,
       "stock_minimo": 5,
       "sucursal_id": 1,
       "producto_id": 17
     },
     {
       "id": 18,
-      "stock_disponible": 13,
+      "stock_disponible": 4,
       "stock_minimo": 5,
       "sucursal_id": 1,
       "producto_id": 18
     },
     {
       "id": 19,
-      "stock_disponible": 26,
+      "stock_disponible": 1,
       "stock_minimo": 5,
       "sucursal_id": 1,
       "producto_id": 19
     },
     {
       "id": 20,
-      "stock_disponible": 39,
+      "stock_disponible": 2,
       "stock_minimo": 5,
       "sucursal_id": 1,
       "producto_id": 20
     },
     {
       "id": 21,
-      "stock_disponible": 9,
+      "stock_disponible": 4,
       "stock_minimo": 5,
       "sucursal_id": 2,
       "producto_id": 1
     },
     {
       "id": 22,
-      "stock_disponible": 22,
+      "stock_disponible": 1,
       "stock_minimo": 5,
       "sucursal_id": 2,
       "producto_id": 2
     },
     {
       "id": 23,
-      "stock_disponible": 35,
+      "stock_disponible": 2,
       "stock_minimo": 5,
       "sucursal_id": 2,
       "producto_id": 3
     },
     {
       "id": 24,
-      "stock_disponible": 8,
+      "stock_disponible": 3,
       "stock_minimo": 5,
       "sucursal_id": 2,
       "producto_id": 4
     },
     {
       "id": 25,
-      "stock_disponible": 21,
+      "stock_disponible": 4,
       "stock_minimo": 5,
       "sucursal_id": 2,
       "producto_id": 5
     },
     {
       "id": 26,
-      "stock_disponible": 34,
+      "stock_disponible": 1,
       "stock_minimo": 5,
       "sucursal_id": 2,
       "producto_id": 6
     },
     {
       "id": 27,
-      "stock_disponible": 7,
+      "stock_disponible": 2,
       "stock_minimo": 5,
       "sucursal_id": 2,
       "producto_id": 7
     },
     {
       "id": 28,
-      "stock_disponible": 20,
+      "stock_disponible": 3,
       "stock_minimo": 5,
       "sucursal_id": 2,
       "producto_id": 8
     },
     {
       "id": 29,
-      "stock_disponible": 33,
+      "stock_disponible": 4,
       "stock_minimo": 5,
       "sucursal_id": 2,
       "producto_id": 9
     },
     {
       "id": 30,
-      "stock_disponible": 6,
+      "stock_disponible": 1,
       "stock_minimo": 5,
       "sucursal_id": 2,
       "producto_id": 10
     },
     {
       "id": 31,
-      "stock_disponible": 19,
+      "stock_disponible": 2,
       "stock_minimo": 5,
       "sucursal_id": 2,
       "producto_id": 11
     },
     {
       "id": 32,
-      "stock_disponible": 32,
+      "stock_disponible": 3,
       "stock_minimo": 5,
       "sucursal_id": 2,
       "producto_id": 12
     },
     {
       "id": 33,
-      "stock_disponible": 5,
+      "stock_disponible": 4,
       "stock_minimo": 5,
       "sucursal_id": 2,
       "producto_id": 13
     },
     {
       "id": 34,
-      "stock_disponible": 18,
+      "stock_disponible": 1,
       "stock_minimo": 5,
       "sucursal_id": 2,
       "producto_id": 14
     },
     {
       "id": 35,
-      "stock_disponible": 31,
+      "stock_disponible": 2,
       "stock_minimo": 5,
       "sucursal_id": 2,
       "producto_id": 15
     },
     {
       "id": 36,
-      "stock_disponible": 4,
+      "stock_disponible": 3,
       "stock_minimo": 5,
       "sucursal_id": 2,
       "producto_id": 16
     },
     {
       "id": 37,
-      "stock_disponible": 17,
+      "stock_disponible": 4,
       "stock_minimo": 5,
       "sucursal_id": 2,
       "producto_id": 17
     },
     {
       "id": 38,
-      "stock_disponible": 30,
+      "stock_disponible": 1,
       "stock_minimo": 5,
       "sucursal_id": 2,
       "producto_id": 18
     },
     {
       "id": 39,
-      "stock_disponible": 3,
+      "stock_disponible": 2,
       "stock_minimo": 5,
       "sucursal_id": 2,
       "producto_id": 19
     },
     {
       "id": 40,
-      "stock_disponible": 16,
+      "stock_disponible": 3,
       "stock_minimo": 5,
       "sucursal_id": 2,
       "producto_id": 20
     },
     {
       "id": 41,
-      "stock_disponible": 26,
+      "stock_disponible": 1,
       "stock_minimo": 5,
       "sucursal_id": 3,
       "producto_id": 1
     },
     {
       "id": 42,
-      "stock_disponible": 39,
+      "stock_disponible": 2,
       "stock_minimo": 5,
       "sucursal_id": 3,
       "producto_id": 2
     },
     {
       "id": 43,
-      "stock_disponible": 12,
+      "stock_disponible": 3,
       "stock_minimo": 5,
       "sucursal_id": 3,
       "producto_id": 3
     },
     {
       "id": 44,
-      "stock_disponible": 25,
+      "stock_disponible": 4,
       "stock_minimo": 5,
       "sucursal_id": 3,
       "producto_id": 4
     },
     {
       "id": 45,
-      "stock_disponible": 38,
+      "stock_disponible": 1,
       "stock_minimo": 5,
       "sucursal_id": 3,
       "producto_id": 5
     },
     {
       "id": 46,
-      "stock_disponible": 11,
+      "stock_disponible": 2,
       "stock_minimo": 5,
       "sucursal_id": 3,
       "producto_id": 6
     },
     {
       "id": 47,
-      "stock_disponible": 24,
+      "stock_disponible": 3,
       "stock_minimo": 5,
       "sucursal_id": 3,
       "producto_id": 7
     },
     {
       "id": 48,
-      "stock_disponible": 37,
+      "stock_disponible": 4,
       "stock_minimo": 5,
       "sucursal_id": 3,
       "producto_id": 8
     },
     {
       "id": 49,
-      "stock_disponible": 10,
+      "stock_disponible": 1,
       "stock_minimo": 5,
       "sucursal_id": 3,
       "producto_id": 9
     },
     {
       "id": 50,
-      "stock_disponible": 23,
+      "stock_disponible": 2,
       "stock_minimo": 5,
       "sucursal_id": 3,
       "producto_id": 10
     },
     {
       "id": 51,
-      "stock_disponible": 36,
+      "stock_disponible": 3,
       "stock_minimo": 5,
       "sucursal_id": 3,
       "producto_id": 11
     },
     {
       "id": 52,
-      "stock_disponible": 9,
+      "stock_disponible": 4,
       "stock_minimo": 5,
       "sucursal_id": 3,
       "producto_id": 12
     },
     {
       "id": 53,
-      "stock_disponible": 22,
+      "stock_disponible": 1,
       "stock_minimo": 5,
       "sucursal_id": 3,
       "producto_id": 13
     },
     {
       "id": 54,
-      "stock_disponible": 35,
+      "stock_disponible": 2,
       "stock_minimo": 5,
       "sucursal_id": 3,
       "producto_id": 14
     },
     {
       "id": 55,
-      "stock_disponible": 8,
+      "stock_disponible": 3,
       "stock_minimo": 5,
       "sucursal_id": 3,
       "producto_id": 15
     },
     {
       "id": 56,
-      "stock_disponible": 21,
+      "stock_disponible": 4,
       "stock_minimo": 5,
       "sucursal_id": 3,
       "producto_id": 16
     },
     {
       "id": 57,
-      "stock_disponible": 34,
+      "stock_disponible": 1,
       "stock_minimo": 5,
       "sucursal_id": 3,
       "producto_id": 17
     },
     {
       "id": 58,
-      "stock_disponible": 7,
+      "stock_disponible": 2,
       "stock_minimo": 5,
       "sucursal_id": 3,
       "producto_id": 18
     },
     {
       "id": 59,
-      "stock_disponible": 20,
+      "stock_disponible": 3,
       "stock_minimo": 5,
       "sucursal_id": 3,
       "producto_id": 19
     },
     {
       "id": 60,
-      "stock_disponible": 33,
+      "stock_disponible": 4,
       "stock_minimo": 5,
       "sucursal_id": 3,
       "producto_id": 20
@@ -2626,355 +2626,443 @@
   "N_N_VENTA_PRODUCTO": [
     {
       "venta_id": 1,
-      "producto_id": 7
+      "producto_id": 7,
+      "cantidad": 1
     },
     {
       "venta_id": 1,
-      "producto_id": 6
+      "producto_id": 6,
+      "cantidad": 1
     },
     {
       "venta_id": 1,
-      "producto_id": 10
+      "producto_id": 10,
+      "cantidad": 1
     },
     {
       "venta_id": 2,
-      "producto_id": 14
+      "producto_id": 14,
+      "cantidad": 1
     },
     {
       "venta_id": 2,
-      "producto_id": 12
+      "producto_id": 12,
+      "cantidad": 1
     },
     {
       "venta_id": 3,
-      "producto_id": 4
+      "producto_id": 4,
+      "cantidad": 1
     },
     {
       "venta_id": 4,
-      "producto_id": 5
+      "producto_id": 5,
+      "cantidad": 1
     },
     {
       "venta_id": 4,
-      "producto_id": 8
+      "producto_id": 8,
+      "cantidad": 1
     },
     {
       "venta_id": 4,
-      "producto_id": 20
+      "producto_id": 20,
+      "cantidad": 1
     },
     {
       "venta_id": 5,
-      "producto_id": 12
+      "producto_id": 12,
+      "cantidad": 1
     },
     {
       "venta_id": 6,
-      "producto_id": 15
+      "producto_id": 15,
+      "cantidad": 1
     },
     {
       "venta_id": 6,
-      "producto_id": 19
+      "producto_id": 19,
+      "cantidad": 1
     },
     {
       "venta_id": 7,
-      "producto_id": 6
+      "producto_id": 6,
+      "cantidad": 1
     },
     {
       "venta_id": 8,
-      "producto_id": 13
+      "producto_id": 13,
+      "cantidad": 1
     },
     {
       "venta_id": 8,
-      "producto_id": 11
+      "producto_id": 11,
+      "cantidad": 1
     },
     {
       "venta_id": 9,
-      "producto_id": 13
+      "producto_id": 13,
+      "cantidad": 1
     },
     {
       "venta_id": 9,
-      "producto_id": 7
+      "producto_id": 7,
+      "cantidad": 1
     },
     {
       "venta_id": 9,
-      "producto_id": 5
+      "producto_id": 5,
+      "cantidad": 1
     },
     {
       "venta_id": 10,
-      "producto_id": 5
+      "producto_id": 5,
+      "cantidad": 1
     },
     {
       "venta_id": 10,
-      "producto_id": 18
+      "producto_id": 18,
+      "cantidad": 1
     },
     {
       "venta_id": 11,
-      "producto_id": 15
+      "producto_id": 15,
+      "cantidad": 1
     },
     {
       "venta_id": 11,
-      "producto_id": 13
+      "producto_id": 13,
+      "cantidad": 1
     },
     {
       "venta_id": 11,
-      "producto_id": 19
+      "producto_id": 19,
+      "cantidad": 1
     },
     {
       "venta_id": 12,
-      "producto_id": 14
+      "producto_id": 14,
+      "cantidad": 1
     },
     {
       "venta_id": 13,
-      "producto_id": 1
+      "producto_id": 1,
+      "cantidad": 1
     },
     {
       "venta_id": 14,
-      "producto_id": 20
+      "producto_id": 20,
+      "cantidad": 1
     },
     {
       "venta_id": 14,
-      "producto_id": 14
+      "producto_id": 14,
+      "cantidad": 1
     },
     {
       "venta_id": 14,
-      "producto_id": 16
+      "producto_id": 16,
+      "cantidad": 1
     },
     {
       "venta_id": 15,
-      "producto_id": 15
+      "producto_id": 15,
+      "cantidad": 1
     },
     {
       "venta_id": 16,
-      "producto_id": 18
+      "producto_id": 18,
+      "cantidad": 1
     },
     {
       "venta_id": 17,
-      "producto_id": 20
+      "producto_id": 20,
+      "cantidad": 1
     },
     {
       "venta_id": 18,
-      "producto_id": 19
+      "producto_id": 19,
+      "cantidad": 1
     },
     {
       "venta_id": 18,
-      "producto_id": 18
+      "producto_id": 18,
+      "cantidad": 1
     },
     {
       "venta_id": 18,
-      "producto_id": 5
+      "producto_id": 5,
+      "cantidad": 1
     },
     {
       "venta_id": 19,
-      "producto_id": 11
+      "producto_id": 11,
+      "cantidad": 1
     },
     {
       "venta_id": 19,
-      "producto_id": 12
+      "producto_id": 12,
+      "cantidad": 1
     },
     {
       "venta_id": 20,
-      "producto_id": 5
+      "producto_id": 5,
+      "cantidad": 1
     },
     {
       "venta_id": 20,
-      "producto_id": 1
+      "producto_id": 1,
+      "cantidad": 1
     },
     {
       "venta_id": 21,
-      "producto_id": 10
+      "producto_id": 10,
+      "cantidad": 1
     },
     {
       "venta_id": 21,
-      "producto_id": 7
+      "producto_id": 7,
+      "cantidad": 1
     },
     {
       "venta_id": 22,
-      "producto_id": 20
+      "producto_id": 20,
+      "cantidad": 1
     },
     {
       "venta_id": 22,
-      "producto_id": 3
+      "producto_id": 3,
+      "cantidad": 1
     },
     {
       "venta_id": 23,
-      "producto_id": 6
+      "producto_id": 6,
+      "cantidad": 1
     },
     {
       "venta_id": 23,
-      "producto_id": 9
+      "producto_id": 9,
+      "cantidad": 1
     },
     {
       "venta_id": 23,
-      "producto_id": 17
+      "producto_id": 17,
+      "cantidad": 1
     },
     {
       "venta_id": 24,
-      "producto_id": 17
+      "producto_id": 17,
+      "cantidad": 1
     },
     {
       "venta_id": 24,
-      "producto_id": 5
+      "producto_id": 5,
+      "cantidad": 1
     },
     {
       "venta_id": 24,
-      "producto_id": 20
+      "producto_id": 20,
+      "cantidad": 1
     },
     {
       "venta_id": 25,
-      "producto_id": 7
+      "producto_id": 7,
+      "cantidad": 1
     },
     {
       "venta_id": 25,
-      "producto_id": 5
+      "producto_id": 5,
+      "cantidad": 1
     },
     {
       "venta_id": 25,
-      "producto_id": 18
+      "producto_id": 18,
+      "cantidad": 1
     },
     {
       "venta_id": 26,
-      "producto_id": 9
+      "producto_id": 9,
+      "cantidad": 1
     },
     {
       "venta_id": 27,
-      "producto_id": 6
+      "producto_id": 6,
+      "cantidad": 1
     },
     {
       "venta_id": 28,
-      "producto_id": 10
+      "producto_id": 10,
+      "cantidad": 1
     },
     {
       "venta_id": 29,
-      "producto_id": 5
+      "producto_id": 5,
+      "cantidad": 1
     },
     {
       "venta_id": 29,
-      "producto_id": 11
+      "producto_id": 11,
+      "cantidad": 1
     },
     {
       "venta_id": 30,
-      "producto_id": 9
+      "producto_id": 9,
+      "cantidad": 1
     },
     {
       "venta_id": 30,
-      "producto_id": 11
+      "producto_id": 11,
+      "cantidad": 1
     },
     {
       "venta_id": 30,
-      "producto_id": 1
+      "producto_id": 1,
+      "cantidad": 1
     },
     {
       "venta_id": 31,
-      "producto_id": 16
+      "producto_id": 16,
+      "cantidad": 1
     },
     {
       "venta_id": 32,
-      "producto_id": 15
+      "producto_id": 15,
+      "cantidad": 1
     },
     {
       "venta_id": 32,
-      "producto_id": 12
+      "producto_id": 12,
+      "cantidad": 1
     },
     {
       "venta_id": 33,
-      "producto_id": 4
+      "producto_id": 4,
+      "cantidad": 1
     },
     {
       "venta_id": 34,
-      "producto_id": 7
+      "producto_id": 7,
+      "cantidad": 1
     },
     {
       "venta_id": 35,
-      "producto_id": 10
+      "producto_id": 10,
+      "cantidad": 1
     },
     {
       "venta_id": 35,
-      "producto_id": 12
+      "producto_id": 12,
+      "cantidad": 1
     },
     {
       "venta_id": 36,
-      "producto_id": 4
+      "producto_id": 4,
+      "cantidad": 1
     },
     {
       "venta_id": 37,
-      "producto_id": 19
+      "producto_id": 19,
+      "cantidad": 1
     },
     {
       "venta_id": 37,
-      "producto_id": 2
+      "producto_id": 2,
+      "cantidad": 1
     },
     {
       "venta_id": 37,
-      "producto_id": 18
+      "producto_id": 18,
+      "cantidad": 1
     },
     {
       "venta_id": 38,
-      "producto_id": 10
+      "producto_id": 10,
+      "cantidad": 1
     },
     {
       "venta_id": 38,
-      "producto_id": 2
+      "producto_id": 2,
+      "cantidad": 1
     },
     {
       "venta_id": 39,
-      "producto_id": 19
+      "producto_id": 19,
+      "cantidad": 1
     },
     {
       "venta_id": 39,
-      "producto_id": 15
+      "producto_id": 15,
+      "cantidad": 1
     },
     {
       "venta_id": 40,
-      "producto_id": 3
+      "producto_id": 3,
+      "cantidad": 1
     },
     {
       "venta_id": 40,
-      "producto_id": 6
+      "producto_id": 6,
+      "cantidad": 1
     },
     {
       "venta_id": 41,
-      "producto_id": 5
+      "producto_id": 5,
+      "cantidad": 1
     },
     {
       "venta_id": 41,
-      "producto_id": 10
+      "producto_id": 10,
+      "cantidad": 1
     },
     {
       "venta_id": 42,
-      "producto_id": 11
+      "producto_id": 11,
+      "cantidad": 1
     },
     {
       "venta_id": 42,
-      "producto_id": 14
+      "producto_id": 14,
+      "cantidad": 1
     },
     {
       "venta_id": 42,
-      "producto_id": 2
+      "producto_id": 2,
+      "cantidad": 1
     },
     {
       "venta_id": 43,
-      "producto_id": 17
+      "producto_id": 17,
+      "cantidad": 1
     },
     {
       "venta_id": 43,
-      "producto_id": 1
+      "producto_id": 1,
+      "cantidad": 1
     },
     {
       "venta_id": 44,
-      "producto_id": 8
+      "producto_id": 8,
+      "cantidad": 1
     },
     {
       "venta_id": 44,
-      "producto_id": 17
+      "producto_id": 17,
+      "cantidad": 1
     },
     {
       "venta_id": 45,
-      "producto_id": 6
+      "producto_id": 6,
+      "cantidad": 1
     },
     {
       "venta_id": 45,
-      "producto_id": 17
+      "producto_id": 17,
+      "cantidad": 1
     },
     {
       "venta_id": 45,
-      "producto_id": 4
+      "producto_id": 4,
+      "cantidad": 1
     }
   ],
   "PAGO": [

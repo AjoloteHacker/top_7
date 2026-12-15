@@ -269,9 +269,9 @@ INSERT INTO PRODUCTO (sku, nombre_producto, precio, min_jugadores, max_jugadores
 INSERT INTO PRODUCTO (sku, nombre_producto, precio, min_jugadores, max_jugadores, descripcion, EDITORIAL_id, MARCA_id, IDIOMA_id, CATEGORIA_PRODUCTO_id, PROVEEDOR_id) VALUES ('TCG-MYL-019', 'Mazo Inicial Mitos y Leyendas', 9900, 2, 2, 'Mazo de inicio del TCG chileno Mitos y Leyendas.', 3, 9, 1, 4, 3);
 INSERT INTO PRODUCTO (sku, nombre_producto, precio, min_jugadores, max_jugadores, descripcion, EDITORIAL_id, MARCA_id, IDIOMA_id, CATEGORIA_PRODUCTO_id, PROVEEDOR_id) VALUES ('CAR-EXP-020', 'Exploding Kittens', 19900, 2, 5, 'Juego de cartas de riesgo con gatos explosivos.', 1, 10, 1, 3, 1);
 
--- STOCK
+-- STOCK (todos los productos con stock bajo 1..4 unidades para demostrar agotamiento en vivo)
 INSERT INTO STOCK (stock_disponible, stock_minimo, SUCURSAL_id, PRODUCTO_id)
-SELECT MOD(s.id * 17 + p.id * 13, 40) + 2, 5, s.id, p.id
+SELECT MOD(s.id + p.id, 4) + 1, 5, s.id, p.id
 FROM SUCURSAL s CROSS JOIN PRODUCTO p
 ORDER BY s.id, p.id;
 

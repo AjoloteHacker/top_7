@@ -167,10 +167,11 @@ app.post(
   asyncRoute(async (req, res) => {
     const ventaId = Number(req.params.ventaId);
     const productoId = Number(req.body?.producto_id);
-    if (Number.isNaN(ventaId) || Number.isNaN(productoId)) {
-      throw new SqlBusinessError("Debe indicar venta_id y producto_id válidos.");
+    const cantidad = req.body?.cantidad === undefined ? 1 : Number(req.body.cantidad);
+    if (Number.isNaN(ventaId) || Number.isNaN(productoId) || Number.isNaN(cantidad)) {
+      throw new SqlBusinessError("Debe indicar venta_id, producto_id y cantidad válidos.");
     }
-    res.json(await sqlStore.prSumarCompra(ventaId, productoId));
+    res.json(await sqlStore.prSumarCompra(ventaId, productoId, cantidad));
   })
 );
 

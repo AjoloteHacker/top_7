@@ -10,14 +10,17 @@ CREATE OR REPLACE PACKAGE PKG_TOP7_VENTA AS
     -- Funcion publica sin parametros: Recaudacion total historica
     FUNCTION F_TOTAL_VENTAS_HISTORICO RETURN NUMBER;
 
-    -- Procedimiento publico con parametros: Registrar compra y actualizar total
+    -- Procedimiento publico con parametros: Registrar compra (con cantidad) y actualizar total
     PROCEDURE PR_SUMAR_COMPRA(
         P_PRODUCTO_ID IN NUMBER,
-        P_VENTA_ID    IN NUMBER
+        P_VENTA_ID    IN NUMBER,
+        P_CANTIDAD    IN NUMBER DEFAULT 1
     );
 
-    -- Procedimiento publico sin parametros: Reporte masivo de stock critico
-    PROCEDURE PR_REPORTE_STOCK_CRITICO;
+    -- Procedimiento publico de reporte masivo con SYS_REFCURSOR: Stock critico
+    PROCEDURE PR_REPORTE_STOCK_CRITICO(
+        P_RESULTADO OUT SYS_REFCURSOR
+    );
 END PKG_TOP7_VENTA;
 /
 
@@ -41,7 +44,8 @@ CREATE OR REPLACE PACKAGE BODY PKG_TOP7_VENTA AS
     -- Subprograma privado: Validar existencia y disponibilidad de stock en sucursal
     PROCEDURE PR_VALIDAR_STOCK_SUCURSAL(
         P_PRODUCTO_ID IN NUMBER,
-        P_SUCURSAL_ID IN NUMBER
+        P_SUCURSAL_ID IN NUMBER,
+        P_CANTIDAD    IN NUMBER DEFAULT 1
     ) IS
         V_STOCK STOCK.STOCK_DISPONIBLE%TYPE;
     BEGIN
@@ -51,9 +55,10 @@ CREATE OR REPLACE PACKAGE BODY PKG_TOP7_VENTA AS
         WHERE  PRODUCTO_ID = P_PRODUCTO_ID
           AND  SUCURSAL_ID = P_SUCURSAL_ID;
 
-        IF V_STOCK < 1 THEN
+        IF V_STOCK < P_CANTIDAD THEN
             RAISE_APPLICATION_ERROR(-20001,
-                'Stock insuficiente para el producto ID ' || P_PRODUCTO_ID);
+                'Stock insuficiente para el producto ID ' || P_PRODUCTO_ID ||
+                '. Disponible: ' || V_STOCK || ', Solicitado: ' || P_CANTIDAD);
         END IF;
     EXCEPTION
         WHEN NO_DATA_FOUND THEN
@@ -113,11 +118,16 @@ CREATE OR REPLACE PACKAGE BODY PKG_TOP7_VENTA AS
     -- Implementacion: PR_SUMAR_COMPRA
     PROCEDURE PR_SUMAR_COMPRA (
         P_PRODUCTO_ID IN NUMBER,
-        P_VENTA_ID    IN NUMBER
+        P_VENTA_ID    IN NUMBER,
+        P_CANTIDAD    IN NUMBER DEFAULT 1
     ) AS
         V_VALOR       PRODUCTO.PRECIO%TYPE;
         V_SUCURSAL_ID VENTA.SUCURSAL_ID%TYPE;
     BEGIN
+        IF P_CANTIDAD IS NULL OR P_CANTIDAD <= 0 OR P_CANTIDAD <> TRUNC(P_CANTIDAD) THEN
+            RAISE_APPLICATION_ERROR(-20003, 'La cantidad debe ser un entero positivo.');
+        END IF;
+
         -- Validar venta y obtener sucursal
         BEGIN
             SELECT SUCURSAL_ID
@@ -131,12 +141,12 @@ CREATE OR REPLACE PACKAGE BODY PKG_TOP7_VENTA AS
 
         -- Validar producto y stock mediante subprogramas privados
         V_VALOR := F_OBTENER_PRECIO(P_PRODUCTO_ID);
-        PR_VALIDAR_STOCK_SUCURSAL(P_PRODUCTO_ID, V_SUCURSAL_ID);
+        PR_VALIDAR_STOCK_SUCURSAL(P_PRODUCTO_ID, V_SUCURSAL_ID, P_CANTIDAD);
 
-        -- Registrar detalle en tabla asociativa (dispara trigger de stock)
+        -- Registrar detalle en tabla asociativa (dispara trigger de stock por P_CANTIDAD)
         BEGIN
-            INSERT INTO N_N_VENTA_PRODUCTO (VENTA_ID, PRODUCTO_ID)
-            VALUES (P_VENTA_ID, P_PRODUCTO_ID);
+            INSERT INTO N_N_VENTA_PRODUCTO (VENTA_ID, PRODUCTO_ID, CANTIDAD)
+            VALUES (P_VENTA_ID, P_PRODUCTO_ID, P_CANTIDAD);
         EXCEPTION
             WHEN DUP_VAL_ON_INDEX THEN
                 RAISE_APPLICATION_ERROR(-20007,
@@ -145,13 +155,15 @@ CREATE OR REPLACE PACKAGE BODY PKG_TOP7_VENTA AS
 
         -- Actualizar total en la cabecera de la venta
         UPDATE VENTA
-        SET    TOTAL = TOTAL + V_VALOR
+        SET    TOTAL = TOTAL + (V_VALOR * P_CANTIDAD)
         WHERE  ID = P_VENTA_ID;
 
     END PR_SUMAR_COMPRA;
 
     -- Implementacion: PR_REPORTE_STOCK_CRITICO
-    PROCEDURE PR_REPORTE_STOCK_CRITICO IS
+    PROCEDURE PR_REPORTE_STOCK_CRITICO(
+        P_RESULTADO OUT SYS_REFCURSOR
+    ) IS
         CURSOR c_stock_critico IS
             SELECT p.nombre_producto,
                    s.stock_disponible,
@@ -179,6 +191,20 @@ CREATE OR REPLACE PACKAGE BODY PKG_TOP7_VENTA AS
         ELSE
             DBMS_OUTPUT.PUT_LINE('Total alertas en paquete: ' || v_contador);
         END IF;
+
+        OPEN P_RESULTADO FOR
+            SELECT suc.id           AS sucursal_id,
+                   suc.nombre       AS nombre_sucursal,
+                   p.id             AS producto_id,
+                   p.sku,
+                   p.nombre_producto,
+                   s.stock_disponible,
+                   s.stock_minimo
+            FROM   STOCK s
+            JOIN   PRODUCTO p ON s.PRODUCTO_id = p.id
+            JOIN   SUCURSAL suc ON s.SUCURSAL_id = suc.id
+            WHERE  s.stock_disponible <= s.stock_minimo
+            ORDER BY suc.nombre, p.nombre_producto;
     END PR_REPORTE_STOCK_CRITICO;
 
 -- Bloque de inicializacion (constructor de sesion del paquete)
@@ -196,8 +222,11 @@ SELECT PKG_TOP7_VENTA.F_CALCULAR_TOTAL_VENDIDO_EMPLEADO_POR_MES(1, 7, 2026) AS R
 -- 2. Prueba funcion empaquetada sin parametros
 SELECT PKG_TOP7_VENTA.F_TOTAL_VENTAS_HISTORICO() AS TOTAL_HISTORICO FROM DUAL;
 
--- 3. Prueba procedimiento empaquetado sin parametros
+-- 3. Prueba procedimiento empaquetado con SYS_REFCURSOR
+DECLARE
+    v_cur SYS_REFCURSOR;
 BEGIN
-    PKG_TOP7_VENTA.PR_REPORTE_STOCK_CRITICO;
+    PKG_TOP7_VENTA.PR_REPORTE_STOCK_CRITICO(v_cur);
+    CLOSE v_cur;
 END;
 /

@@ -5,8 +5,14 @@ FOR EACH ROW
 DECLARE
     v_id_sucursal  STOCK.SUCURSAL_ID%TYPE;
     v_stock_actual STOCK.STOCK_DISPONIBLE%TYPE;
-    v_cantidad     CONSTANT NUMBER := 1;
+    v_cantidad     NUMBER;
 BEGIN
+    v_cantidad := NVL(:NEW.CANTIDAD, 1);
+
+    IF v_cantidad <= 0 THEN
+        RAISE_APPLICATION_ERROR(-20003, 'La cantidad vendida debe ser mayor a cero.');
+    END IF;
+
     -- Obtener sucursal de la venta
     SELECT SUCURSAL_ID
     INTO   v_id_sucursal
@@ -30,7 +36,7 @@ BEGIN
         );
     END IF;
 
-    -- Descontar stock
+    -- Descontar stock segun cantidad comprada
     UPDATE STOCK
     SET    STOCK_DISPONIBLE = STOCK_DISPONIBLE - v_cantidad
     WHERE  PRODUCTO_ID = :NEW.PRODUCTO_ID
@@ -46,15 +52,33 @@ EXCEPTION
 END tgr_modificar_stock;
 /
 
--- 2. Trigger a nivel de sentencia (Statement-level): Auditoria y notificacion tras operaciones en VENTA
+-- 2. Trigger a nivel de sentencia (Statement-level): Auditoria persistente y notificacion tras operaciones en VENTA
 CREATE OR REPLACE TRIGGER tgr_auditoria_ventas_sentencia
 AFTER INSERT OR UPDATE ON VENTA
 DECLARE
-    v_total_ventas NUMBER;
+    v_evento          VARCHAR2(20);
+    v_total_ventas    NUMBER;
+    v_monto_acumulado NUMBER(15);
 BEGIN
+    IF INSERTING THEN
+        v_evento := 'INSERT';
+    ELSE
+        v_evento := 'UPDATE';
+    END IF;
+
     -- En un trigger de sentencia si se puede consultar la tabla VENTA sin error de tabla mutante
-    SELECT COUNT(*) INTO v_total_ventas FROM VENTA;
-    DBMS_OUTPUT.PUT_LINE('Notificacion (Trigger Sentencia): Lote procesado en VENTA. Total de boletas registradas: ' || v_total_ventas);
+    SELECT COUNT(*), NVL(SUM(TOTAL), 0)
+    INTO   v_total_ventas, v_monto_acumulado
+    FROM   VENTA;
+
+    INSERT INTO AUDITORIA_VENTAS (evento, total_ventas, monto_acumulado, usuario_bd)
+    VALUES (v_evento, v_total_ventas, v_monto_acumulado, USER);
+
+    DBMS_OUTPUT.PUT_LINE(
+        'Auditoria (Trigger Sentencia): ' || v_evento ||
+        ' en VENTA | Total boletas: ' || v_total_ventas ||
+        ' | Acumulado: $' || v_monto_acumulado
+    );
 END tgr_auditoria_ventas_sentencia;
 /
 
@@ -64,6 +88,7 @@ SET SERVEROUTPUT ON;
 DECLARE
     v_stock_antes   STOCK.STOCK_DISPONIBLE%TYPE;
     v_stock_despues STOCK.STOCK_DISPONIBLE%TYPE;
+    v_aud_despues   NUMBER;
 BEGIN
     SELECT STOCK_DISPONIBLE
     INTO   v_stock_antes
@@ -73,13 +98,13 @@ BEGIN
 
     SAVEPOINT sp_prueba_triggers;
 
-    -- Activa trigger de fila tgr_modificar_stock
-    INSERT INTO N_N_VENTA_PRODUCTO (VENTA_ID, PRODUCTO_ID)
-    VALUES (1, 1);
+    -- Activa trigger de fila tgr_modificar_stock con cantidad > 1
+    INSERT INTO N_N_VENTA_PRODUCTO (VENTA_ID, PRODUCTO_ID, CANTIDAD)
+    VALUES (1, 1, 2);
 
     -- Activa trigger de sentencia tgr_auditoria_ventas_sentencia
     UPDATE VENTA
-    SET    TOTAL = TOTAL + 54900
+    SET    TOTAL = TOTAL + 109800
     WHERE  ID = 1;
 
     SELECT STOCK_DISPONIBLE
@@ -88,7 +113,13 @@ BEGIN
     WHERE  PRODUCTO_ID = 1
       AND  SUCURSAL_ID = 1;
 
-    DBMS_OUTPUT.PUT_LINE('Verificacion triggers OK | Stock antes: ' || v_stock_antes || ' -> despues: ' || v_stock_despues);
+    SELECT COUNT(*) INTO v_aud_despues FROM AUDITORIA_VENTAS;
+
+    DBMS_OUTPUT.PUT_LINE(
+        'Verificacion triggers OK | Stock antes: ' || v_stock_antes ||
+        ' -> despues: ' || v_stock_despues ||
+        ' | Registros auditoria en tx: ' || v_aud_despues
+    );
 
     ROLLBACK TO sp_prueba_triggers;
 END;

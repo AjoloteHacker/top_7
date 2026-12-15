@@ -1,4 +1,4 @@
--- Funcion con parametros: Calcula el total vendido en el mes para la sucursal de un empleado
+-- Funcion con parametros: Calcula el total vendido en el mes por un empleado
 CREATE OR REPLACE FUNCTION F_CALCULAR_TOTAL_VENDIDO_EMPLEADO_POR_MES(
     P_ID_EMPLEADO IN NUMBER,
     P_MES         IN NUMBER,
